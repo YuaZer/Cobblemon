@@ -6,9 +6,7 @@
         {
             "id": "whiscash-1",
             "pokemon": "whiscash",
-            "presets": [
-                "water"
-            ],
+            "presets": ["water"],
             "type": "pokemon",
             "context": "submerged",
             "bucket": "common",
@@ -16,17 +14,13 @@
             "weight": 1.0,
             "condition": {
                 "canSeeSky": true,
-                "biomes": [
-                    "#cobblemon:is_swamp"
-                ]
+                "biomes": ["#cobblemon:is_swamp"]
             }
         },
         {
             "id": "whiscash-2",
             "pokemon": "whiscash",
-            "presets": [
-                "water"
-            ],
+            "presets": ["water"],
             "type": "pokemon",
             "context": "submerged",
             "bucket": "uncommon",
@@ -35,9 +29,7 @@
             "condition": {
                 "minSkyLight": 0,
                 "maxSkyLight": 7,
-                "biomes": [
-                    "#cobblemon:is_overworld"
-                ]
+                "biomes": ["#cobblemon:is_overworld"]
             }
         },
         {
@@ -60,9 +52,7 @@
                 ]
             },
             "anticondition": {
-                "biomes": [
-                    "#cobblemon:is_freezing"
-                ]
+                "biomes": ["#cobblemon:is_freezing"]
             }
         },
         {
@@ -76,14 +66,12 @@
             "condition": {
                 "minSkyLight": 0,
                 "maxSkyLight": 7,
-                "biomes": [
-                    "#cobblemon:is_overworld"
-                ]
+                "biomes": ["#cobblemon:is_overworld"]
             }
         },
         {
             "id": "whiscash-5",
-            "pokemon": "whiscash",
+            "pokemon": "whiscash whiscash_nero",
             "type": "pokemon",
             "context": "fishing",
             "bucket": "rare",
@@ -102,34 +90,13 @@
                 "bobber": "cobblemon:master_ball"
             },
             "anticondition": {
-                "biomes": [
-                    "#cobblemon:is_freezing"
-                ]
-            }
-        },
-        {
-            "id": "whiscash-6",
-            "pokemon": "whiscash",
-            "type": "pokemon",
-            "context": "fishing",
-            "bucket": "rare",
-            "level": "30-47",
-            "weight": 10.0,
-            "condition": {
-                "minSkyLight": 0,
-                "maxSkyLight": 7,
-                "biomes": [
-                    "#cobblemon:is_overworld"
-                ],
-                "bobber": "cobblemon:master_ball"
+                "biomes": ["#cobblemon:is_freezing"]
             }
         },
         {
             "id": "whiscash-7",
             "pokemon": "whiscash",
-            "presets": [
-                "water"
-            ],
+            "presets": ["water"],
             "type": "pokemon",
             "context": "submerged",
             "bucket": "common",
@@ -139,9 +106,7 @@
                 "canSeeSky": false,
                 "minSkyLight": 8,
                 "maxSkyLight": 15,
-                "biomes": [
-                    "#cobblemon:is_swamp"
-                ]
+                "biomes": ["#cobblemon:is_swamp"]
             }
         },
         {
@@ -166,37 +131,7 @@
                 ]
             },
             "anticondition": {
-                "biomes": [
-                    "#cobblemon:is_freezing"
-                ]
-            }
-        },
-        {
-            "id": "whiscash-9",
-            "pokemon": "whiscash",
-            "type": "pokemon",
-            "context": "fishing",
-            "bucket": "rare",
-            "level": "30-47",
-            "weight": 10.0,
-            "condition": {
-                "canSeeSky": false,
-                "minSkyLight": 8,
-                "maxSkyLight": 15,
-                "biomes": [
-                    "#cobblemon:is_arid",
-                    "#cobblemon:is_freshwater",
-                    "#cobblemon:is_hills",
-                    "#cobblemon:is_jungle",
-                    "#cobblemon:is_mushroom",
-                    "#cobblemon:is_temperate"
-                ],
-                "bobber": "cobblemon:master_ball"
-            },
-            "anticondition": {
-                "biomes": [
-                    "#cobblemon:is_freezing"
-                ]
+                "biomes": ["#cobblemon:is_freezing"]
             }
         }
     ]
