@@ -109,7 +109,7 @@ class BedrockSoundKeyframe(
         val soundEvent = SoundEvent.createVariableRangeEvent(sound) // Means we don't need to setup a sound registry entry for every single thing
         if (soundEvent != null) {
             val minecraft = Minecraft.getInstance()
-            if (minecraft.screen != null && soundEvent.location.path.contains("animation")) {
+            if (minecraft.screen != null && !soundEvent.location.path.contains("cry")) {
                 return
             }
             if (entity != null) {
