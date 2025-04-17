@@ -108,6 +108,10 @@ class BedrockSoundKeyframe(
     override fun run(entity: Entity?, state: PosableState) {
         val soundEvent = SoundEvent.createVariableRangeEvent(sound) // Means we don't need to setup a sound registry entry for every single thing
         if (soundEvent != null) {
+            val minecraft = Minecraft.getInstance()
+            if (minecraft.screen != null && soundEvent.location.path.contains("animation")) {
+                return
+            }
             if (entity != null) {
                 entity.level().playLocalSound(entity, soundEvent, entity.soundSource, 1F, 1F)
             } else {
