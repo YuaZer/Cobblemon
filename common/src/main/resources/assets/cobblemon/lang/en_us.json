@@ -2635,7 +2635,7 @@
   "cobblemon.battle.center": "Automatic Center!",
   "cobblemon.battle.throw_pokeball_prompt": "Throw a PokéBall at your opponent to capture it.",
   "cobblemon.battle.run_prompt": "Run away from the opposing Pokémon to flee and end the battle.",
-  "cobblemon.battle.resisted": "It wasn't very effective....",
+  "cobblemon.battle.resisted": "It wasn't very effective...",
   "cobblemon.battle.resisted_spread": "It's not very effective on %1$s.",
   "cobblemon.battle.superEffective": "It was super effective!",
   "cobblemon.battle.superEffective_spread": "It's super effective on %1$s!",
