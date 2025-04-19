@@ -47,6 +47,7 @@
 - Added Syrupy Apples.
 - Added `/runmolang <molang> [<npc>|<player>|<pokemon>]` command that executes a MoLang expression with the provided options as environment variables, as well as the entity (as `q.entity`) that executed the command.
 - Added [LambDynamicLights](https://modrinth.com/mod/lambdynamiclights) support for items held by Pokémon.
+- Fixed Moon Ball moon phase logic to actually work correctly
 - Added the Moves tab to the Pokédex, allowing players to view all of the move categories a form can obtain.
 
 ### Pokémon Added
