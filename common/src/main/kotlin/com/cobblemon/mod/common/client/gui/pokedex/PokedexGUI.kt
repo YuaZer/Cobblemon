@@ -39,6 +39,7 @@ import com.cobblemon.mod.common.client.gui.pokedex.PokedexGUIConstants.TAB_ABILI
 import com.cobblemon.mod.common.client.gui.pokedex.PokedexGUIConstants.TAB_DESCRIPTION
 import com.cobblemon.mod.common.client.gui.pokedex.PokedexGUIConstants.TAB_DROPS
 import com.cobblemon.mod.common.client.gui.pokedex.PokedexGUIConstants.TAB_ICON_SIZE
+import com.cobblemon.mod.common.client.gui.pokedex.PokedexGUIConstants.TAB_MOVES
 import com.cobblemon.mod.common.client.gui.pokedex.PokedexGUIConstants.TAB_SIZE
 import com.cobblemon.mod.common.client.gui.pokedex.PokedexGUIConstants.TAB_STATS
 import com.cobblemon.mod.common.client.gui.pokedex.widgets.*
@@ -91,7 +92,8 @@ class PokedexGUI private constructor(
             cobblemonResource("textures/gui/pokedex/tab_abilities.png"),
             cobblemonResource("textures/gui/pokedex/tab_size.png"),
             cobblemonResource("textures/gui/pokedex/tab_stats.png"),
-            cobblemonResource("textures/gui/pokedex/tab_drops.png")
+            cobblemonResource("textures/gui/pokedex/tab_drops.png"),
+            cobblemonResource("textures/gui/pokedex/tab_moves.png")
         )
 
         /**
@@ -313,8 +315,7 @@ class PokedexGUI private constructor(
             blitk(
                 matrixStack = matrices,
                 texture = tabSelectArrow,
-                x = (x + 198 + (25 * tabInfoIndex)) / SCALE,
-                // (x + 191.5 + (22 * tabInfoIndex)) / SCALE for 6 tabs
+                x = (x + 191.5 + (22 * tabInfoIndex)) / SCALE,
                 y = (y + 177) / SCALE,
                 width = 12,
                 height = 6,
@@ -459,7 +460,7 @@ class PokedexGUI private constructor(
 
         for (i in tabIcons.indices) {
             tabButtons.add(ScaledButton(
-                x + 197F + (i * 25F), // x + 190.5F + (i * 22F) for 6 tabs
+                x + 190.5F + (i * 22F),
                 y + 181.5F,
                 TAB_ICON_SIZE,
                 TAB_ICON_SIZE,
@@ -481,6 +482,9 @@ class PokedexGUI private constructor(
         if (tabInfoIndex == TAB_ABILITIES && tabInfoElement is AbilitiesWidget) {
             removeWidget((tabInfoElement as AbilitiesWidget).leftButton)
             removeWidget((tabInfoElement as AbilitiesWidget).rightButton)
+        } else if (tabInfoIndex == TAB_MOVES && tabInfoElement is MovesWidget) {
+            removeWidget((tabInfoElement as MovesWidget).leftButton)
+            removeWidget((tabInfoElement as MovesWidget).rightButton)
         }
 
         tabInfoIndex = tabIndex
@@ -504,6 +508,9 @@ class PokedexGUI private constructor(
             }
             TAB_DROPS -> {
                 tabInfoElement = DropsScrollingWidget(x + 189, y + 135)
+            }
+            TAB_MOVES -> {
+                tabInfoElement = MovesWidget(x + 180, y + 135)
             }
         }
         val element = tabInfoElement
@@ -552,9 +559,15 @@ class PokedexGUI private constructor(
                     (tabInfoElement as DropsScrollingWidget).dropTable = form.drops
                     (tabInfoElement as DropsScrollingWidget).setEntries()
                 }
-//                TAB_MOVES -> {
-//                    form.moves.getLevelUpMovesUpTo(100)
-//                }
+                TAB_MOVES -> {
+                    val widget = tabInfoElement as MovesWidget
+                    widget.learnset = form.moves
+                    widget.selectedMovesIndex = 0
+                    widget.refreshMoves()
+                    widget.scrollAmount = 0.0
+                    addRenderableWidget(widget.leftButton)
+                    addRenderableWidget(widget.rightButton)
+                }
             }
         } else {
             if (tabInfoIndex != TAB_DESCRIPTION) displaytabInfoElement(TAB_DESCRIPTION)

@@ -94,7 +94,23 @@ open class Learnset : ClientDataSynchronizer<Learnset> {
         .toSet()
 
     // We only sync level up moves atm
-    override fun shouldSynchronize(other: Learnset) = other.levelUpMoves != this.levelUpMoves
+    override fun shouldSynchronize(other: Learnset): Boolean {
+        return if (other.levelUpMoves != this.levelUpMoves) {
+            true
+        } else if (other.eggMoves != this.eggMoves) {
+            true
+        } else if (other.tutorMoves != this.tutorMoves) {
+            true
+        } else if (other.tmMoves != this.tmMoves) {
+            true
+        } else if (other.evolutionMoves != this.evolutionMoves) {
+            true
+        } else if (other.formChangeMoves != this.formChangeMoves) {
+            true
+        } else {
+            false
+        }
+    }
 
     override fun decode(buffer: RegistryFriendlyByteBuf) {
         this.levelUpMoves.clear()
@@ -106,6 +122,16 @@ open class Learnset : ClientDataSynchronizer<Learnset> {
             }
             levelUpMoves[level] = moves
         }
+        this.eggMoves.clear()
+        this.eggMoves.addAll(readMoves(buffer))
+        this.tutorMoves.clear()
+        this.tutorMoves.addAll(readMoves(buffer))
+        this.tmMoves.clear()
+        this.tmMoves.addAll(readMoves(buffer))
+        this.evolutionMoves.clear()
+        this.evolutionMoves.addAll(readMoves(buffer))
+        this.formChangeMoves.clear()
+        this.formChangeMoves.addAll(readMoves(buffer))
     }
 
     override fun encode(buffer: RegistryFriendlyByteBuf) {
@@ -117,5 +143,25 @@ open class Learnset : ClientDataSynchronizer<Learnset> {
                 buffer.writeInt(move.num)
             }
         }
+        writeMoves(buffer, this.eggMoves)
+        writeMoves(buffer, this.tutorMoves)
+        writeMoves(buffer, this.tmMoves)
+        writeMoves(buffer, this.evolutionMoves)
+        writeMoves(buffer, this.formChangeMoves)
+    }
+
+    private fun writeMoves(buffer: RegistryFriendlyByteBuf, moves: Collection<MoveTemplate>) {
+        buffer.writeSizedInt(IntSize.U_SHORT, moves.size)
+        for (move in moves) {
+            buffer.writeInt(move.num)
+        }
+    }
+
+    private fun readMoves(buffer: RegistryFriendlyByteBuf): MutableList<MoveTemplate> {
+        val moves = mutableListOf<MoveTemplate>()
+        repeat(times = buffer.readSizedInt(IntSize.U_SHORT)) {
+            Moves.getByNumericalId(buffer.readInt())?.let(moves::add)
+        }
+        return moves
     }
 }

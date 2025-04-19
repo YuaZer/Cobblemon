@@ -1070,6 +1070,11 @@
   "cobblemon.ui.pokedex.search.type.drops": "Drops",
 
   "cobblemon.ui.pokedex.info.ability": "Ability: %1$s",
+  "cobblemon.ui.pokedex.info.moves": "Moves: %1$s",
+  "cobblemon.ui.pokedex.info.moves.level_up": "Level Up",
+  "cobblemon.ui.pokedex.info.moves.egg": "Egg",
+  "cobblemon.ui.pokedex.info.moves.tm": "TM",
+  "cobblemon.ui.pokedex.info.moves.tutor": "Tutor",
   "cobblemon.ui.pokedex.info.entry": "Entry",
   "cobblemon.ui.pokedex.info.stats": "Base Stats",
   "cobblemon.ui.pokedex.info.drops": "Drops",
