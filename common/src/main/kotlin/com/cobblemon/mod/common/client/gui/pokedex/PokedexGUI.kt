@@ -562,7 +562,7 @@ class PokedexGUI private constructor(
                 TAB_MOVES -> {
                     val widget = tabInfoElement as MovesWidget
                     widget.learnset = form.moves
-                    widget.selectedMovesIndex = 0
+                    widget.categoryIndex = 0
                     widget.refreshMoves()
                     widget.scrollAmount = 0.0
                     addRenderableWidget(widget.leftButton)
