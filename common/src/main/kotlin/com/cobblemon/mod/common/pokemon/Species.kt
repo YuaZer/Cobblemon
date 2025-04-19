@@ -259,6 +259,8 @@ class Species : ClientDataSynchronizer<Species>, ShowdownIdentifiable {
         }
 
         this.riding.encode(buffer)
+
+        buffer.writeCollection(this.eggGroups) { pb, eggGroup -> pb.writeInt(eggGroup.ordinal)}
     }
 
     override fun decode(buffer: RegistryFriendlyByteBuf) {
@@ -301,6 +303,8 @@ class Species : ClientDataSynchronizer<Species>, ShowdownIdentifiable {
             }
         }
         this.riding = RidingProperties.decode(buffer)
+        this.eggGroups.clear()
+        this.eggGroups += buffer.readList { pb -> EggGroup.entries[pb.readInt()] }
         this.initialize()
     }
 
