@@ -110,20 +110,14 @@ open class Learnset : ClientDataSynchronizer<Learnset> {
 
     // We only sync level up moves atm
     override fun shouldSynchronize(other: Learnset): Boolean {
-        return if (other.levelUpMoves != this.levelUpMoves) {
-            true
-        } else if (other.eggMoves != this.eggMoves) {
-            true
-        } else if (other.tutorMoves != this.tutorMoves) {
-            true
-        } else if (other.tmMoves != this.tmMoves) {
-            true
-        } else if (other.evolutionMoves != this.evolutionMoves) {
-            true
-        } else if (other.formChangeMoves != this.formChangeMoves) {
-            true
-        } else {
-            false
+        return when {
+            other.levelUpMoves.size != this.levelUpMoves.size -> true
+            other.eggMoves.size != this.eggMoves.size -> true
+            other.tutorMoves.size != this.tutorMoves.size -> true
+            other.tmMoves.size != this.tmMoves.size -> true
+            other.evolutionMoves.size != this.evolutionMoves.size -> true
+            other.formChangeMoves.size != this.formChangeMoves.size -> true
+            else -> false
         }
     }
 
