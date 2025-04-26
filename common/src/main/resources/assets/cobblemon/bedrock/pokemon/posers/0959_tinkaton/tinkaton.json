@@ -20,7 +20,14 @@
       "poseName": "in-air",
       "poseTypes": ["STAND","WALK", "FLOAT"],
       "condition": "q.in_air",
-      "animations": ["q.look('head')", "q.bedrock('tinkaton', 'ride_jump')"],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('tinkaton', 'ride_jump')",
+        {
+          "condition": "q.is_ridden",
+          "animation": "q.bedrock('tinkaton', 'ride_mount_run')"
+        }
+      ],
       "quirks": ["q.bedrock_quirk('tinkaton', 'blink')"],
       "transformTicks": 2,
       "transformToTicks": 2
@@ -47,7 +54,7 @@
       "poseTypes": ["STAND"],
       "isBattle": false,
       "condition": "q.is_ridden",
-      "animations": ["q.look('head')", "q.bedrock('tinkaton', 'mount_idle_placeholder')"],
+      "animations": ["q.look('head')", "q.bedrock('tinkaton', 'mount_idle')", "q.bedrock('tinkaton', 'ride_mount_run')"],
       "quirks": ["q.bedrock_quirk('tinkaton', 'blink')"],
       "transitions": {
         "sleeping": "q.bedrock_primary('tinkaton', 'sleep_transition')"
