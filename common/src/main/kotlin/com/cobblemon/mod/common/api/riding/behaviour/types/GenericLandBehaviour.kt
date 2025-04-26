@@ -385,7 +385,7 @@ class GenericLandBehaviour : RidingBehaviour<GenericLandSettings, GenericLandSta
         driver: Player
     ): ResourceLocation {
         when {
-            state.inAir.get() -> cobblemonResource("in_air")
+            state.inAir.get() -> return cobblemonResource("in_air")
             state.sprinting.get() -> return cobblemonResource("sprinting")
         }
         return cobblemonResource("no_pose")

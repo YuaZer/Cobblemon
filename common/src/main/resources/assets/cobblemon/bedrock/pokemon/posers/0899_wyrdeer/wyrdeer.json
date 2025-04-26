@@ -8,7 +8,7 @@
     "poses": {
       "in_air": {
         "poseName": "in_air",
-        "poseTypes": ["WALK","STAND", "FLOAT", "NONE", "PORTRAIT"],
+        "poseTypes": ["STAND","WALK", "FLOAT"],
         "isBattle": false,
         "condition": "q.in_air",
         "animations": [

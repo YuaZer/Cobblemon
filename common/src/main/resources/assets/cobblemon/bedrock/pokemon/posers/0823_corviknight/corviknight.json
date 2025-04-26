@@ -4,6 +4,13 @@
   "profileScale": 0.36,
   "profileTranslation": [0, 1.2, 0],
   "rootBone": "corviknight",
+  "firstPersonCameraOffset": {
+    "seat_1": [0, 0.25, 0]
+  },
+  "thirdPersonCameraOffset": {
+    "seat_1": [0, 4, 10],
+    "seat_1_reverse": [0, 3, 8]
+  },
   "animations": {
     "cry": "q.bedrock_stateful('corviknight', 'cry')"
   },
@@ -18,7 +25,23 @@
       ],
       "animations": [
         "q.look('head')",
-        "q.bedrock('corviknight', 'ground_idle')"
+        "q.bedrock('corviknight', 'ground_idle')",
+        "q.bedrock('corviknight', 'folded_wangs')"
+      ],
+      "transformTicks": 10,
+      "quirks": [
+        "q.bedrock_quirk('corviknight', 'blink')"
+      ]
+    },
+    "walking": {
+      "poseName": "walking",
+      "poseTypes": [
+        "WALK"
+      ],
+      "animations": [
+        "q.look('head')",
+        "q.bedrock('corviknight', 'ground_walk')",
+        "q.bedrock('corviknight', 'folded_wangs')"
       ],
       "transformTicks": 10,
       "quirks": [
@@ -33,7 +56,8 @@
       ],
       "animations": [
         "q.look('head')",
-        "q.bedrock('corviknight', 'ground_idle')"
+        "q.bedrock('corviknight', 'air_idle')",
+        "q.bedrock('corviknight', 'wangs')"
       ],
       "transformTicks": 10,
       "quirks": [
@@ -46,23 +70,28 @@
         "FLY",
         "SWIM"
       ],
+      "condition": "!q.is_gliding",
       "animations": [
         "q.look('head')",
-        "q.bedrock('corviknight', 'ground_idle')"
+        "q.bedrock('corviknight', 'air_fly')",
+        "q.bedrock('corviknight', 'wangs')"
       ],
       "transformTicks": 10,
       "quirks": [
         "q.bedrock_quirk('corviknight', 'blink')"
       ]
     },
-    "walking": {
-      "poseName": "walking",
+    "glide": {
+      "poseName": "fly",
       "poseTypes": [
-        "WALK"
+        "FLY",
+        "SWIM"
       ],
+      "condition": "q.is_gliding",
       "animations": [
         "q.look('head')",
-        "q.bedrock('corviknight', 'ground_idle')"
+        "q.bedrock('corviknight', 'air_glide_TEST')",
+        "q.bedrock('corviknight', 'wangs')"
       ],
       "transformTicks": 10,
       "quirks": [
