@@ -69,7 +69,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-b.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -87,7 +87,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-c.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -105,7 +105,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-d.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -123,7 +123,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-e.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -141,7 +141,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-f.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -159,7 +159,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-g.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -177,7 +177,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-h.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -195,7 +195,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-i.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -213,7 +213,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-j.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -231,7 +231,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-k.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -249,7 +249,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-l.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -267,7 +267,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-m.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -285,7 +285,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-n.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -303,7 +303,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-o.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -321,7 +321,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-p.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -339,7 +339,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-q.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -357,7 +357,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-r.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -375,7 +375,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-s.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -393,7 +393,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-t.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -411,7 +411,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-u.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -429,7 +429,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-v.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -447,7 +447,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-w.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -465,7 +465,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-x.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -483,7 +483,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-y.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
@@ -501,7 +501,7 @@
       "height": 5,
       "weight": 50,
       "pokedex": [
-        "cobblemon.species.unown-z.desc"
+        "cobblemon.species.unown.desc"
       ],
       "labels": [
         "gen2"
