@@ -2063,7 +2063,7 @@
   "cobblemon.challenge_label": "Press %1$s to battle.",
 
   "cobblemon.ui.challenge.challenge": "Challenge",
-  "cobblemon.ui.challenge.challenge_title": "Battle Request",
+  "cobblemon.ui.challenge.challenge_title": "Challenge",
   "cobblemon.challenge.sent": "You challenged %1$s to a %2$s.",
   "cobblemon.challenge.received": "%1$s challenged you to a %2$s!",
   "cobblemon.challenge.accept.sender": "%1$s accepted the challenge!",
@@ -2076,8 +2076,8 @@
   "cobblemon.challenge.canceled.receiver": "%1$s canceled their challenge...",
   "cobblemon.challenge.error.insufficient_pokemon.other": "%1$s doesn't have any Pokémon to battle with!",
   "cobblemon.challenge.error.insufficient_pokemon.self": "You don't have any Pokémon to battle with!",
-  "cobblemon.challenge.error.duplicate": "You already have a pending battle request sent to %1$s.",
-  "cobblemon.challenge.error.pending": "%1$s already has a pending battle request for you.",
+  "cobblemon.challenge.error.duplicate": "You already have a pending challenge sent to %1$s.",
+  "cobblemon.challenge.error.pending": "%1$s already has a pending challenge for you.",
   "cobblemon.challenge.rule.level": "Level %1$s All",
   "cobblemon.challenge.rule.anything_goes": "Anything Goes",
 
