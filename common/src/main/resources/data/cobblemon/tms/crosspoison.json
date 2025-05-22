@@ -1,0 +1,19 @@
+{
+  "moveName": "crosspoison",
+  "obtainMethods": [
+    {
+      "variant": "cobblemon:impossible"
+    }
+  ],
+  "type": "poison",
+  "recipe": [
+    {
+      "item": "cobblemon:poison_gem",
+      "count": 7
+    },
+    {
+      "item": "iron_ingot",
+      "count": 1
+    }
+  ]
+}

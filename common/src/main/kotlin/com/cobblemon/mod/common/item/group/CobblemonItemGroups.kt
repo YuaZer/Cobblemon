@@ -9,6 +9,7 @@
 package com.cobblemon.mod.common.item.group
 
 import com.cobblemon.mod.common.Cobblemon
+import com.cobblemon.mod.common.CobblemonBlocks
 import com.cobblemon.mod.common.CobblemonItems
 import com.cobblemon.mod.common.util.cobblemonResource
 import net.minecraft.core.registries.BuiltInRegistries
@@ -242,6 +243,7 @@ object CobblemonItemGroups {
         entries.accept(CobblemonItems.PC)
         entries.accept(CobblemonItems.HEALING_MACHINE)
         entries.accept(CobblemonItems.PASTURE)
+        entries.accept(CobblemonItems.TM_MACHINE)
 
         entries.accept(CobblemonItems.GILDED_CHEST)
         entries.accept(CobblemonItems.YELLOW_GILDED_CHEST)
@@ -295,6 +297,44 @@ object CobblemonItemGroups {
         entries.accept(CobblemonItems.TUMBLESTONE_BLOCK)
         entries.accept(CobblemonItems.BLACK_TUMBLESTONE_BLOCK)
         entries.accept(CobblemonItems.SKY_TUMBLESTONE_BLOCK)
+
+        entries.accept(CobblemonItems.TYPE_GEM_CORE)
+        entries.accept(CobblemonItems.TYPE_GEM_CLUSTER_NORMAL)
+        entries.accept(CobblemonItems.TYPE_GEM_CLUSTER_FIRE)
+        entries.accept(CobblemonItems.TYPE_GEM_CLUSTER_WATER)
+        entries.accept(CobblemonItems.TYPE_GEM_CLUSTER_ELECTRIC)
+        entries.accept(CobblemonItems.TYPE_GEM_CLUSTER_GRASS)
+        entries.accept(CobblemonItems.TYPE_GEM_CLUSTER_ICE)
+        entries.accept(CobblemonItems.TYPE_GEM_CLUSTER_FIGHTING)
+        entries.accept(CobblemonItems.TYPE_GEM_CLUSTER_POISON)
+        entries.accept(CobblemonItems.TYPE_GEM_CLUSTER_GROUND)
+        entries.accept(CobblemonItems.TYPE_GEM_CLUSTER_FLYING)
+        entries.accept(CobblemonItems.TYPE_GEM_CLUSTER_PSYCHIC)
+        entries.accept(CobblemonItems.TYPE_GEM_CLUSTER_BUG)
+        entries.accept(CobblemonItems.TYPE_GEM_CLUSTER_ROCK)
+        entries.accept(CobblemonItems.TYPE_GEM_CLUSTER_GHOST)
+        entries.accept(CobblemonItems.TYPE_GEM_CLUSTER_DRAGON)
+        entries.accept(CobblemonItems.TYPE_GEM_CLUSTER_DARK)
+        entries.accept(CobblemonItems.TYPE_GEM_CLUSTER_STEEL)
+        entries.accept(CobblemonItems.TYPE_GEM_CLUSTER_FAIRY)
+        entries.accept(CobblemonItems.TYPE_GEM_BLOCK_NORMAL)
+        entries.accept(CobblemonItems.TYPE_GEM_BLOCK_FIRE)
+        entries.accept(CobblemonItems.TYPE_GEM_BLOCK_WATER)
+        entries.accept(CobblemonItems.TYPE_GEM_BLOCK_ELECTRIC)
+        entries.accept(CobblemonItems.TYPE_GEM_BLOCK_GRASS)
+        entries.accept(CobblemonItems.TYPE_GEM_BLOCK_ICE)
+        entries.accept(CobblemonItems.TYPE_GEM_BLOCK_FIGHTING)
+        entries.accept(CobblemonItems.TYPE_GEM_BLOCK_POISON)
+        entries.accept(CobblemonItems.TYPE_GEM_BLOCK_GROUND)
+        entries.accept(CobblemonItems.TYPE_GEM_BLOCK_FLYING)
+        entries.accept(CobblemonItems.TYPE_GEM_BLOCK_PSYCHIC)
+        entries.accept(CobblemonItems.TYPE_GEM_BLOCK_BUG)
+        entries.accept(CobblemonItems.TYPE_GEM_BLOCK_ROCK)
+        entries.accept(CobblemonItems.TYPE_GEM_BLOCK_GHOST)
+        entries.accept(CobblemonItems.TYPE_GEM_BLOCK_DRAGON)
+        entries.accept(CobblemonItems.TYPE_GEM_BLOCK_DARK)
+        entries.accept(CobblemonItems.TYPE_GEM_BLOCK_STEEL)
+        entries.accept(CobblemonItems.TYPE_GEM_BLOCK_FAIRY)
 
         entries.accept(CobblemonItems.POLISHED_TUMBLESTONE)
         entries.accept(CobblemonItems.POLISHED_TUMBLESTONE_STAIRS)
@@ -486,6 +526,8 @@ object CobblemonItemGroups {
 
         entries.accept(CobblemonItems.ABILITY_CAPSULE)
         entries.accept(CobblemonItems.ABILITY_PATCH)
+
+        entries.accept(CobblemonItems.BLANK_TM)
     }
 
     private fun evolutionItemEntries(displayContext: ItemDisplayParameters, entries: Output) {

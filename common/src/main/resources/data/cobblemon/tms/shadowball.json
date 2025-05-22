@@ -1,0 +1,19 @@
+{
+  "moveName": "shadowball",
+  "obtainMethods": [
+    {
+      "variant": "cobblemon:impossible"
+    }
+  ],
+  "type": "ghost",
+  "recipe": [
+    {
+      "item": "cobblemon:ghost_gem",
+      "count": 9
+    },
+    {
+      "item": "diamond",
+      "count": 1
+    }
+  ]
+}

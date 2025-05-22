@@ -1,0 +1,19 @@
+{
+  "moveName": "megahorn",
+  "obtainMethods": [
+    {
+      "variant": "cobblemon:impossible"
+    }
+  ],
+  "type": "bug",
+  "recipe": [
+    {
+      "item": "cobblemon:bug_gem",
+      "count": 10
+    },
+    {
+      "item": "gold_ingot",
+      "count": 1
+    }
+  ]
+}

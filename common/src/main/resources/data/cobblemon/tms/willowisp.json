@@ -1,0 +1,19 @@
+{
+  "moveName": "willowisp",
+  "obtainMethods": [
+    {
+      "variant": "cobblemon:impossible"
+    }
+  ],
+  "type": "fire",
+  "recipe": [
+    {
+      "item": "cobblemon:fire_gem",
+      "count": 6
+    },
+    {
+      "item": "gold_ingot",
+      "count": 1
+    }
+  ]
+}

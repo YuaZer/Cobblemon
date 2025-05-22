@@ -1,0 +1,19 @@
+{
+  "moveName": "rockslide",
+  "obtainMethods": [
+    {
+      "variant": "cobblemon:impossible"
+    }
+  ],
+  "type": "rock",
+  "recipe": [
+    {
+      "item": "cobblemon:rock_gem",
+      "count": 8
+    },
+    {
+      "item": "gold_ingot",
+      "count": 1
+    }
+  ]
+}
