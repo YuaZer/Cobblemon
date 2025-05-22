@@ -94,9 +94,22 @@ interface TaskConfig {
             cobblemonResource("point_to_spawn") to PointToSpawnTaskConfig::class.java,
             cobblemonResource("eat_grass") to EatGrassTaskConfig::class.java,
             cobblemonResource("find_air") to FindAirTaskConfig::class.java,
-            cobblemonResource("go_to_land") to GoToLandTaskConfig::class.java
+            cobblemonResource("go_to_land") to GoToLandTaskConfig::class.java,
+            cobblemonResource("path_to_nest") to PathToNestTaskConfig::class.java,
+            cobblemonResource("path_to_nest_material") to PathToNestMaterialTaskConfig::class.java,
+            cobblemonResource("breed_at_nest") to BreedAtNestTaskConfig::class.java,
+            cobblemonResource("guard_nest") to GuardNestTaskConfig::class.java,
+            cobblemonResource("search_for_egg") to SearchForEggTaskConfig::class.java,
+            cobblemonResource("attack_egg_thief") to AttackEggThiefTaskConfig::class.java,
+            cobblemonResource("retrieve_egg") to RetrieveEggTaskConfig::class.java,
+            cobblemonResource("pick_up_egg") to PickUpEggTaskConfig::class.java,
+            cobblemonResource("pick_up_nest_material") to PickUpNestMaterialTaskConfig::class.java,
+            cobblemonResource("path_to_ideal_nest_location") to PathToIdealNestLocationTaskConfig::class.java,
+            cobblemonResource("place_egg_in_nest") to PlaceEggInNestTaskConfig::class.java,
+            cobblemonResource("build_nest") to BuildNestTaskConfig::class.java,
+            cobblemonResource("hunt_player") to HuntPlayerTaskConfig::class.java,
         )
-        
+
         val runtime = MoLangRuntime().setup()
     }
 

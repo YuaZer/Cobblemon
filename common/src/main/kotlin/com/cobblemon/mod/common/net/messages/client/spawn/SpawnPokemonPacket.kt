@@ -47,7 +47,8 @@ class SpawnPokemonPacket(
         var spawnYaw: Float,
         var friendship: Int,
         var freezeFrame: Float,
-        var passengers: IntArray,
+        var isNewlyHatched: Boolean,
+    var passengers: IntArray,
         var tickSpawned: Int,
         vanillaSpawnPacket: ClientboundAddEntityPacket,
 ) : SpawnExtraDataEntityPacket<SpawnPokemonPacket, PokemonEntity>(vanillaSpawnPacket) {
@@ -76,9 +77,10 @@ class SpawnPokemonPacket(
             entity.entityData.get(PokemonEntity.SPAWN_DIRECTION),
             entity.entityData.get(PokemonEntity.FRIENDSHIP),
             entity.entityData.get(PokemonEntity.FREEZE_FRAME),
-            entity.passengers.map { it.id }.toIntArray(),
-            entity.tickCount,
-            vanillaSpawnPacket
+            entity.isNewlyHatched,
+        entity.passengers.map { it.id }.toIntArray(),
+        entity.tickCount,
+        vanillaSpawnPacket
     )
 
     override fun encodeEntityData(buffer: RegistryFriendlyByteBuf) {
@@ -103,6 +105,7 @@ class SpawnPokemonPacket(
         buffer.writeFloat(this.spawnYaw)
         buffer.writeInt(this.friendship)
         buffer.writeFloat(this.freezeFrame)
+        buffer.writeBoolean(this.isNewlyHatched)
         buffer.writeVarIntArray(this.passengers)
         buffer.writeInt(this.tickSpawned)
     }
@@ -133,6 +136,7 @@ class SpawnPokemonPacket(
         entity.entityData.set(PokemonEntity.SPAWN_DIRECTION, spawnYaw)
         entity.entityData.set(PokemonEntity.FRIENDSHIP, friendship)
         entity.entityData.set(PokemonEntity.FREEZE_FRAME, freezeFrame)
+        entity.isNewlyHatched = isNewlyHatched
 
         entity.ejectPassengers()
         passengers.forEach {
@@ -169,11 +173,12 @@ class SpawnPokemonPacket(
             val spawnAngle = buffer.readFloat()
             val friendship = buffer.readInt()
             val freezeFrame = buffer.readFloat()
+            val isNewlyHatched = buffer.readBoolean()
             val passengers = buffer.readVarIntArray()
             val tickSpawned = buffer.readInt()
             val vanillaPacket = decodeVanillaPacket(buffer)
 
-            return SpawnPokemonPacket(ownerId, scaleModifier, speciesId, gender, shiny, formName, aspects, battleId, phasingTargetId, beamModeEmitter, platform, nickname, mark, labelLevel, poseType, unbattlable, hideLabel, caughtBall, spawnAngle, friendship, freezeFrame, passengers, tickSpawned, vanillaPacket)
+            return SpawnPokemonPacket(ownerId, scaleModifier, speciesId, gender, shiny, formName, aspects, battleId, phasingTargetId, beamModeEmitter, platform, nickname, mark, labelLevel, poseType, unbattlable, hideLabel, caughtBall, spawnAngle, friendship, freezeFrame, isNewlyHatched, passengers, tickSpawned, vanillaPacket)
         }
     }
 

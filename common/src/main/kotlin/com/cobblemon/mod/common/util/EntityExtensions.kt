@@ -8,6 +8,8 @@
 
 package com.cobblemon.mod.common.util
 
+import com.cobblemon.mod.common.api.text.yellow
+import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.google.common.collect.ImmutableMap
 import com.mojang.serialization.Dynamic
 import java.util.ArrayDeque
@@ -21,9 +23,13 @@ import net.minecraft.nbt.Tag
 import net.minecraft.network.syncher.EntityDataAccessor
 import net.minecraft.network.syncher.SynchedEntityData
 import net.minecraft.world.entity.Entity
+import net.minecraft.world.entity.PathfinderMob
 import net.minecraft.world.level.Level
 import net.minecraft.world.level.block.Block
 import net.minecraft.world.level.block.Blocks
+import net.minecraft.world.level.pathfinder.PathType
+import net.minecraft.world.level.pathfinder.PathType.WALKABLE
+import net.minecraft.world.level.pathfinder.PathfindingContext
 import net.minecraft.world.phys.AABB
 import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.BooleanOp
@@ -181,6 +187,15 @@ fun Entity.isDusk(): Boolean {
 
 fun Entity.isStandingOnSand(): Boolean {
     return isStandingOn(setOf(Blocks.SAND))
+}
+
+fun PathfinderMob.getPathTypeSimplified(): PathType {
+    return when {
+        this.isInWater -> PathType.WATER
+        this.isInLava -> PathType.LAVA
+        navigation.nodeEvaluator.getPathType(this, blockPosition()) == PathType.WALKABLE -> PathType.WALKABLE
+        else -> PathType.OPEN
+    }
 }
 
 fun Entity.isStandingOnRedSand(): Boolean {

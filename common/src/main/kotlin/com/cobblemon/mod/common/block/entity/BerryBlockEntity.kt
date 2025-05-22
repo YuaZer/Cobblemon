@@ -42,7 +42,7 @@ import net.minecraft.world.level.gameevent.GameEvent
 class BerryBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(CobblemonBlockEntities.BERRY, pos, state) {
     lateinit var berryIdentifier: ResourceLocation
     private val ticksPerMinute = 1200
-    var renderState: RenderState? = null
+    var renderState: BlockEntityRenderState? = null
     //The time left for the tree until its either age 3 or age 5 (check block state, if we are at age 0<x<3 unti 3 otherwise until 5)
     var growthTimer: Int = 0
         set(value) {
@@ -344,11 +344,6 @@ class BerryBlockEntity(pos: BlockPos, state: BlockState) : BlockEntity(Cobblemon
         world.gameEvent(player, GameEvent.BLOCK_CHANGE, pos)
         resetGrowTimers(pos, newState)
         return
-    }
-
-    //Using a similar approach to ComputerCraft, implement this client side
-    interface RenderState : AutoCloseable {
-        var needsRebuild: Boolean
     }
 
     companion object {
