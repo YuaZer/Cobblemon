@@ -31,7 +31,7 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
-class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
+open class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
     companion object {
         val KEY = cobblemonResource("liquid/boat")
         val TOP_SPEED = 2.0
@@ -148,7 +148,7 @@ class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
         )
     }
 
-    private fun applyJump(velocity: Vec3, vehicle: PokemonEntity, driver: Player, state: BoatState): Vec3 {
+    protected open fun applyJump(velocity: Vec3, vehicle: PokemonEntity, driver: Player, state: BoatState): Vec3 {
         if (!driver.jumping) return velocity // Not jumping
         if (state.jumpBuffer.get() != -1) return velocity // Already jumped very recently
         if (!hasStamina(state)) return velocity // Has no stamina
@@ -159,7 +159,7 @@ class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
         return Vec3(velocity.x, velocity.y + jumpStrength, velocity.z)
     }
 
-    private fun applyGravity(velocity: Vec3, vehicle: PokemonEntity, settings: BoatSettings, state: BoatState): Vec3 {
+    protected open fun applyGravity(velocity: Vec3, vehicle: PokemonEntity, settings: BoatSettings, state: BoatState): Vec3 {
         if (state.jumpBuffer.get() == -1 && vehicle.isInWater || vehicle.isUnderWater) {
             return Vec3(velocity.x, -0.05, velocity.z)
         }
@@ -177,11 +177,11 @@ class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
         }
     }
 
-    private fun hasStamina(state: BoatState): Boolean {
+    protected fun hasStamina(state: BoatState): Boolean {
         return state.stamina.get() != 0f
     }
 
-    private fun consumeStamina(vehicle: PokemonEntity, state: BoatState, drain: Float) {
+    protected fun consumeStamina(vehicle: PokemonEntity, state: BoatState, drain: Float) {
         val stamina = vehicle.getRideStat(RidingStat.STAMINA, RidingStyle.LIQUID, 1.0, 5.0)
         state.stamina.set(max(0f, state.stamina.get() - drain / stamina.toFloat()))
         state.staminaBuffer.set(0)
@@ -343,7 +343,7 @@ class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
 
 }
 
-class BoatSettings : RidingBehaviourSettings {
+open class BoatSettings : RidingBehaviourSettings {
     override val key = BoatBehaviour.KEY
 
     var terminalVelocity = "-2.0".asExpression()

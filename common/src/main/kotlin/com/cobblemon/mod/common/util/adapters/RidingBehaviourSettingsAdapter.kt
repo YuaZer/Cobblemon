@@ -47,6 +47,7 @@ object RidingBehaviourSettingsAdapter : JsonDeserializer<RidingBehaviourSettings
         VehicleBehaviour.KEY to VehicleSettings::class.java,
         HoverBehaviour.KEY to HoverSettings::class.java,
         CompositeBehaviour.KEY to CompositeSettings::class.java,
+        SubmarineBehaviour.KEY to SubmarineSettings::class.java,
 
         /*
          Strategy registration. if you do not register a strategy here, it will not be deserialized.
