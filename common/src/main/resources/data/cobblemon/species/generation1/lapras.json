@@ -52,7 +52,7 @@
   },
   "riding": {
     "behaviour": {
-      "key": "cobblemon:liquid/submarine"
+      "key": "cobblemon:liquid/boat"
     },
     "seats": [
       {

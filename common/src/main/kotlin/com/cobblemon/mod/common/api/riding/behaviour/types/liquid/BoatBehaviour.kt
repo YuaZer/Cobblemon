@@ -24,6 +24,7 @@ import net.minecraft.util.Mth
 import net.minecraft.util.SmoothDouble
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.level.material.FluidState
 import net.minecraft.world.phys.Vec2
 import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.Shapes
@@ -31,22 +32,19 @@ import kotlin.math.abs
 import kotlin.math.max
 import kotlin.math.min
 
-open class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
+abstract class BoatLikeBehaviour<Settings: BoatSettings, State: BoatState> : RidingBehaviour<Settings, State> {
     companion object {
-        val KEY = cobblemonResource("liquid/boat")
-        val TOP_SPEED = 2.0
+        const val TOP_SPEED = 2.0
     }
 
-    override val key = KEY
-
-    override fun getRidingStyle(settings: BoatSettings, state: BoatState): RidingStyle {
+    override fun getRidingStyle(settings: Settings, state: State): RidingStyle {
         return RidingStyle.LIQUID
     }
 
     val poseProvider = PoseProvider<BoatSettings, BoatState>(PoseType.FLOAT)
         .with(PoseOption(PoseType.SWIM) { _, _, entity -> entity.isSwimming && entity.entityData.get(PokemonEntity.MOVING) })
 
-    override fun isActive(settings: BoatSettings, state: BoatState, vehicle: PokemonEntity): Boolean {
+    override fun isActive(settings: Settings, state: State, vehicle: PokemonEntity): Boolean {
         if (state.jumpBuffer.get() != -1) {
             return true
         }
@@ -60,8 +58,8 @@ open class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
     }
 
     override fun tick(
-        settings: BoatSettings,
-        state: BoatState,
+        settings: Settings,
+        state: State,
         vehicle: PokemonEntity,
         driver: Player,
         input: Vec3
@@ -88,17 +86,17 @@ open class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
         super.tick(settings, state, vehicle, driver, input)
     }
 
-    override fun pose(settings: BoatSettings, state: BoatState, vehicle: PokemonEntity): PoseType {
+    override fun pose(settings: Settings, state: State, vehicle: PokemonEntity): PoseType {
         return poseProvider.select(settings, state, vehicle)
     }
 
-    override fun speed(settings: BoatSettings, state: BoatState, vehicle: PokemonEntity, driver: Player): Float {
+    override fun speed(settings: Settings, state: State, vehicle: PokemonEntity, driver: Player): Float {
         return state.rideVelocity.get().length().toFloat()
     }
 
     override fun rotation(
-        settings: BoatSettings,
-        state: BoatState,
+        settings: Settings,
+        state: State,
         vehicle: PokemonEntity,
         driver: LivingEntity
     ): Vec2 {
@@ -107,8 +105,8 @@ open class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
     }
 
     override fun velocity(
-        settings: BoatSettings,
-        state: BoatState,
+        settings: Settings,
+        state: State,
         vehicle: PokemonEntity,
         driver: Player,
         input: Vec3
@@ -123,7 +121,7 @@ open class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
         return state.rideVelocity.get()
     }
 
-    private fun applyVelocityFromInput(velocity: Vec3, vehicle: PokemonEntity, driver: Player, state: BoatState): Vec3 {
+    private fun applyVelocityFromInput(velocity: Vec3, vehicle: PokemonEntity, driver: Player, state: State): Vec3 {
         val speed = vehicle.getRideStat(RidingStat.SPEED, RidingStyle.LIQUID, 0.8, TOP_SPEED)
         val acceleration = vehicle.getRideStat(RidingStat.ACCELERATION, RidingStyle.LIQUID, 0.05, 0.5)
 
@@ -148,7 +146,7 @@ open class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
         )
     }
 
-    protected open fun applyJump(velocity: Vec3, vehicle: PokemonEntity, driver: Player, state: BoatState): Vec3 {
+    protected open fun applyJump(velocity: Vec3, vehicle: PokemonEntity, driver: Player, state: State): Vec3 {
         if (!driver.jumping) return velocity // Not jumping
         if (state.jumpBuffer.get() != -1) return velocity // Already jumped very recently
         if (!hasStamina(state)) return velocity // Has no stamina
@@ -159,7 +157,7 @@ open class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
         return Vec3(velocity.x, velocity.y + jumpStrength, velocity.z)
     }
 
-    protected open fun applyGravity(velocity: Vec3, vehicle: PokemonEntity, settings: BoatSettings, state: BoatState): Vec3 {
+    protected open fun applyGravity(velocity: Vec3, vehicle: PokemonEntity, settings: Settings, state: State): Vec3 {
         if (state.jumpBuffer.get() == -1 && vehicle.isInWater || vehicle.isUnderWater) {
             return Vec3(velocity.x, -0.05, velocity.z)
         }
@@ -168,7 +166,7 @@ open class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
         return Vec3(velocity.x, max(velocity.y - gravity, terminalVelocity), velocity.z)
     }
 
-    private fun applyStrafeRotation(vehicle: PokemonEntity, driver: Player, state: BoatState) {
+    private fun applyStrafeRotation(vehicle: PokemonEntity, driver: Player, state: State) {
         val skill = vehicle.getRideStat(RidingStat.SKILL, RidingStyle.LIQUID, 0.5, 1.5)
         val strafe = driver.xxa
         if (abs(strafe) > 0) {
@@ -177,19 +175,19 @@ open class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
         }
     }
 
-    protected fun hasStamina(state: BoatState): Boolean {
+    protected fun hasStamina(state: State): Boolean {
         return state.stamina.get() != 0f
     }
 
-    protected fun consumeStamina(vehicle: PokemonEntity, state: BoatState, drain: Float) {
+    protected fun consumeStamina(vehicle: PokemonEntity, state: State, drain: Float) {
         val stamina = vehicle.getRideStat(RidingStat.STAMINA, RidingStyle.LIQUID, 1.0, 5.0)
         state.stamina.set(max(0f, state.stamina.get() - drain / stamina.toFloat()))
         state.staminaBuffer.set(0)
     }
 
     override fun updatePassengerRotation(
-        settings: BoatSettings,
-        state: BoatState,
+        settings: Settings,
+        state: State,
         vehicle: PokemonEntity,
         driver: LivingEntity
     ) {
@@ -199,8 +197,8 @@ open class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
     }
 
     override fun clampPassengerRotation(
-        settings: BoatSettings,
-        state: BoatState,
+        settings: Settings,
+        state: State,
         vehicle: PokemonEntity,
         driver: LivingEntity
     ) {
@@ -214,8 +212,8 @@ open class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
     }
 
     override fun angRollVel(
-        settings: BoatSettings,
-        state: BoatState,
+        settings: Settings,
+        state: State,
         vehicle: PokemonEntity,
         driver: Player,
         deltaTime: Double
@@ -224,8 +222,8 @@ open class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
     }
 
     override fun rotationOnMouseXY(
-        settings: BoatSettings,
-        state: BoatState,
+        settings: Settings,
+        state: State,
         vehicle: PokemonEntity,
         driver: Player,
         mouseY: Double,
@@ -244,8 +242,8 @@ open class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
     }
 
     override fun canJump(
-        settings: BoatSettings,
-        state: BoatState,
+        settings: Settings,
+        state: State,
         vehicle: PokemonEntity,
         driver: Player
     ): Boolean {
@@ -253,8 +251,8 @@ open class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
     }
 
     override fun setRideBar(
-        settings: BoatSettings,
-        state: BoatState,
+        settings: Settings,
+        state: State,
         vehicle: PokemonEntity,
         driver: Player
     ): Float {
@@ -262,8 +260,8 @@ open class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
     }
 
     override fun jumpForce(
-        settings: BoatSettings,
-        state: BoatState,
+        settings: Settings,
+        state: State,
         vehicle: PokemonEntity,
         driver: Player,
         jumpStrength: Int
@@ -272,8 +270,8 @@ open class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
     }
 
     override fun gravity(
-        settings: BoatSettings,
-        state: BoatState,
+        settings: Settings,
+        state: State,
         vehicle: PokemonEntity,
         regularGravity: Double
     ): Double {
@@ -281,8 +279,8 @@ open class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
     }
 
     override fun rideFovMultiplier(
-        settings: BoatSettings,
-        state: BoatState,
+        settings: Settings,
+        state: State,
         vehicle: PokemonEntity,
         driver: Player
     ): Float {
@@ -292,55 +290,67 @@ open class BoatBehaviour : RidingBehaviour<BoatSettings, BoatState> {
         return 1.0f
     }
 
-    override fun useAngVelSmoothing(settings: BoatSettings, state: BoatState, vehicle: PokemonEntity): Boolean {
+    override fun useAngVelSmoothing(settings: Settings, state: State, vehicle: PokemonEntity): Boolean {
         return false
     }
 
     override fun useRidingAltPose(
-        settings: BoatSettings,
-        state: BoatState,
+        settings: Settings,
+        state: State,
         vehicle: PokemonEntity,
         driver: Player
     ): ResourceLocation {
         return cobblemonResource("no_pose")
     }
 
-    override fun inertia(settings: BoatSettings, state: BoatState, vehicle: PokemonEntity): Double {
+    override fun inertia(settings: Settings, state: State, vehicle: PokemonEntity): Double {
         return 0.5
     }
 
-    override fun shouldRoll(settings: BoatSettings, state: BoatState, vehicle: PokemonEntity): Boolean {
+    override fun shouldRoll(settings: Settings, state: State, vehicle: PokemonEntity): Boolean {
         return false
     }
 
-    override fun turnOffOnGround(settings: BoatSettings, state: BoatState, vehicle: PokemonEntity): Boolean {
+    override fun turnOffOnGround(settings: Settings, state: State, vehicle: PokemonEntity): Boolean {
         return false
     }
 
-    override fun dismountOnShift(settings: BoatSettings, state: BoatState, vehicle: PokemonEntity): Boolean {
+    override fun canStandOnFluid(settings: Settings, state: State, vehicle: PokemonEntity, fluidState: FluidState): Boolean {
+        return true
+    }
+
+    override fun dismountOnShift(settings: Settings, state: State, vehicle: PokemonEntity): Boolean {
         return false
     }
 
     override fun shouldRotatePokemonHead(
-        settings: BoatSettings,
-        state: BoatState,
+        settings: Settings,
+        state: State,
         vehicle: PokemonEntity
     ): Boolean {
         return vehicle.runtime.resolveBoolean(settings.rotatePokemonHead)
     }
 
     override fun shouldRotatePlayerHead(
-        settings: BoatSettings,
-        state: BoatState,
+        settings: Settings,
+        state: State,
         vehicle: PokemonEntity
     ): Boolean {
         return true
     }
 
-    override fun maxUpStep(settings: BoatSettings, state: BoatState, vehicle: PokemonEntity) = 0f
+    override fun maxUpStep(settings: Settings, state: State, vehicle: PokemonEntity) = 0f
+}
+
+class BoatBehaviour : BoatLikeBehaviour<BoatSettings, BoatState>() {
+    override val key: ResourceLocation
+        get() = KEY
 
     override fun createDefaultState(settings: BoatSettings) = BoatState()
 
+    companion object {
+        val KEY = cobblemonResource("liquid/boat")
+    }
 }
 
 open class BoatSettings : RidingBehaviourSettings {
@@ -362,7 +372,7 @@ open class BoatSettings : RidingBehaviourSettings {
     }
 }
 
-class BoatState : RidingBehaviourState() {
+open class BoatState : RidingBehaviourState() {
     val deltaRotation = ridingState(0.0, Side.CLIENT)
     val jumpBuffer = ridingState(-1, Side.CLIENT)
     val staminaBuffer = ridingState(0, Side.CLIENT)

@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.SmoothDouble
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.level.material.FluidState
 import net.minecraft.world.phys.Vec2
 import net.minecraft.world.phys.Vec3
 
@@ -137,6 +138,11 @@ class RidingController<Settings : RidingBehaviourSettings, State : RidingBehavio
     override fun turnOffOnGround(settings: Settings, state: State, vehicle: PokemonEntity): Boolean {
         if (!isActive(settings, state, vehicle)) return false
         return behaviour.turnOffOnGround(settings, state, vehicle)
+    }
+
+    override fun canStandOnFluid(settings: Settings, state: State, vehicle: PokemonEntity, fluidState: FluidState): Boolean {
+        if (!isActive(settings, state, vehicle)) return false
+        return behaviour.canStandOnFluid(settings, state, vehicle, fluidState)
     }
 
     override fun shouldRoll(settings: Settings, state: State, vehicle: PokemonEntity): Boolean {

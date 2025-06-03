@@ -17,7 +17,6 @@ import com.cobblemon.mod.common.entity.PoseType
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.*
 import com.cobblemon.mod.common.util.math.geometry.toRadians
-import net.fabricmc.loader.impl.lib.sat4j.core.Vec
 import net.minecraft.network.RegistryFriendlyByteBuf
 import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.Mth
@@ -25,11 +24,11 @@ import net.minecraft.util.SmoothDouble
 import net.minecraft.world.entity.Entity
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.level.material.FluidState
 import net.minecraft.world.phys.Vec2
 import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.Shapes
 import org.joml.Matrix3f
-import org.joml.Vector3f
 import kotlin.math.*
 
 class HoverBehaviour : RidingBehaviour<HoverSettings, HoverState> {
@@ -432,6 +431,15 @@ class HoverBehaviour : RidingBehaviour<HoverSettings, HoverState> {
         settings: HoverSettings,
         state: HoverState,
         vehicle: PokemonEntity
+    ): Boolean {
+        return false
+    }
+
+    override fun canStandOnFluid(
+        settings: HoverSettings,
+        state: HoverState,
+        vehicle: PokemonEntity,
+        fluidState: FluidState
     ): Boolean {
         return false
     }

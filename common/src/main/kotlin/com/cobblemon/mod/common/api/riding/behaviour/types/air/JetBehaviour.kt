@@ -25,6 +25,7 @@ import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.SmoothDouble
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.level.material.FluidState
 import net.minecraft.world.phys.Vec2
 import net.minecraft.world.phys.Vec3
 import net.minecraft.world.phys.shapes.Shapes
@@ -348,6 +349,10 @@ class JetBehaviour : RidingBehaviour<JetSettings, JetState> {
     }
 
     override fun turnOffOnGround(settings: JetSettings, state: JetState, vehicle: PokemonEntity): Boolean {
+        return false
+    }
+
+    override fun canStandOnFluid(settings: JetSettings, state: JetState, vehicle: PokemonEntity, fluidState: FluidState): Boolean {
         return false
     }
 

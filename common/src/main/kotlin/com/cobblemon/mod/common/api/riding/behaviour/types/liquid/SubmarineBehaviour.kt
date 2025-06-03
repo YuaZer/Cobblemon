@@ -5,10 +5,12 @@ import com.cobblemon.mod.common.api.riding.stats.RidingStat
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.util.*
 import net.minecraft.network.RegistryFriendlyByteBuf
+import net.minecraft.resources.ResourceLocation
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.level.material.FluidState
 import net.minecraft.world.phys.Vec3
 
-class SubmarineBehaviour : BoatBehaviour() {
+class SubmarineBehaviour : BoatLikeBehaviour<SubmarineSettings, SubmarineState>() {
     companion object {
         val KEY = cobblemonResource("liquid/submarine")
     }
@@ -16,8 +18,8 @@ class SubmarineBehaviour : BoatBehaviour() {
     override val key = KEY
 
     override fun velocity(
-        settings: BoatSettings,
-        state: BoatState,
+        settings: SubmarineSettings,
+        state: SubmarineState,
         vehicle: PokemonEntity,
         driver: Player,
         input: Vec3
@@ -28,7 +30,7 @@ class SubmarineBehaviour : BoatBehaviour() {
         return velocity
     }
 
-    override fun applyJump(velocity: Vec3, vehicle: PokemonEntity, driver: Player, state: BoatState): Vec3 {
+    override fun applyJump(velocity: Vec3, vehicle: PokemonEntity, driver: Player, state: SubmarineState): Vec3 {
         // Disable normal jumping when underwater - use ascend/descend instead
         return if (vehicle.isUnderWater) {
             velocity
@@ -37,7 +39,7 @@ class SubmarineBehaviour : BoatBehaviour() {
         }
     }
 
-    override fun applyGravity(velocity: Vec3, vehicle: PokemonEntity, settings: BoatSettings, state: BoatState): Vec3 {
+    override fun applyGravity(velocity: Vec3, vehicle: PokemonEntity, settings: SubmarineSettings, state: SubmarineState): Vec3 {
         return if (vehicle.isUnderWater) {
             Vec3(velocity.x, velocity.y, velocity.z)
         } else {
@@ -45,7 +47,7 @@ class SubmarineBehaviour : BoatBehaviour() {
         }
     }
 
-    private fun applyAscendDescend(velocity: Vec3, vehicle: PokemonEntity, driver: Player, state: BoatState): Vec3 {
+    private fun applyAscendDescend(velocity: Vec3, vehicle: PokemonEntity, driver: Player, state: SubmarineState): Vec3 {
         val verticalSpeed = vehicle.getRideStat(RidingStat.SPEED, RidingStyle.LIQUID, 0.1, 0.5)
         var yVelocity = velocity.y
 
@@ -67,14 +69,15 @@ class SubmarineBehaviour : BoatBehaviour() {
         return Vec3(velocity.x, yVelocity, velocity.z)
     }
 
-    override fun createDefaultState(settings: BoatSettings) = BoatState()
+    override fun canStandOnFluid(settings: SubmarineSettings, state: SubmarineState, vehicle: PokemonEntity, fluidState: FluidState): Boolean {
+        return false
+    }
+
+    override fun createDefaultState(settings: SubmarineSettings) = SubmarineState()
 }
 
 class SubmarineSettings : BoatSettings() {
-    override fun encode(buffer: RegistryFriendlyByteBuf) {
-        buffer.writeResourceLocation(SubmarineBehaviour.KEY)
-        buffer.writeExpression(terminalVelocity)
-    }
+    override val key: ResourceLocation = SubmarineBehaviour.KEY
 }
 
 typealias SubmarineState = BoatState

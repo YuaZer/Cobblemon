@@ -15,6 +15,7 @@ import net.minecraft.resources.ResourceLocation
 import net.minecraft.util.SmoothDouble
 import net.minecraft.world.entity.LivingEntity
 import net.minecraft.world.entity.player.Player
+import net.minecraft.world.level.material.FluidState
 import net.minecraft.world.phys.Vec2
 import net.minecraft.world.phys.Vec3
 
@@ -81,6 +82,8 @@ interface RidingBehaviour<Settings : RidingBehaviourSettings, State : RidingBeha
     fun shouldRoll(settings: Settings, state: State, vehicle: PokemonEntity): Boolean
 
     fun turnOffOnGround(settings: Settings, state: State, vehicle: PokemonEntity): Boolean
+
+    fun canStandOnFluid(settings: Settings, state: State, vehicle: PokemonEntity, fluidState: FluidState): Boolean
 
     fun dismountOnShift(settings: Settings, state: State, vehicle: PokemonEntity): Boolean
 
