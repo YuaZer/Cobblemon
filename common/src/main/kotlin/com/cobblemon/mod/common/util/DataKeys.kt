@@ -19,6 +19,7 @@ object DataKeys {
     const val POKEMON_EXPERIENCE = "Experience"
     const val POKEMON_FRIENDSHIP = "Friendship"
     const val POKEMON_FULLNESS = "Fullness"
+    const val POKEMON_INTERACTION_COOLDOWN = "InteractionCooldown"
 
     const val POKEMON_IVS = "IVs"
     const val POKEMON_IVS_BASE = "Base"
@@ -161,7 +162,6 @@ object DataKeys {
     const val POKEMON_ITEM_TINT_ALPHA = "TintAlpha"
 
     // Features
-    const val CAN_BE_MILKED = "milkable"
     const val HAS_BEEN_SHEARED = "sheared"
     const val CAN_BE_COLORED = "color"
 
@@ -240,7 +240,10 @@ object DataKeys {
     const val NPC_IS_INVULNERABLE = "IsInvulnerable"
     const val NPC_IS_LEASHABLE = "IsLeashable"
     const val NPC_ALLOW_PROJECTILE_HITS = "AllowProjectileHits"
+    @Deprecated("Divided into RENDER_SCALE and BOX_SCALE")
     const val NPC_BASE_SCALE = "BaseScale"
+    const val NPC_BOX_SCALE = "BoxScale"
+    const val NPC_RENDER_SCALE = "RenderScale"
     const val NPC_HITBOX = "Hitbox"
     const val NPC_HITBOX_WIDTH = "Width"
     const val NPC_HITBOX_HEIGHT = "Height"
