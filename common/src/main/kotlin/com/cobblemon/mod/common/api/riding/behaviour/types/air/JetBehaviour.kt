@@ -376,6 +376,7 @@ class JetBehaviour : RidingBehaviour<JetSettings, JetState> {
 }
 
 class JetSettings : RidingBehaviourSettings {
+    @Transient
     override val key = JetBehaviour.KEY
 
     var gravity: Expression = "0".asExpression()

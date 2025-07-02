@@ -479,6 +479,7 @@ class BirdBehaviour : RidingBehaviour<BirdSettings, BirdState> {
 }
 
 class BirdSettings : RidingBehaviourSettings {
+    @Transient
     override val key = BirdBehaviour.KEY
 
     var infiniteAltitude: Expression = "false".asExpression()

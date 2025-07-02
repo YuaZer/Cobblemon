@@ -196,6 +196,7 @@ class GliderBehaviour : RidingBehaviour<GliderSettings, RidingBehaviourState> {
 }
 
 class GliderSettings : RidingBehaviourSettings {
+    @Transient
     override val key = GliderBehaviour.KEY
 
     var glideSpeed: Expression = "0.1".asExpression()

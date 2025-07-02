@@ -77,6 +77,7 @@ class SubmarineBehaviour : BoatLikeBehaviour<SubmarineSettings, SubmarineState>(
 }
 
 class SubmarineSettings : BoatSettings() {
+    @Transient
     override val key: ResourceLocation = SubmarineBehaviour.KEY
 }
 

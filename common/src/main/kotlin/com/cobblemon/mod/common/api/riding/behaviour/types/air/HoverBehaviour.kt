@@ -472,6 +472,7 @@ class HoverBehaviour : RidingBehaviour<HoverSettings, HoverState> {
 }
 
 class HoverSettings : RidingBehaviourSettings {
+    @Transient
     override val key = HoverBehaviour.KEY
 
     var canJump = "true".asExpression()

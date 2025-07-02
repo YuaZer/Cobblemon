@@ -283,6 +283,7 @@ class VehicleBehaviour : RidingBehaviour<VehicleSettings, VehicleState> {
 }
 
 class VehicleSettings : RidingBehaviourSettings {
+    @Transient
     override val key = VehicleBehaviour.KEY
 
     var canJump = "true".asExpression()

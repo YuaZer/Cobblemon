@@ -354,6 +354,7 @@ class BoatBehaviour : BoatLikeBehaviour<BoatSettings, BoatState>() {
 }
 
 open class BoatSettings : RidingBehaviourSettings {
+    @Transient
     override val key = BoatBehaviour.KEY
 
     var terminalVelocity = "-2.0".asExpression()

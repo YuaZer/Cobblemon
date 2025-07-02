@@ -453,6 +453,7 @@ class HorseBehaviour : RidingBehaviour<HorseSettings, HorseState> {
 }
 
 class HorseSettings : RidingBehaviourSettings {
+    @Transient
     override val key = HorseBehaviour.KEY
 
     var canJump = "true".asExpression()

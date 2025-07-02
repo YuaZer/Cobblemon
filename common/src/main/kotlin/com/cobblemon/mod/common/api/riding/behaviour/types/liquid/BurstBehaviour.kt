@@ -231,6 +231,7 @@ class BurstBehaviour : RidingBehaviour<BurstSettings, BurstState> {
 }
 
 class BurstSettings : RidingBehaviourSettings {
+    @Transient
     override val key = BurstBehaviour.KEY
 
     var dashSpeed = 1F

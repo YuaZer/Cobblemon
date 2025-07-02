@@ -271,6 +271,7 @@ class DolphinBehaviour : RidingBehaviour<DolphinSettings, DolphinState> {
 }
 
 class DolphinSettings : RidingBehaviourSettings {
+    @Transient
     override val key = DolphinBehaviour.KEY
 
     var canJump = "true".asExpression()

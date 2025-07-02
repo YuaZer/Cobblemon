@@ -282,6 +282,7 @@ class HelicopterBehaviour : RidingBehaviour<HelicopterSettings, RidingBehaviourS
 
 
 class HelicopterSettings : RidingBehaviourSettings {
+    @Transient
     override val key = HelicopterBehaviour.KEY
 
     var gravity: Expression = "1.0".asExpression()

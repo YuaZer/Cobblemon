@@ -75,6 +75,7 @@ object FallStrategy : CompositeRidingStrategy<FallCompositeSettings> {
 }
 
 class FallCompositeSettings : CompositeSettings() {
+    @Transient
     override val key = FallStrategy.key
 
     var minimumForwardSpeed: Expression = "0.0".asExpression()
