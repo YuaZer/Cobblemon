@@ -46,6 +46,7 @@ class CookingPotMenu : RecipeBookMenu<CraftingInput, CookingPotRecipeBase>, Cont
     val containerData: ContainerData
     private val recipeType: RecipeType<CookingPotRecipe> = CobblemonRecipeTypes.COOKING_POT_COOKING
     private val quickCheck = RecipeManager.createCheck(CobblemonRecipeTypes.COOKING_POT_COOKING)
+    val blockEntity: CampfireBlockEntity?
 
     constructor(containerId: Int, playerInventory: Inventory) : super(CobblemonMenuType.COOKING_POT, containerId) {
         this.playerInventory = playerInventory
@@ -53,6 +54,7 @@ class CookingPotMenu : RecipeBookMenu<CraftingInput, CookingPotRecipeBase>, Cont
             CampfireBlockEntity.Companion.CRAFTING_GRID_WIDTH,
             CampfireBlockEntity.Companion.CRAFTING_GRID_WIDTH
         )
+        this.blockEntity = null
         this.resultContainer = ResultContainer()
         this.containerData = SimpleContainerData(3)
         this.addDataSlots(containerData)
@@ -61,11 +63,12 @@ class CookingPotMenu : RecipeBookMenu<CraftingInput, CookingPotRecipeBase>, Cont
         initializeSlots(playerInventory)
     }
 
-    constructor(containerId: Int, playerInventory: Inventory, container: CraftingContainer, containerData: ContainerData) : super(
+    constructor(containerId: Int, playerInventory: Inventory, container: CraftingContainer, containerData: ContainerData, blockEntity: CampfireBlockEntity) : super(
         CobblemonMenuType.COOKING_POT, containerId) {
         this.playerInventory = playerInventory
         this.container = container
         this.containerData = containerData
+        this.blockEntity = blockEntity
         this.addDataSlots(containerData)
         this.resultContainer = ResultContainer()
         this.player = playerInventory.player
@@ -92,7 +95,7 @@ class CookingPotMenu : RecipeBookMenu<CraftingInput, CookingPotRecipeBase>, Cont
         }
 
         addSlot(CookingPotPreviewSlot(this.container,
-            CampfireBlockEntity.Companion.PREVIEW_ITEM_SLOT, resultSlotX, resultSlotY))
+            CampfireBlockEntity.Companion.PREVIEW_ITEM_SLOT, resultSlotX, resultSlotY) {blockEntity?.previewItem ?: ItemStack.EMPTY})
 
         for ((index, _) in CampfireBlockEntity.Companion.PLAYER_INVENTORY_SLOTS.withIndex()) {
             val i = index / CampfireBlockEntity.Companion.PLAYER_INVENTORY_WIDTH
