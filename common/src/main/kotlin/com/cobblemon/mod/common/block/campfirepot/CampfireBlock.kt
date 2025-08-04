@@ -307,6 +307,7 @@ class CampfireBlock(settings: Properties) : BaseEntityBlock(settings), SimpleWat
             val blockEntity = level.getBlockEntity(pos)
             if (blockEntity is CampfireBlockEntity) {
                 if (level is ServerLevel) {
+                    blockEntity.setItem(PREVIEW_ITEM_SLOT, ItemStack.EMPTY)
                     Containers.dropContents(level, pos, blockEntity)
                     val potItem = blockEntity.getPotItem() ?: ItemStack.EMPTY
 
