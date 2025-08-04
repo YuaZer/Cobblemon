@@ -18,14 +18,12 @@ class CookingPotPreviewSlot(
     container: CraftingContainer,
     index: Int,
     x: Int,
-    y: Int,
-    val getPreviewItem: () -> ItemStack
+    y: Int
 ) : Slot(container, index, x, y) {
     override fun isActive(): Boolean {
         return container.getItem(RESULT_SLOT).isEmpty
     }
 
-    override fun getItem(): ItemStack = getPreviewItem()
     override fun isFake(): Boolean = true
     override fun mayPlace(stack: ItemStack): Boolean = false
     override fun mayPickup(player: Player): Boolean = false

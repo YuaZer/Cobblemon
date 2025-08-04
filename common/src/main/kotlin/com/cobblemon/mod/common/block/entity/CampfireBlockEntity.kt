@@ -160,7 +160,7 @@ class CampfireBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlock
 
             recipe.applySeasoning(cookedItem, campfireBlockEntity.getSeasonings())
 
-            campfireBlockEntity.previewItem = cookedItem
+            campfireBlockEntity.setItem(PREVIEW_ITEM_SLOT, cookedItem)
 
             if (campfireBlockEntity.isLidOpen) {
                 campfireBlockEntity.cookingProgress = 0
@@ -204,7 +204,6 @@ class CampfireBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlock
         }
     }
 
-    var previewItem: ItemStack = ItemStack.EMPTY
     private val runningSound = CobblemonSounds.CAMPFIRE_POT_COOK
     private var cookingProgress: Int = 0
     private var cookingTotalTime: Int = COOKING_TOTAL_TIME
@@ -340,7 +339,7 @@ class CampfireBlockEntity(pos: BlockPos, state: BlockState) : BaseContainerBlock
         containerId: Int,
         inventory: Inventory
     ): AbstractContainerMenu {
-        return CookingPotMenu(containerId, inventory, this, this.dataAccess, this)
+        return CookingPotMenu(containerId, inventory, this, this.dataAccess)
     }
 
     override fun getContainerSize() = this.items.size
