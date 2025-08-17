@@ -45,6 +45,17 @@
   "catchRate": 3,
   "eggCycles": 120,
   "baseFriendship": 0,
+  "riding": {
+    "seats": [
+      {
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    ]
+  },
   "moves": [
     "1:bulldoze",
     "1:dragonbreath",
@@ -613,7 +624,16 @@
               "STAMINA": "21-40"
             }
           }
-        }
+        },
+        "seats": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ]
       },
       "moves": [
         "1:bulldoze",

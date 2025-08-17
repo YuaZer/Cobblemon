@@ -51,6 +51,17 @@
     "fixed": false,
     "width": 1
   },
+  "riding": {
+    "seats": [
+      {
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    ]
+  },
   "drops": {
     "amount": 3,
     "entries": [
@@ -242,7 +253,16 @@
               "STAMINA": "41-60"
             }
           }
-        }
+        },
+        "seats": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ]
       },
       "preEvolution": "deerling",
       "evolutions": [],

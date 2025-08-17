@@ -45,6 +45,17 @@
   "eggCycles": 20,
   "baseFriendship": 50,
   "baseScale": 0.9,
+  "riding": {
+    "seats": [
+      {
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    ]
+  },
   "drops": {
     "amount": 2,
     "entries": [

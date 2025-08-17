@@ -60,7 +60,16 @@
           "STAMINA": "41-60"
         }
       }
-    }
+    },
+    "seats": [
+      {
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    ]
   },
   "behaviour": {
     "moving": {

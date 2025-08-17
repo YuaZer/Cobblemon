@@ -49,6 +49,17 @@
     "fixed": false,
     "width": 2
   },
+  "riding": {
+    "seats": [
+      {
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    ]
+  },
   "behaviour": {
     "moving": {
       "fly": {

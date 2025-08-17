@@ -47,6 +47,17 @@
     "fixed": false,
     "width": 0.55
   },
+  "riding": {
+    "seats": [
+      {
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    ]
+  },
   "moves": [
     "1:astonish",
     "1:doubleteam",
@@ -665,7 +676,16 @@
               "STAMINA": "21-40"
             }
           }
-        }
+        },
+        "seats": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ]
       },
       "moves": [
         "1:astonish",

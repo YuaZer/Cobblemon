@@ -49,6 +49,17 @@
     "fixed": false,
     "width": 1
   },
+  "riding": {
+    "seats": [
+      {
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    ]
+  },
   "moves": [
     "1:pound",
     "1:megadrain",

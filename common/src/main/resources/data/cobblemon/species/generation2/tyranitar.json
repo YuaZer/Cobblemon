@@ -61,7 +61,16 @@
           "STAMINA": "21-40"
         }
       }
-    }
+    },
+    "seats": [
+      {
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    ]
   },
   "behaviour": {
     "moving": {
@@ -341,7 +350,16 @@
               "STAMINA": "21-40"
             }
           }
-        }
+        },
+        "seats": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ]
       },
       "evolutions": [],
       "battleOnly": true,

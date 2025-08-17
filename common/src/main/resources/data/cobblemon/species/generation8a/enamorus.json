@@ -44,6 +44,17 @@
   "catchRate": 3,
   "eggCycles": 20,
   "baseFriendship": 50,
+  "riding": {
+    "seats": [
+      {
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    ]
+  },
   "moves": [
     "1:astonish",
     "1:fairywind",
@@ -184,7 +195,16 @@
               "STAMINA": "21-40"
             }
           }
-        }
+        },
+        "seats": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ]
       },
       "evolutions": [],
       "battleOnly": false

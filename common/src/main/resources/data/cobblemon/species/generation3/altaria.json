@@ -70,7 +70,16 @@
           "STAMINA": "21-40"
         }
       }
-    }
+    },
+    "seats": [
+      {
+        "offset": {
+          "x": 0,
+          "y": 0,
+          "z": 0
+        }
+      }
+    ]
   },
   "drops": {
     "amount": 4,
@@ -293,7 +302,16 @@
               "STAMINA": "21-40"
             }
           }
-        }
+        },
+        "seats": [
+          {
+            "offset": {
+              "x": 0,
+              "y": 0,
+              "z": 0
+            }
+          }
+        ]
       },
       "evolutions": [],
       "battleOnly": true,
