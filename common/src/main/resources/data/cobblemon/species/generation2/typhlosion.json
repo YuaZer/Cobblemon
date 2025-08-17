@@ -42,24 +42,35 @@
   "catchRate": 45,
   "eggCycles": 20,
   "baseFriendship": 50,
-  "features": [
-    "hisuian"
-  ],
   "baseScale": 0.65,
   "hitbox": {
-    "width": 1.35,
     "height": 2.65,
-    "fixed": false
+    "fixed": false,
+    "width": 1.35
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "41-60",
+          "JUMP": "0-20",
+          "SKILL": "41-60",
+          "SPEED": "41-60",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
-    "resting": {
-      "canSleep": true,
-      "light": "0-4"
-    },
     "moving": {
       "walk": {
         "walkSpeed": 0.15
       }
+    },
+    "resting": {
+      "canSleep": true,
+      "light": "0-4"
     }
   },
   "drops": {
@@ -412,5 +423,8 @@
       "evolutions": [],
       "battleOnly": false
     }
+  ],
+  "features": [
+    "hisuian"
   ]
 }

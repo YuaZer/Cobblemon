@@ -44,9 +44,23 @@
   "baseFriendship": 50,
   "baseScale": 1.15,
   "hitbox": {
-    "width": 1.4,
     "height": 1.85,
-    "fixed": false
+    "fixed": false,
+    "width": 1.4
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "0-20",
+          "SKILL": "21-40",
+          "SPEED": "41-60",
+          "STAMINA": "41-60"
+        }
+      }
+    }
   },
   "behaviour": {
     "resting": {

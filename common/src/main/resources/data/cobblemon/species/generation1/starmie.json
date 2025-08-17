@@ -45,17 +45,32 @@
   "baseFriendship": 50,
   "baseScale": 1.1,
   "hitbox": {
-    "width": 0.8,
     "height": 1.1,
-    "fixed": false
+    "fixed": false,
+    "width": 0.8
+  },
+  "riding": {
+    "behaviours": {
+      "LIQUID": {
+        "key": "cobblemon:liquid/burst",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    },
+    "seats": []
   },
   "behaviour": {
     "moving": {
       "swim": {
-        "swimSpeed": 0.3,
         "canBreatheUnderwater": true,
+        "canSwimInLava": false,
         "canSwimInWater": true,
-        "canSwimInLava": false
+        "swimSpeed": 0.3
       }
     },
     "resting": {
@@ -201,26 +216,5 @@
     "special:refresh"
   ],
   "preEvolution": "staryu",
-  "evolutions": [],
-  "riding": {
-    "stats": {
-      "SPEED": {
-        "ranges": "40-80"
-      },
-      "ACCELERATION": {
-        "ranges": "50-100"
-      },
-      "SKILL": {
-        "ranges": "5-10"
-      },
-      "JUMP": {
-        "ranges": "5-10"
-      },
-      "STAMINA": {
-        "ranges": "50-100"
-      }
-    },
-    "seats": [],
-    "behaviour": null
-  }
+  "evolutions": []
 }

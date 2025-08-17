@@ -45,12 +45,25 @@
   "baseFriendship": 50,
   "baseScale": 1.2,
   "hitbox": {
-    "width": 2.2,
     "height": 2,
-    "fixed": false
+    "fixed": false,
+    "width": 2.2
   },
-  "standingEyeHeight": 0.4,
-  "swimmingEyeHeight": 0.4,
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "41-60",
+          "JUMP": "41-60",
+          "SKILL": "21-40",
+          "SPEED": "41-60",
+          "STAMINA": "61-80"
+        }
+      }
+    },
+    "seats": []
+  },
   "behaviour": {
     "moving": {
       "walk": {
@@ -250,32 +263,24 @@
         "speed": 80
       },
       "baseExperienceYield": 313,
-      "dynamaxBlocked": true,
-      "evolutions": [],
-      "battleOnly": true,
       "riding": {
-        "stats": {
-          "SPEED": {
-            "ranges": "20-50"
-          },
-          "ACCELERATION": {
-            "ranges": "10-65"
-          },
-          "SKILL": {
-            "ranges": "40-85"
-          },
-          "JUMP": {
-            "ranges": "20-40"
-          },
-          "STAMINA": {
-            "ranges": "40-85"
+        "behaviours": {
+          "LAND": {
+            "key": "cobblemon:land/horse",
+            "stats": {
+              "ACCELERATION": "21-40",
+              "JUMP": "21-40",
+              "SKILL": "21-40",
+              "SPEED": "21-40",
+              "STAMINA": "21-40"
+            }
           }
         },
-        "seats": [],
-        "behaviour": {
-          "key": "cobblemon:land/horse"
-        }
-      }
+        "seats": []
+      },
+      "evolutions": [],
+      "battleOnly": true,
+      "dynamaxBlocked": true
     },
     {
       "name": "Gmax",
@@ -294,32 +299,11 @@
       "aspects": [
         "gmax"
       ],
-      "dynamaxBlocked": true,
       "evolutions": [],
-      "battleOnly": true
+      "battleOnly": true,
+      "dynamaxBlocked": true
     }
   ],
-  "riding": {
-    "stats": {
-      "SPEED": {
-        "ranges": "20-40"
-      },
-      "ACCELERATION": {
-        "ranges": "10-60"
-      },
-      "SKILL": {
-        "ranges": "40-80"
-      },
-      "JUMP": {
-        "ranges": "20-40"
-      },
-      "STAMINA": {
-        "ranges": "40-80"
-      }
-    },
-    "seats": [],
-    "behaviour": {
-      "key": "cobblemon:land/horse"
-    }
-  }
+  "standingEyeHeight": 0.4,
+  "swimmingEyeHeight": 0.4
 }

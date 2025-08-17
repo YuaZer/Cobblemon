@@ -45,16 +45,30 @@
   "baseFriendship": 50,
   "baseScale": 0.85,
   "hitbox": {
-    "width": 0.9,
     "height": 1.4,
-    "fixed": false
+    "fixed": false,
+    "width": 0.9
+  },
+  "riding": {
+    "behaviours": {
+      "LIQUID": {
+        "key": "cobblemon:liquid/burst",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
       "swim": {
         "canBreatheUnderwater": true,
-        "canSwimInWater": true,
         "canSwimInLava": false,
+        "canSwimInWater": true,
         "swimSpeed": "0.2"
       }
     }
@@ -220,17 +234,17 @@
   "preEvolution": "mudkip",
   "evolutions": [
     {
-      "id": "marshtomp_swampert",
-      "variant": "level_up",
-      "result": "swampert",
       "consumeHeldItem": false,
+      "id": "marshtomp_swampert",
       "learnableMoves": [],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 36
+          "minLevel": 36,
+          "variant": "level"
         }
-      ]
+      ],
+      "result": "swampert",
+      "variant": "level_up"
     }
   ]
 }

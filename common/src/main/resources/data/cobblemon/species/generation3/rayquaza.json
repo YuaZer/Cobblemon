@@ -46,9 +46,43 @@
   "baseFriendship": 0,
   "baseScale": 1.5,
   "hitbox": {
-    "width": 2.5,
     "height": 3.8,
-    "fixed": false
+    "fixed": false,
+    "width": 2.5
+  },
+  "riding": {
+    "behaviours": {
+      "AIR": {
+        "key": "cobblemon:air/jet",
+        "stats": {
+          "ACCELERATION": "81-100",
+          "JUMP": "81-100",
+          "SKILL": "81-100",
+          "SPEED": "81-100",
+          "STAMINA": "81-100"
+        }
+      },
+      "LAND": {
+        "key": "cobblemon:air/hover",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      },
+      "LIQUID": {
+        "key": "cobblemon:liquid/dolphin",
+        "stats": {
+          "ACCELERATION": "61-80",
+          "JUMP": "61-80",
+          "SKILL": "61-80",
+          "SPEED": "61-80",
+          "STAMINA": "61-80"
+        }
+      }
+    }
   },
   "drops": {
     "amount": 5,
@@ -254,9 +288,43 @@
       },
       "baseExperienceYield": 390,
       "catchRate": 45,
-      "dynamaxBlocked": true,
+      "riding": {
+        "behaviours": {
+          "AIR": {
+            "key": "cobblemon:air/jet",
+            "stats": {
+              "ACCELERATION": "21-40",
+              "JUMP": "21-40",
+              "SKILL": "21-40",
+              "SPEED": "21-40",
+              "STAMINA": "21-40"
+            }
+          },
+          "LAND": {
+            "key": "cobblemon:air/hover",
+            "stats": {
+              "ACCELERATION": "21-40",
+              "JUMP": "21-40",
+              "SKILL": "21-40",
+              "SPEED": "21-40",
+              "STAMINA": "21-40"
+            }
+          },
+          "LIQUID": {
+            "key": "cobblemon:liquid/dolphin",
+            "stats": {
+              "ACCELERATION": "21-40",
+              "JUMP": "21-40",
+              "SKILL": "21-40",
+              "SPEED": "21-40",
+              "STAMINA": "21-40"
+            }
+          }
+        }
+      },
       "evolutions": [],
-      "battleOnly": true
+      "battleOnly": true,
+      "dynamaxBlocked": true
     }
   ]
 }

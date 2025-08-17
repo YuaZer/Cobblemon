@@ -45,9 +45,9 @@
   "baseFriendship": 100,
   "baseScale": 1,
   "hitbox": {
-    "width": 1,
     "height": 1,
-    "fixed": false
+    "fixed": false,
+    "width": 1
   },
   "moves": [
     "1:pound",

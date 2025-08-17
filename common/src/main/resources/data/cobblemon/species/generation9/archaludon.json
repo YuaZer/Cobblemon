@@ -43,6 +43,20 @@
   "catchRate": 10,
   "eggCycles": 30,
   "baseFriendship": 50,
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
+  },
   "moves": [
     "1:electroshot",
     "1:leer",

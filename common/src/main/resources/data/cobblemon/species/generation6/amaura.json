@@ -45,19 +45,33 @@
   "baseFriendship": 50,
   "baseScale": 1.2,
   "hitbox": {
-    "width": 1,
     "height": 2.15,
-    "fixed": false
+    "fixed": false,
+    "width": 1
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
-    "resting": {
-      "canSleep": true,
-      "light": "0-4"
-    },
     "moving": {
       "walk": {
         "walkSpeed": 0.12
       }
+    },
+    "resting": {
+      "canSleep": true,
+      "light": "0-4"
     }
   },
   "drops": {
@@ -194,23 +208,23 @@
   ],
   "evolutions": [
     {
-      "id": "amaura_aurorus",
-      "variant": "level_up",
-      "result": "aurorus",
       "consumeHeldItem": false,
+      "id": "amaura_aurorus",
       "learnableMoves": [
         "freezedry"
       ],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 39
+          "minLevel": 39,
+          "variant": "level"
         },
         {
-          "variant": "time_range",
-          "range": "night"
+          "range": "night",
+          "variant": "time_range"
         }
-      ]
+      ],
+      "result": "aurorus",
+      "variant": "level_up"
     }
   ]
 }

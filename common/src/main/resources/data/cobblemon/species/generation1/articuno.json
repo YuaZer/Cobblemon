@@ -44,14 +44,36 @@
   "catchRate": 3,
   "eggCycles": 80,
   "baseFriendship": 35,
-  "features": [
-    "galarian"
-  ],
   "baseScale": 1.5,
   "hitbox": {
-    "width": 0.7,
     "height": 1.8,
-    "fixed": false
+    "fixed": false,
+    "width": 0.7
+  },
+  "riding": {
+    "behaviours": {
+      "AIR": {
+        "key": "cobblemon:air/bird",
+        "stats": {
+          "ACCELERATION": "61-80",
+          "JUMP": "61-80",
+          "SKILL": "41-60",
+          "SPEED": "61-80",
+          "STAMINA": "81-100"
+        }
+      },
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    },
+    "seats": []
   },
   "behaviour": {
     "moving": {
@@ -241,6 +263,29 @@
         "speed": 0
       },
       "eggCycles": 120,
+      "riding": {
+        "behaviour": {
+          "key": "cobblemon:air/bird"
+        },
+        "seats": [],
+        "stats": {
+          "ACCELERATION": {
+            "ranges": "25-50"
+          },
+          "JUMP": {
+            "ranges": "25-60"
+          },
+          "SKILL": {
+            "ranges": "50-80"
+          },
+          "SPEED": {
+            "ranges": "35-75"
+          },
+          "STAMINA": {
+            "ranges": "35-75"
+          }
+        }
+      },
       "drops": {
         "amount": 6,
         "entries": [
@@ -346,68 +391,10 @@
         "legacy:snore"
       ],
       "evolutions": [],
-      "battleOnly": false,
-      "riding": {
-        "stats": {
-          "SPEED": {
-            "ranges": "35-75"
-          },
-          "ACCELERATION": {
-            "ranges": "25-50"
-          },
-          "SKILL": {
-            "ranges": "50-80"
-          },
-          "JUMP": {
-            "ranges": "25-60"
-          },
-          "STAMINA": {
-            "ranges": "35-75"
-          }
-        },
-        "seats": [],
-        "behaviour": {
-          "key": "cobblemon:air/bird"
-        }
-      }
+      "battleOnly": false
     }
   ],
-  "riding": {
-    "stats": {
-      "SPEED": {
-        "ranges": {
-          "LAND": "10-20",
-          "AIR": "35-70"
-        }
-      },
-      "ACCELERATION": {
-        "ranges": {
-          "LAND": "70-90",
-          "AIR": "25-50"
-        }
-      },
-      "SKILL": {
-        "ranges": {
-          "LAND": "30-60",
-          "AIR": "50-80"
-        }
-      },
-      "JUMP": {
-        "ranges": {
-          "LAND": "25-50",
-          "AIR": "25-60"
-        }
-      },
-      "STAMINA": {
-        "ranges": {
-          "LAND": "40-80",
-          "AIR": "35-75"
-        }
-      }
-    },
-    "seats": [],
-    "behaviour": {
-      "key": "cobblemon:land/horse"
-    }
-  }
+  "features": [
+    "galarian"
+  ]
 }

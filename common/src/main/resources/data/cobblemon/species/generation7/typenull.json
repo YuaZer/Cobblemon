@@ -43,9 +43,23 @@
   "baseFriendship": 0,
   "baseScale": 1,
   "hitbox": {
-    "width": 1,
     "height": 1,
-    "fixed": false
+    "fixed": false,
+    "width": 1
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "moves": [
     "1:tackle",
@@ -134,19 +148,19 @@
   ],
   "evolutions": [
     {
-      "id": "typenull_silvally",
-      "variant": "level_up",
-      "result": "silvally",
       "consumeHeldItem": false,
+      "id": "typenull_silvally",
       "learnableMoves": [
         "multiattack"
       ],
       "requirements": [
         {
-          "variant": "friendship",
-          "amount": 160
+          "amount": 160,
+          "variant": "friendship"
         }
-      ]
+      ],
+      "result": "silvally",
+      "variant": "level_up"
     }
   ]
 }

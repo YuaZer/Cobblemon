@@ -45,25 +45,51 @@
   "baseFriendship": 50,
   "baseScale": 0.8,
   "hitbox": {
-    "width": 1.8,
     "height": 3,
-    "fixed": false
+    "fixed": false,
+    "width": 1.8
+  },
+  "riding": {
+    "behaviours": {
+      "LIQUID": {
+        "key": "cobblemon:liquid/dolphin",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
       "swim": {
-        "swimSpeed": 0.3,
-        "canBreatheUnderwater": true
+        "canBreatheUnderwater": true,
+        "swimSpeed": 0.3
       },
       "walk": {
-        "walkSpeed": 0.14,
-        "avoidsLand": true
+        "avoidsLand": true,
+        "walkSpeed": 0.14
       }
     },
     "resting": {
       "canSleep": true,
       "light": "0-4"
     }
+  },
+  "drops": {
+    "amount": 3,
+    "entries": [
+      {
+        "item": "minecraft:bone",
+        "quantityRange": "0-2"
+      },
+      {
+        "item": "minecraft:cod"
+      }
+    ]
   },
   "moves": [
     "1:powdersnow",
@@ -137,17 +163,5 @@
     "legacy:round",
     "legacy:snore"
   ],
-  "evolutions": [],
-  "drops": {
-    "amount": 3,
-    "entries": [
-      {
-        "item": "minecraft:bone",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "minecraft:cod"
-      }
-    ]
-  }
+  "evolutions": []
 }

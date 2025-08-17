@@ -44,20 +44,34 @@
   "baseFriendship": 50,
   "baseScale": 0.85,
   "hitbox": {
-    "width": 1.8,
     "height": 1,
-    "fixed": false
+    "fixed": false,
+    "width": 1.8
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "61-80",
+          "JUMP": "0-20",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "41-60"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
+      "swim": {
+        "canBreatheUnderwater": true,
+        "canSwimInLava": false,
+        "canSwimInWater": true,
+        "swimSpeed": 0.1
+      },
       "walk": {
         "walkSpeed": 0.41
-      },
-      "swim": {
-        "swimSpeed": 0.1,
-        "canSwimInWater": true,
-        "canBreatheUnderwater": true,
-        "canSwimInLava": false
       }
     }
   },
@@ -216,22 +230,22 @@
       "aspects": [
         "gmax"
       ],
-      "dynamaxBlocked": true,
       "behaviour": {
         "moving": {
+          "swim": {
+            "canBreatheUnderwater": true,
+            "canSwimInLava": false,
+            "canSwimInWater": true,
+            "swimSpeed": "0.2"
+          },
           "walk": {
             "walkSpeed": 0.41
-          },
-          "swim": {
-            "swimSpeed": "0.2",
-            "canSwimInWater": true,
-            "canBreatheUnderwater": true,
-            "canSwimInLava": false
           }
         }
       },
       "evolutions": [],
-      "battleOnly": true
+      "battleOnly": true,
+      "dynamaxBlocked": true
     }
   ]
 }

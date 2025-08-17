@@ -44,17 +44,38 @@
   "catchRate": 10,
   "eggCycles": 120,
   "baseFriendship": 0,
-  "dynamaxBlocked": true,
   "baseScale": 1,
   "hitbox": {
-    "width": 1,
     "height": 1,
-    "fixed": false
+    "fixed": false,
+    "width": 1
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
     "entityInteract": {
       "avoidedBySkeleton": true
     }
+  },
+  "drops": {
+    "amount": 1,
+    "entries": [
+      {
+        "item": "minecraft:diamond_sword"
+      }
+    ]
   },
   "moves": [
     "1:sacredsword",
@@ -180,16 +201,23 @@
         "speed": 148
       },
       "baseExperienceYield": 350,
+      "riding": {
+        "behaviours": {
+          "LAND": {
+            "key": "cobblemon:land/horse",
+            "stats": {
+              "ACCELERATION": "21-40",
+              "JUMP": "21-40",
+              "SKILL": "21-40",
+              "SPEED": "21-40",
+              "STAMINA": "21-40"
+            }
+          }
+        }
+      },
       "evolutions": [],
       "battleOnly": true
     }
   ],
-  "drops": {
-    "amount": 1,
-    "entries": [
-      {
-        "item": "minecraft:diamond_sword"
-      }
-    ]
-  }
+  "dynamaxBlocked": true
 }

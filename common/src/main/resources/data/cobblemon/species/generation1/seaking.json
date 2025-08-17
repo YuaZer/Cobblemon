@@ -44,22 +44,37 @@
   "baseFriendship": 50,
   "baseScale": 0.7,
   "hitbox": {
-    "width": 1.4,
     "height": 1.3,
-    "fixed": false
+    "fixed": false,
+    "width": 1.4
+  },
+  "riding": {
+    "behaviours": {
+      "LIQUID": {
+        "key": "cobblemon:liquid/submarine",
+        "stats": {
+          "ACCELERATION": "41-60",
+          "JUMP": "21-40",
+          "SKILL": "0-20",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    },
+    "seats": []
   },
   "behaviour": {
     "moving": {
       "canLook": false,
-      "walk": {
-        "walkSpeed": 0.17,
-        "avoidsLand": true
-      },
       "swim": {
-        "swimSpeed": 0.1,
         "canBreatheUnderwater": true,
+        "canSwimInLava": false,
         "canSwimInWater": true,
-        "canSwimInLava": false
+        "swimSpeed": 0.1
+      },
+      "walk": {
+        "avoidsLand": true,
+        "walkSpeed": 0.17
       }
     }
   },
@@ -194,26 +209,5 @@
     "legacy:watergun"
   ],
   "preEvolution": "goldeen",
-  "evolutions": [],
-  "riding": {
-    "stats": {
-      "SPEED": {
-        "ranges": "25-50"
-      },
-      "ACCELERATION": {
-        "ranges": "30-60"
-      },
-      "SKILL": {
-        "ranges": "15-30"
-      },
-      "JUMP": {
-        "ranges": "25-50"
-      },
-      "STAMINA": {
-        "ranges": "25-50"
-      }
-    },
-    "seats": [],
-    "behaviour": null
-  }
+  "evolutions": []
 }

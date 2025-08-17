@@ -42,12 +42,25 @@
   "catchRate": 45,
   "eggCycles": 20,
   "baseFriendship": 50,
-  "standingEyeHeight": 0.45,
   "baseScale": 1,
   "hitbox": {
-    "width": 2.3,
     "height": 2.5,
-    "fixed": false
+    "fixed": false,
+    "width": 2.3
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "41-60",
+          "SKILL": "41-60",
+          "SPEED": "41-60",
+          "STAMINA": "61-80"
+        }
+      }
+    }
   },
   "drops": {
     "amount": 8,
@@ -179,5 +192,6 @@
     "legacy:swagger",
     "legacy:toxic"
   ],
-  "evolutions": []
+  "evolutions": [],
+  "standingEyeHeight": 0.45
 }

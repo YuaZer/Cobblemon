@@ -45,9 +45,23 @@
   "baseFriendship": 50,
   "baseScale": 0.8,
   "hitbox": {
-    "width": 1.8,
     "height": 2.4,
-    "fixed": false
+    "fixed": false,
+    "width": 1.8
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
@@ -62,6 +76,19 @@
       "canSleep": true,
       "light": "0-4"
     }
+  },
+  "drops": {
+    "amount": 4,
+    "entries": [
+      {
+        "item": "minecraft:bone",
+        "quantityRange": "0-2"
+      },
+      {
+        "item": "minecraft:feather",
+        "quantityRange": "0-2"
+      }
+    ]
   },
   "moves": [
     "1:tackle",
@@ -155,18 +182,5 @@
     "legacy:round",
     "legacy:snore"
   ],
-  "evolutions": [],
-  "drops": {
-    "amount": 4,
-    "entries": [
-      {
-        "item": "minecraft:bone",
-        "quantityRange": "0-2"
-      },
-      {
-        "item": "minecraft:feather",
-        "quantityRange": "0-2"
-      }
-    ]
-  }
+  "evolutions": []
 }

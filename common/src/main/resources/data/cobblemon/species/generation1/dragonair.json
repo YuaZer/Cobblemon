@@ -44,21 +44,56 @@
   "baseFriendship": 35,
   "baseScale": 0.9,
   "hitbox": {
-    "width": 1.1,
     "height": 2,
-    "fixed": false
+    "fixed": false,
+    "width": 1.1
+  },
+  "riding": {
+    "behaviours": {
+      "AIR": {
+        "key": "cobblemon:air/jet",
+        "stats": {
+          "ACCELERATION": "41-60",
+          "JUMP": "21-40",
+          "SKILL": "41-60",
+          "SPEED": "21-40",
+          "STAMINA": "41-60"
+        }
+      },
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      },
+      "LIQUID": {
+        "key": "cobblemon:liquid/dolphin",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "61-80",
+          "SKILL": "41-60",
+          "SPEED": "41-60",
+          "STAMINA": "41-60"
+        }
+      }
+    },
+    "seats": []
   },
   "behaviour": {
     "moving": {
-      "swim": {
-        "canBreatheUnderwater": true,
-        "canWalkOnWater": true,
-        "canSwimInWater": true,
-        "canSwimInLava": false,
-        "swimSpeed": "0.2"
-      },
       "fly": {
         "canFly": true
+      },
+      "swim": {
+        "canBreatheUnderwater": true,
+        "canSwimInLava": false,
+        "canSwimInWater": true,
+        "canWalkOnWater": true,
+        "swimSpeed": "0.2"
       },
       "walk": {
         "walkSpeed": 0.3
@@ -66,9 +101,11 @@
     },
     "resting": {
       "canSleep": true,
-      "times": "night",
+      "fluids": [
+        "#minecraft:water"
+      ],
       "light": "0-4",
-      "fluids": ["#minecraft:water"]
+      "times": "night"
     }
   },
   "drops": {
@@ -216,56 +253,20 @@
   "preEvolution": "dratini",
   "evolutions": [
     {
-      "id": "dragonair_dragonite",
-      "variant": "level_up",
-      "result": "dragonite",
       "consumeHeldItem": false,
+      "id": "dragonair_dragonite",
       "learnableMoves": [
         "wingattack",
         "hurricane"
       ],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 55
+          "minLevel": 55,
+          "variant": "level"
         }
-      ]
+      ],
+      "result": "dragonite",
+      "variant": "level_up"
     }
-  ],
-  "riding": {
-    "stats": {
-      "SPEED": {
-        "ranges": {
-          "LIQUID": "25-50",
-          "AIR": "25-50"
-        }
-      },
-      "ACCELERATION": {
-        "ranges": {
-          "LIQUID": "30-60",
-          "AIR": "30-60"
-        }
-      },
-      "SKILL": {
-        "ranges": {
-          "LIQUID": "30-60",
-          "AIR": "30-60"
-        }
-      },
-      "JUMP": {
-        "ranges": {
-          "LIQUID": "25-50",
-          "AIR": "25-50"
-        }
-      },
-      "STAMINA": {
-        "ranges": {
-          "LIQUID": "35-70",
-          "AIR": "35-70"
-        }
-      }
-    },
-    "seats": [],
-    "behaviour": null
-  }
+  ]
 }

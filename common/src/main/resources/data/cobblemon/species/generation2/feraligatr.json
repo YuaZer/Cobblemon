@@ -44,25 +44,49 @@
   "baseFriendship": 50,
   "baseScale": 1.05,
   "hitbox": {
-    "width": 1.2,
     "height": 2.1,
-    "fixed": false
+    "fixed": false,
+    "width": 1.2
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "41-60",
+          "STAMINA": "41-60"
+        }
+      },
+      "LIQUID": {
+        "key": "cobblemon:liquid/submarine",
+        "stats": {
+          "ACCELERATION": "41-60",
+          "JUMP": "0-20",
+          "SKILL": "21-40",
+          "SPEED": "61-80",
+          "STAMINA": "41-60"
+        }
+      }
+    }
   },
   "behaviour": {
-    "resting": {
-      "canSleep": true,
-      "light": "0-4"
-    },
     "moving": {
       "swim": {
         "canBreatheUnderwater": true,
-        "canSwimInWater": true,
         "canSwimInLava": false,
+        "canSwimInWater": true,
         "swimSpeed": "0.2"
       },
       "walk": {
         "walkSpeed": 0.2
       }
+    },
+    "resting": {
+      "canSleep": true,
+      "light": "0-4"
     }
   },
   "drops": {

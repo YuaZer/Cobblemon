@@ -43,22 +43,36 @@
   "baseFriendship": 50,
   "baseScale": 0.6,
   "hitbox": {
-    "width": 0.9,
     "height": 2,
-    "fixed": false
+    "fixed": false,
+    "width": 0.9
+  },
+  "riding": {
+    "behaviours": {
+      "LIQUID": {
+        "key": "cobblemon:liquid/burst",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
-    "resting": {
-      "canSleep": true,
-      "light": "0-4"
-    },
     "moving": {
       "swim": {
         "canBreatheUnderwater": true,
-        "canSwimInWater": true,
         "canSwimInLava": false,
+        "canSwimInWater": true,
         "swimSpeed": "0.2"
       }
+    },
+    "resting": {
+      "canSleep": true,
+      "light": "0-4"
     }
   },
   "drops": {
@@ -194,19 +208,19 @@
   "preEvolution": "froakie",
   "evolutions": [
     {
-      "id": "frogadier_greninja",
-      "variant": "level_up",
-      "result": "greninja",
       "consumeHeldItem": false,
+      "id": "frogadier_greninja",
       "learnableMoves": [
         "watershuriken"
       ],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 36
+          "minLevel": 36,
+          "variant": "level"
         }
-      ]
+      ],
+      "result": "greninja",
+      "variant": "level_up"
     }
   ]
 }

@@ -45,14 +45,11 @@
   "catchRate": 75,
   "eggCycles": 20,
   "baseFriendship": 50,
-  "features": [
-    "season"
-  ],
   "baseScale": 1.05,
   "hitbox": {
-    "width": 1,
     "height": 1.9,
-    "fixed": false
+    "fixed": false,
+    "width": 1
   },
   "drops": {
     "amount": 3,
@@ -233,6 +230,20 @@
       "aspects": [
         "autumn"
       ],
+      "riding": {
+        "behaviours": {
+          "LAND": {
+            "key": "cobblemon:land/horse",
+            "stats": {
+              "ACCELERATION": "21-40",
+              "JUMP": "61-80",
+              "SKILL": "41-60",
+              "SPEED": "41-60",
+              "STAMINA": "41-60"
+            }
+          }
+        }
+      },
       "preEvolution": "deerling",
       "evolutions": [],
       "battleOnly": false
@@ -257,5 +268,8 @@
       "evolutions": [],
       "battleOnly": false
     }
+  ],
+  "features": [
+    "season"
   ]
 }

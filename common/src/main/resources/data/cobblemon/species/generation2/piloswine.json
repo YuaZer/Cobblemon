@@ -45,9 +45,23 @@
   "baseFriendship": 50,
   "baseScale": 1,
   "hitbox": {
-    "width": 1,
     "height": 1.2,
-    "fixed": false
+    "fixed": false,
+    "width": 1
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "0-20",
+          "JUMP": "0-20",
+          "SKILL": "41-60",
+          "SPEED": "21-40",
+          "STAMINA": "41-60"
+        }
+      }
+    }
   },
   "behaviour": {
     "resting": {
@@ -201,19 +215,19 @@
   "preEvolution": "swinub",
   "evolutions": [
     {
-      "id": "piloswine_mamoswine",
-      "variant": "level_up",
-      "result": "mamoswine",
       "consumeHeldItem": false,
+      "id": "piloswine_mamoswine",
       "learnableMoves": [
         "doublehit"
       ],
       "requirements": [
         {
-          "variant": "has_move",
-          "move": "ancientpower"
+          "move": "ancientpower",
+          "variant": "has_move"
         }
-      ]
+      ],
+      "result": "mamoswine",
+      "variant": "level_up"
     }
   ]
 }

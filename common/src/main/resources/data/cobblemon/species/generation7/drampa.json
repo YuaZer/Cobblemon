@@ -43,12 +43,35 @@
   "catchRate": 70,
   "eggCycles": 20,
   "baseFriendship": 50,
-  "standingEyeHeight": 0.7,
   "baseScale": 1.1,
   "hitbox": {
-    "width": 3,
     "height": 2.85,
-    "fixed": false
+    "fixed": false,
+    "width": 3
+  },
+  "riding": {
+    "behaviours": {
+      "AIR": {
+        "key": "cobblemon:air/bird",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "41-60",
+          "SKILL": "41-60",
+          "SPEED": "21-40",
+          "STAMINA": "61-80"
+        }
+      },
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "41-60",
+          "SKILL": "41-60",
+          "SPEED": "0-20",
+          "STAMINA": "61-80"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
@@ -208,5 +231,6 @@
     "legacy:snore",
     "legacy:toxic"
   ],
-  "evolutions": []
+  "evolutions": [],
+  "standingEyeHeight": 0.7
 }

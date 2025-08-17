@@ -43,9 +43,9 @@
   "baseFriendship": 50,
   "baseScale": 0.75,
   "hitbox": {
-    "width": 0.55,
     "height": 1.3,
-    "fixed": false
+    "fixed": false,
+    "width": 0.55
   },
   "moves": [
     "1:astonish",
@@ -653,6 +653,20 @@
         "speed": 86
       },
       "baseExperienceYield": 182,
+      "riding": {
+        "behaviours": {
+          "LAND": {
+            "key": "cobblemon:land/vehicle",
+            "stats": {
+              "ACCELERATION": "21-40",
+              "JUMP": "21-40",
+              "SKILL": "21-40",
+              "SPEED": "21-40",
+              "STAMINA": "21-40"
+            }
+          }
+        }
+      },
       "moves": [
         "1:astonish",
         "1:doubleteam",

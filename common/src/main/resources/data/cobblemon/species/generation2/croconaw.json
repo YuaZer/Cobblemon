@@ -44,25 +44,39 @@
   "baseFriendship": 50,
   "baseScale": 0.6,
   "hitbox": {
-    "width": 0.9,
     "height": 1.9,
-    "fixed": false
+    "fixed": false,
+    "width": 0.9
+  },
+  "riding": {
+    "behaviours": {
+      "LIQUID": {
+        "key": "cobblemon:liquid/burst",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
-    "resting": {
-      "canSleep": true,
-      "light": "0-4"
-    },
     "moving": {
       "swim": {
         "canBreatheUnderwater": true,
-        "canSwimInWater": true,
         "canSwimInLava": false,
+        "canSwimInWater": true,
         "swimSpeed": "0.2"
       },
       "walk": {
         "walkSpeed": 0.2
       }
+    },
+    "resting": {
+      "canSleep": true,
+      "light": "0-4"
     }
   },
   "drops": {
@@ -221,17 +235,17 @@
   "preEvolution": "totodile",
   "evolutions": [
     {
-      "id": "croconaw_feraligatr",
-      "variant": "level_up",
-      "result": "feraligatr",
       "consumeHeldItem": false,
+      "id": "croconaw_feraligatr",
       "learnableMoves": [],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 30
+          "minLevel": 30,
+          "variant": "level"
         }
-      ]
+      ],
+      "result": "feraligatr",
+      "variant": "level_up"
     }
   ]
 }

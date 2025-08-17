@@ -42,13 +42,25 @@
   "catchRate": 75,
   "eggCycles": 20,
   "baseFriendship": 50,
-  "standingEyeHeight": 0.55,
-  "flyingEyeHeight": 0.55,
   "baseScale": 1,
   "hitbox": {
-    "width": 1.7,
     "height": 1.85,
-    "fixed": false
+    "fixed": false,
+    "width": 1.7
+  },
+  "riding": {
+    "behaviours": {
+      "AIR": {
+        "key": "cobblemon:air/hover",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
@@ -234,9 +246,25 @@
         "speed": 100
       },
       "baseExperienceYield": 203,
-      "dynamaxBlocked": true,
+      "riding": {
+        "behaviours": {
+          "AIR": {
+            "key": "cobblemon:air/hover",
+            "stats": {
+              "ACCELERATION": "21-40",
+              "JUMP": "21-40",
+              "SKILL": "21-40",
+              "SPEED": "21-40",
+              "STAMINA": "21-40"
+            }
+          }
+        }
+      },
       "evolutions": [],
-      "battleOnly": true
+      "battleOnly": true,
+      "dynamaxBlocked": true
     }
-  ]
+  ],
+  "flyingEyeHeight": 0.55,
+  "standingEyeHeight": 0.55
 }

@@ -46,16 +46,30 @@
   "baseFriendship": 50,
   "baseScale": 0.7,
   "hitbox": {
-    "width": 0.8,
     "height": 0.9,
-    "fixed": false
+    "fixed": false,
+    "width": 0.8
+  },
+  "riding": {
+    "behaviours": {
+      "LIQUID": {
+        "key": "cobblemon:liquid/burst",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
       "swim": {
-        "canSwimInWater": true,
-        "canSwimInLava": false,
         "canBreatheUnderwater": true,
+        "canSwimInLava": false,
+        "canSwimInWater": true,
         "swimSpeed": "0.2"
       }
     }
@@ -197,55 +211,55 @@
   ],
   "evolutions": [
     {
+      "consumeHeldItem": false,
       "id": "inkay_malamar",
-      "variant": "level_up",
-      "result": "malamar",
-      "consumeHeldItem": false,
       "learnableMoves": [],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 30
+          "minLevel": 30,
+          "variant": "level"
         },
         {
-          "variant": "has_move",
-          "move": "topsyturvy"
+          "move": "topsyturvy",
+          "variant": "has_move"
         }
-      ]
+      ],
+      "result": "malamar",
+      "variant": "level_up"
     },
     {
+      "consumeHeldItem": false,
       "id": "inkay_malamar_dinnerbone",
-      "variant": "level_up",
-      "result": "malamar",
-      "consumeHeldItem": false,
       "learnableMoves": [],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 30
+          "minLevel": 30,
+          "variant": "level"
         },
         {
-          "variant": "properties",
-          "target": "nickname=Dinnerbone"
+          "target": "nickname=Dinnerbone",
+          "variant": "properties"
         }
-      ]
+      ],
+      "result": "malamar",
+      "variant": "level_up"
     },
     {
-      "id": "inkay_malamar_grumm",
-      "variant": "level_up",
-      "result": "malamar",
       "consumeHeldItem": false,
+      "id": "inkay_malamar_grumm",
       "learnableMoves": [],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 30
+          "minLevel": 30,
+          "variant": "level"
         },
         {
-          "variant": "properties",
-          "target": "nickname=Grumm"
+          "target": "nickname=Grumm",
+          "variant": "properties"
         }
-      ]
+      ],
+      "result": "malamar",
+      "variant": "level_up"
     }
   ]
 }

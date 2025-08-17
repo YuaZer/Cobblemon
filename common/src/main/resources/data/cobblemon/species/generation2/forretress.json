@@ -42,28 +42,39 @@
   "catchRate": 75,
   "eggCycles": 20,
   "baseFriendship": 50,
-  "features": [
-    "shulker"
-  ],
   "baseScale": 0.7,
   "hitbox": {
-    "width": 1.25,
     "height": 1.7,
-    "fixed": false
+    "fixed": false,
+    "width": 1.25
+  },
+  "riding": {
+    "behaviours": {
+      "AIR": {
+        "key": "cobblemon:air/hover",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
-    "resting": {
-      "canSleep": true,
-      "willSleepOnBed": true,
-      "light": "0-4"
-    },
     "moving": {
-      "walk": {
-        "canWalk": false
-      },
       "fly": {
         "canFly": true
+      },
+      "walk": {
+        "canWalk": false
       }
+    },
+    "resting": {
+      "canSleep": true,
+      "light": "0-4",
+      "willSleepOnBed": true
     }
   },
   "drops": {
@@ -242,5 +253,8 @@
     "special:refresh"
   ],
   "preEvolution": "pineco",
-  "evolutions": []
+  "evolutions": [],
+  "features": [
+    "shulker"
+  ]
 }

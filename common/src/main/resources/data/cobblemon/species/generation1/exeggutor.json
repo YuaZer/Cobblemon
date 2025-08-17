@@ -43,14 +43,26 @@
   "catchRate": 45,
   "eggCycles": 20,
   "baseFriendship": 50,
-  "features": [
-    "alolan"
-  ],
   "baseScale": 0.85,
   "hitbox": {
-    "width": 1.8,
     "height": 3,
-    "fixed": false
+    "fixed": false,
+    "width": 1.8
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "41-60",
+          "JUMP": "0-20",
+          "SKILL": "21-40",
+          "SPEED": "0-20",
+          "STAMINA": "61-80"
+        }
+      }
+    },
+    "seats": []
   },
   "behaviour": {
     "moving": {
@@ -268,11 +280,10 @@
         "speed": 45
       },
       "hitbox": {
-        "width": 1.6,
         "height": 11,
-        "fixed": false
+        "fixed": false,
+        "width": 1.6
       },
-      "standingEyeHeight": 0.96,
       "moves": [
         "1:dragonhammer",
         "1:seedbomb",
@@ -443,30 +454,11 @@
       ],
       "preEvolution": "exeggcute",
       "evolutions": [],
-      "battleOnly": false
+      "battleOnly": false,
+      "standingEyeHeight": 0.96
     }
   ],
-  "riding": {
-    "stats": {
-      "SPEED": {
-        "ranges": "10-15"
-      },
-      "ACCELERATION": {
-        "ranges": "5-100"
-      },
-      "SKILL": {
-        "ranges": "30-65"
-      },
-      "JUMP": {
-        "ranges": "5-10"
-      },
-      "STAMINA": {
-        "ranges": "30-55"
-      }
-    },
-    "seats": [],
-    "behaviour": {
-      "key": "cobblemon:land/horse"
-    }
-  }
+  "features": [
+    "alolan"
+  ]
 }

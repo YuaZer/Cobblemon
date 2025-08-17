@@ -43,9 +43,34 @@
   "baseFriendship": 50,
   "baseScale": 1,
   "hitbox": {
-    "width": 0.5,
     "height": 0.6,
-    "fixed": false
+    "fixed": false,
+    "width": 0.5
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/minekart",
+        "stats": {
+          "ACCELERATION": "0-20",
+          "JUMP": "0-20",
+          "SKILL": "0-20",
+          "SPEED": "0-20",
+          "STAMINA": "0-20"
+        }
+      },
+      "LIQUID": {
+        "key": "cobblemon:liquid/boat",
+        "stats": {
+          "ACCELERATION": "0-20",
+          "JUMP": "0-20",
+          "SKILL": "0-20",
+          "SPEED": "0-20",
+          "STAMINA": "0-20"
+        }
+      }
+    },
+    "seats": []
   },
   "behaviour": {
     "resting": {
@@ -69,48 +94,5 @@
   "moves": [
     "1:transform"
   ],
-  "evolutions": [],
-  "riding": {
-    "stats": {
-      "SPEED": {
-        "ranges": {
-          "LAND": "10-20",
-          "LIQUID": "10-20",
-          "AIR": "10-20"
-        }
-      },
-      "ACCELERATION": {
-        "ranges": {
-          "LAND": "10-100",
-          "LIQUID": "10-100",
-          "AIR": "100-20"
-        }
-      },
-      "SKILL": {
-        "ranges": {
-          "LAND": "10-20",
-          "LIQUID": "10-20",
-          "AIR": "10-20"
-        }
-      },
-      "JUMP": {
-        "ranges": {
-          "LAND": "10-20",
-          "LIQUID": "10-20",
-          "AIR": "10-20"
-        }
-      },
-      "STAMINA": {
-        "ranges": {
-          "LAND": "10-20",
-          "LIQUID": "10-20",
-          "AIR": "10-20"
-        }
-      }
-    },
-    "seats": [],
-    "behaviour": {
-      "key": "cobblemon:land/vehicle"
-    }
-  }
+  "evolutions": []
 }

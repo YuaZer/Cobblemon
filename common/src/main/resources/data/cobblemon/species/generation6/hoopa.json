@@ -46,9 +46,9 @@
   "baseFriendship": 100,
   "baseScale": 1,
   "hitbox": {
-    "width": 1,
     "height": 1,
-    "fixed": false
+    "fixed": false,
+    "width": 1
   },
   "moves": [
     "1:destinybond",
@@ -232,6 +232,20 @@
       },
       "baseExperienceYield": 340,
       "baseFriendship": 50,
+      "riding": {
+        "behaviours": {
+          "AIR": {
+            "key": "cobblemon:air/hover",
+            "stats": {
+              "ACCELERATION": "21-40",
+              "JUMP": "21-40",
+              "SKILL": "21-40",
+              "SPEED": "21-40",
+              "STAMINA": "21-40"
+            }
+          }
+        }
+      },
       "moves": [
         "1:destinybond",
         "1:allyswitch",

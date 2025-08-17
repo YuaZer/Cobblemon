@@ -46,20 +46,30 @@
   "baseFriendship": 50,
   "baseScale": 1.1,
   "hitbox": {
-    "width": 2.4,
     "height": 2.8,
-    "fixed": false
+    "fixed": false,
+    "width": 2.4
   },
   "riding": {
     "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      },
       "LIQUID": {
         "key": "cobblemon:liquid/boat",
         "stats": {
-          "SPEED": "10-20",
-          "ACCELERATION": "90-100",
-          "SKILL": "15-30",
-          "JUMP": "10-20",
-          "STAMINA": "15-30"
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "41-60",
+          "SPEED": "41-60",
+          "STAMINA": "61-80"
         }
       }
     },
@@ -78,33 +88,16 @@
           "z": -1.0
         }
       }
-    ],
-    "stats": {
-      "SPEED": {
-        "ranges": "35-60"
-      },
-      "ACCELERATION": {
-        "ranges": "25-50"
-      },
-      "SKILL": {
-        "ranges": "30-60"
-      },
-      "JUMP": {
-        "ranges": "5-10"
-      },
-      "STAMINA": {
-        "ranges": "45-100"
-      }
-    }
+    ]
   },
   "behaviour": {
     "moving": {
       "swim": {
         "canBreatheUnderwater": true,
-        "canWalkOnWater": true,
-        "swimSpeed": 0.3,
+        "canSwimInLava": false,
         "canSwimInWater": true,
-        "canSwimInLava": false
+        "canWalkOnWater": true,
+        "swimSpeed": 0.3
       },
       "walk": {
         "walkSpeed": 0.15
@@ -306,15 +299,14 @@
       "aspects": [
         "gmax"
       ],
-      "dynamaxBlocked": true,
       "behaviour": {
         "moving": {
           "swim": {
             "canBreatheUnderwater": true,
-            "canWalkOnWater": true,
-            "swimSpeed": "0.2",
+            "canSwimInLava": false,
             "canSwimInWater": true,
-            "canSwimInLava": false
+            "canWalkOnWater": true,
+            "swimSpeed": "0.2"
           },
           "walk": {
             "walkSpeed": 0.15
@@ -326,7 +318,8 @@
         }
       },
       "evolutions": [],
-      "battleOnly": true
+      "battleOnly": true,
+      "dynamaxBlocked": true
     }
   ]
 }

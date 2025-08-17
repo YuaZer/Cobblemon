@@ -44,9 +44,34 @@
   "baseFriendship": 50,
   "baseScale": 1,
   "hitbox": {
-    "width": 2.3,
     "height": 3.35,
-    "fixed": false
+    "fixed": false,
+    "width": 2.3
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "0-20",
+          "JUMP": "0-20",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      },
+      "LIQUID": {
+        "key": "cobblemon:liquid/boat",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "0-20",
+          "SKILL": "21-40",
+          "SPEED": "0-20",
+          "STAMINA": "81-100"
+        }
+      }
+    },
+    "seats": []
   },
   "behaviour": {
     "moving": {
@@ -56,9 +81,9 @@
     },
     "resting": {
       "canSleep": true,
-      "willSleepOnBed": false,
       "depth": "normal",
-      "light": "0-15"
+      "light": "0-15",
+      "willSleepOnBed": false
     }
   },
   "drops": {
@@ -308,32 +333,9 @@
       "aspects": [
         "gmax"
       ],
-      "dynamaxBlocked": true,
       "evolutions": [],
-      "battleOnly": true
+      "battleOnly": true,
+      "dynamaxBlocked": true
     }
-  ],
-  "riding": {
-    "stats": {
-      "SPEED": {
-        "ranges": "5-10"
-      },
-      "ACCELERATION": {
-        "ranges": "80-100"
-      },
-      "SKILL": {
-        "ranges": "10-20"
-      },
-      "JUMP": {
-        "ranges": "5-10"
-      },
-      "STAMINA": {
-        "ranges": "10-20"
-      }
-    },
-    "seats": [],
-    "behaviour": {
-      "key": "cobblemon:land/horse"
-    }
-  }
+  ]
 }

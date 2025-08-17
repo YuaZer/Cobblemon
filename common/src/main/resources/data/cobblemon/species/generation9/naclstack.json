@@ -44,18 +44,32 @@
   "baseFriendship": 50,
   "baseScale": 1,
   "hitbox": {
-    "width": 1,
     "height": 0.8,
-    "fixed": false
+    "fixed": false,
+    "width": 1
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "0-20",
+          "SKILL": "41-60",
+          "SPEED": "0-20",
+          "STAMINA": "41-60"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
-      "walk": {
-        "walkSpeed": 0.15
-      },
       "swim": {
         "avoidsWater": true,
         "canSwimInWater": false
+      },
+      "walk": {
+        "walkSpeed": 0.15
       }
     },
     "resting": {
@@ -155,19 +169,19 @@
   "preEvolution": "nacli",
   "evolutions": [
     {
-      "id": "naclstack_garganacl",
-      "variant": "level_up",
-      "result": "garganacl",
       "consumeHeldItem": false,
+      "id": "naclstack_garganacl",
       "learnableMoves": [
         "hammerarm"
       ],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 38
+          "minLevel": 38,
+          "variant": "level"
         }
-      ]
+      ],
+      "result": "garganacl",
+      "variant": "level_up"
     }
   ]
 }

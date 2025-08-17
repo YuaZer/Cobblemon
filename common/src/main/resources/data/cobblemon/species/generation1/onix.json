@@ -45,23 +45,38 @@
   "baseFriendship": 50,
   "baseScale": 1,
   "hitbox": {
-    "width": 2,
     "height": 4,
-    "fixed": false
+    "fixed": false,
+    "width": 2
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "0-20",
+          "JUMP": "0-20",
+          "SKILL": "41-60",
+          "SPEED": "41-60",
+          "STAMINA": "41-60"
+        }
+      }
+    },
+    "seats": []
   },
   "behaviour": {
-    "resting": {
-      "canSleep": true,
-      "light": "0-4"
-    },
     "moving": {
-      "walk": {
-        "walkSpeed": 0.3
-      },
       "swim": {
         "avoidsWater": true,
         "canSwimInWater": false
+      },
+      "walk": {
+        "walkSpeed": 0.3
       }
+    },
+    "resting": {
+      "canSleep": true,
+      "light": "0-4"
     }
   },
   "drops": {
@@ -216,40 +231,17 @@
   ],
   "evolutions": [
     {
-      "id": "onix_steelix",
-      "variant": "trade",
-      "result": "steelix",
       "consumeHeldItem": true,
+      "id": "onix_steelix",
       "learnableMoves": [],
       "requirements": [
         {
-          "variant": "held_item",
-          "itemCondition": "cobblemon:metal_coat"
+          "itemCondition": "cobblemon:metal_coat",
+          "variant": "held_item"
         }
-      ]
+      ],
+      "result": "steelix",
+      "variant": "trade"
     }
-  ],
-  "riding": {
-    "stats": {
-      "SPEED": {
-        "ranges": "20-40"
-      },
-      "ACCELERATION": {
-        "ranges": "15-30"
-      },
-      "SKILL": {
-        "ranges": "25-50"
-      },
-      "JUMP": {
-        "ranges": "5-10"
-      },
-      "STAMINA": {
-        "ranges": "25-50"
-      }
-    },
-    "seats": [],
-    "behaviour": {
-      "key": "cobblemon:land/horse"
-    }
-  }
+  ]
 }

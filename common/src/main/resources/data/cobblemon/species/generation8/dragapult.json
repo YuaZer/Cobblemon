@@ -47,21 +47,45 @@
   "baseFriendship": 50,
   "baseScale": 1,
   "hitbox": {
-    "width": 1.2,
     "height": 3,
-    "fixed": false
+    "fixed": false,
+    "width": 1.2
+  },
+  "riding": {
+    "behaviours": {
+      "AIR": {
+        "key": "cobblemon:air/jet",
+        "stats": {
+          "ACCELERATION": "41-60",
+          "JUMP": "41-60",
+          "SKILL": "61-80",
+          "SPEED": "21-40",
+          "STAMINA": "41-60"
+        }
+      },
+      "LAND": {
+        "key": "cobblemon:air/hover",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
-      "swim": {
-        "swimSpeed": 0.3,
-        "canBreatheUnderwater": true,
-        "canWalkOnWater": true
-      },
       "fly": {
         "canFly": true
       },
-      "walk":  {
+      "swim": {
+        "canBreatheUnderwater": true,
+        "canWalkOnWater": true,
+        "swimSpeed": 0.3
+      },
+      "walk": {
         "canWalk": false
       }
     },

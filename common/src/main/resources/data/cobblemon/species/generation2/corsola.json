@@ -45,22 +45,43 @@
   "catchRate": 60,
   "eggCycles": 20,
   "baseFriendship": 50,
-  "features": [
-    "galarian"
-  ],
   "baseScale": 0.9,
   "hitbox": {
-    "width": 0.65,
     "height": 0.8,
-    "fixed": false
+    "fixed": false,
+    "width": 0.65
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      },
+      "LIQUID": {
+        "key": "cobblemon:liquid/burst",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
       "swim": {
-        "swimSpeed": 0.2,
-        "canSwimInWater": true,
         "canBreatheUnderwater": true,
-        "canSwimInLava": false
+        "canSwimInLava": false,
+        "canSwimInWater": true,
+        "swimSpeed": 0.2
       }
     }
   },
@@ -246,10 +267,10 @@
       "behaviour": {
         "moving": {
           "swim": {
-            "swimSpeed": "0.2",
-            "canSwimInWater": true,
             "canBreatheUnderwater": true,
-            "canSwimInLava": false
+            "canSwimInLava": false,
+            "canSwimInWater": true,
+            "swimSpeed": "0.2"
           }
         }
       },
@@ -365,20 +386,23 @@
       ],
       "evolutions": [
         {
-          "id": "corsola_cursola",
-          "variant": "level_up",
-          "result": "cursola",
           "consumeHeldItem": false,
+          "id": "corsola_cursola",
           "learnableMoves": [],
           "requirements": [
             {
-              "variant": "level",
-              "minLevel": 38
+              "minLevel": 38,
+              "variant": "level"
             }
-          ]
+          ],
+          "result": "cursola",
+          "variant": "level_up"
         }
       ],
       "battleOnly": false
     }
+  ],
+  "features": [
+    "galarian"
   ]
 }

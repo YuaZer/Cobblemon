@@ -45,9 +45,24 @@
   "baseFriendship": 0,
   "baseScale": 1.2,
   "hitbox": {
-    "width": 0.75,
     "height": 1.7,
-    "fixed": false
+    "fixed": false,
+    "width": 0.75
+  },
+  "riding": {
+    "behaviours": {
+      "AIR": {
+        "key": "cobblemon:air/hover",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    },
+    "seats": []
   },
   "behaviour": {
     "moving": {
@@ -333,9 +348,9 @@
         "speed": 130
       },
       "baseExperienceYield": 390,
-      "dynamaxBlocked": true,
       "evolutions": [],
-      "battleOnly": true
+      "battleOnly": true,
+      "dynamaxBlocked": true
     },
     {
       "name": "Mega-Y",
@@ -368,30 +383,9 @@
         "speed": 140
       },
       "baseExperienceYield": 390,
-      "dynamaxBlocked": true,
       "evolutions": [],
-      "battleOnly": true
+      "battleOnly": true,
+      "dynamaxBlocked": true
     }
-  ],
-  "riding": {
-    "stats": {
-      "SPEED": {
-        "ranges": "40-80"
-      },
-      "ACCELERATION": {
-        "ranges": "45-90"
-      },
-      "SKILL": {
-        "ranges": "40-80"
-      },
-      "JUMP": {
-        "ranges": "50-100"
-      },
-      "STAMINA": {
-        "ranges": "45-90"
-      }
-    },
-    "seats": [],
-    "behaviour": null
-  }
+  ]
 }

@@ -45,22 +45,22 @@
   "baseFriendship": 50,
   "baseScale": 1,
   "hitbox": {
-    "width": 2,
     "height": 2.5,
-    "fixed": false
+    "fixed": false,
+    "width": 2
   },
   "behaviour": {
     "moving": {
+      "fly": {
+        "canFly": true
+      },
+      "swim": {
+        "canBreatheUnderwater": true,
+        "swimSpeed": 0.2
+      },
       "walk": {
         "avoidsLand": true,
         "canWalk": false
-      },
-      "swim": {
-        "swimSpeed": 0.2,
-        "canBreatheUnderwater": true
-      },
-      "fly": {
-        "canFly": true
       }
     },
     "resting": {
@@ -195,5 +195,6 @@
     "legacy:toxic"
   ],
   "preEvolution": "frillish",
-  "evolutions": []
+  "evolutions": [],
+  "forms": []
 }

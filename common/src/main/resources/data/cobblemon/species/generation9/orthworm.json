@@ -40,6 +40,20 @@
   "catchRate": 25,
   "eggCycles": 35,
   "baseFriendship": 50,
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "41-60",
+          "JUMP": "21-40",
+          "SKILL": "61-80",
+          "SPEED": "21-40",
+          "STAMINA": "41-60"
+        }
+      }
+    }
+  },
   "drops": {
     "amount": 3,
     "entries": [

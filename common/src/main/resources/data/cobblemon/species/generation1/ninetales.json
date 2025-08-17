@@ -42,14 +42,25 @@
   "catchRate": 75,
   "eggCycles": 20,
   "baseFriendship": 50,
-  "features": [
-    "alolan"
-  ],
   "baseScale": 0.8,
   "hitbox": {
-    "width": 1.1,
     "height": 1.5,
-    "fixed": false
+    "fixed": false,
+    "width": 1.1
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "41-60",
+          "JUMP": "41-60",
+          "SKILL": "61-80",
+          "SPEED": "41-60",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
     "resting": {
@@ -419,5 +430,8 @@
       "evolutions": [],
       "battleOnly": false
     }
+  ],
+  "features": [
+    "alolan"
   ]
 }

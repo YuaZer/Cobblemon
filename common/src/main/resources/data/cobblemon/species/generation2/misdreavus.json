@@ -43,17 +43,31 @@
   "baseFriendship": 35,
   "baseScale": 0.8,
   "hitbox": {
-    "width": 1.1,
     "height": 1.2,
-    "fixed": false
+    "fixed": false,
+    "width": 1.1
+  },
+  "riding": {
+    "behaviours": {
+      "AIR": {
+        "key": "cobblemon:air/hover",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
-      "walk": {
-        "canWalk": false
-      },
       "fly": {
         "canFly": true
+      },
+      "walk": {
+        "canWalk": false
       }
     }
   },
@@ -232,13 +246,13 @@
   ],
   "evolutions": [
     {
-      "id": "misdreavus_mismagius",
-      "variant": "item_interact",
-      "result": "mismagius",
       "consumeHeldItem": false,
+      "id": "misdreavus_mismagius",
       "learnableMoves": [],
+      "requiredContext": "cobblemon:dusk_stone",
       "requirements": [],
-      "requiredContext": "cobblemon:dusk_stone"
+      "result": "mismagius",
+      "variant": "item_interact"
     }
   ]
 }

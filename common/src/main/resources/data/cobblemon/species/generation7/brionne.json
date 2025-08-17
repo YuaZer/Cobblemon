@@ -44,20 +44,34 @@
   "baseFriendship": 50,
   "baseScale": 0.75,
   "hitbox": {
-    "width": 1.05,
     "height": 1.25,
-    "fixed": false
+    "fixed": false,
+    "width": 1.05
+  },
+  "riding": {
+    "behaviours": {
+      "LIQUID": {
+        "key": "cobblemon:liquid/burst",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
-      "walk": {
-        "walkSpeed": 0.2
-      },
       "swim": {
         "canBreatheUnderwater": true,
-        "canSwimInWater": true,
         "canSwimInLava": false,
+        "canSwimInWater": true,
         "swimSpeed": "0.2"
+      },
+      "walk": {
+        "walkSpeed": 0.2
       }
     },
     "resting": {
@@ -175,19 +189,19 @@
   "preEvolution": "popplio",
   "evolutions": [
     {
-      "id": "brionne_primarina",
-      "variant": "level_up",
-      "result": "primarina",
       "consumeHeldItem": false,
+      "id": "brionne_primarina",
       "learnableMoves": [
         "sparklingaria"
       ],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 34
+          "minLevel": 34,
+          "variant": "level"
         }
-      ]
+      ],
+      "result": "primarina",
+      "variant": "level_up"
     }
   ]
 }

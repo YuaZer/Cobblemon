@@ -47,21 +47,21 @@
   "baseFriendship": 50,
   "baseScale": 1,
   "hitbox": {
-    "width": 1.18,
     "height": 0.95,
-    "fixed": false
+    "fixed": false,
+    "width": 1.18
   },
   "behaviour": {
     "moving": {
       "canLook": false,
+      "swim": {
+        "canBreatheUnderwater": true,
+        "canSwimInLava": false,
+        "canSwimInWater": true,
+        "swimSpeed": 0.1
+      },
       "walk": {
         "avoidsLand": true
-      },
-      "swim": {
-        "swimSpeed": 0.1,
-        "canBreatheUnderwater": true,
-        "canSwimInWater": true,
-        "canSwimInLava": false
       }
     }
   },
@@ -228,6 +228,20 @@
         "adaptability",
         "h:moldbreaker"
       ],
+      "riding": {
+        "behaviours": {
+          "LIQUID": {
+            "key": "cobblemon:liquid/burst",
+            "stats": {
+              "ACCELERATION": "41-60",
+              "JUMP": "0-20",
+              "SKILL": "21-40",
+              "SPEED": "21-40",
+              "STAMINA": "21-40"
+            }
+          }
+        }
+      },
       "moves": [
         "1:tailwhip",
         "1:watergun",
@@ -300,17 +314,17 @@
       ],
       "evolutions": [
         {
-          "id": "basculin_basculegion",
-          "variant": "level_up",
-          "result": "basculegion",
           "consumeHeldItem": false,
+          "id": "basculin_basculegion",
           "learnableMoves": [],
           "requirements": [
             {
-              "variant": "recoil",
-              "amount": 294
+              "amount": 294,
+              "variant": "recoil"
             }
-          ]
+          ],
+          "result": "basculegion",
+          "variant": "level_up"
         }
       ],
       "battleOnly": false

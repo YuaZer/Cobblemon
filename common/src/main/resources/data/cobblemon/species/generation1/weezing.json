@@ -43,22 +43,34 @@
   "catchRate": 60,
   "eggCycles": 20,
   "baseFriendship": 50,
-  "features": [
-    "galarian"
-  ],
   "baseScale": 1.2,
   "hitbox": {
-    "width": 1.3,
     "height": 1.4,
-    "fixed": false
+    "fixed": false,
+    "width": 1.3
+  },
+  "riding": {
+    "behaviours": {
+      "AIR": {
+        "key": "cobblemon:air/hover",
+        "stats": {
+          "ACCELERATION": "0-20",
+          "JUMP": "21-40",
+          "SKILL": "0-20",
+          "SPEED": "21-40",
+          "STAMINA": "41-60"
+        }
+      }
+    },
+    "seats": []
   },
   "behaviour": {
     "moving": {
-      "walk": {
-        "canWalk": false
-      },
       "fly": {
         "canFly": true
+      },
+      "walk": {
+        "canWalk": false
       }
     }
   },
@@ -356,25 +368,7 @@
       "battleOnly": false
     }
   ],
-  "riding": {
-    "stats": {
-      "SPEED": {
-        "ranges": "5-10"
-      },
-      "ACCELERATION": {
-        "ranges": "50-100"
-      },
-      "SKILL": {
-        "ranges": "30-60"
-      },
-      "JUMP": {
-        "ranges": "10-20"
-      },
-      "STAMINA": {
-        "ranges": "20-40"
-      }
-    },
-    "seats": [],
-    "behaviour": null
-  }
+  "features": [
+    "galarian"
+  ]
 }

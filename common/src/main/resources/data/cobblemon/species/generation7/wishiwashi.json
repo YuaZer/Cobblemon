@@ -43,26 +43,23 @@
   "catchRate": 60,
   "eggCycles": 15,
   "baseFriendship": 50,
-  "features": [
-    "schooling"
-  ],
   "baseScale": 0.4,
   "hitbox": {
-    "width": 0.6,
     "height": 0.6,
-    "fixed": false
+    "fixed": false,
+    "width": 0.6
   },
   "behaviour": {
     "moving": {
       "canLook": false,
+      "swim": {
+        "canBreatheUnderwater": true,
+        "canSwimInLava": false,
+        "canSwimInWater": true,
+        "swimSpeed": 0.1
+      },
       "walk": {
         "avoidsLand": true
-      },
-      "swim": {
-        "swimSpeed": 0.1,
-        "canBreatheUnderwater": true,
-        "canSwimInWater": true,
-        "canSwimInLava": false
       }
     }
   },
@@ -187,26 +184,43 @@
       "baseExperienceYield": 217,
       "baseScale": 2,
       "hitbox": {
-        "width": 3,
         "height": 3,
-        "fixed": false
+        "fixed": false,
+        "width": 3
+      },
+      "riding": {
+        "behaviours": {
+          "LIQUID": {
+            "key": "cobblemon:liquid/submarine",
+            "stats": {
+              "ACCELERATION": "21-40",
+              "JUMP": "21-40",
+              "SKILL": "21-40",
+              "SPEED": "21-40",
+              "STAMINA": "21-40"
+            }
+          }
+        }
       },
       "behaviour": {
         "moving": {
           "canLook": false,
+          "swim": {
+            "canBreatheUnderwater": true,
+            "canSwimInLava": false,
+            "canSwimInWater": true,
+            "swimSpeed": "0.2"
+          },
           "walk": {
             "avoidsLand": true
-          },
-          "swim": {
-            "swimSpeed": "0.2",
-            "canBreatheUnderwater": true,
-            "canSwimInWater": true,
-            "canSwimInLava": false
           }
         }
       },
       "evolutions": [],
       "battleOnly": true
     }
+  ],
+  "features": [
+    "schooling"
   ]
 }

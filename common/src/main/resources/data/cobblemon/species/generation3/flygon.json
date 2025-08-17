@@ -45,19 +45,43 @@
   "baseFriendship": 50,
   "baseScale": 0.75,
   "hitbox": {
-    "width": 1.85,
     "height": 3.2,
-    "fixed": false
+    "fixed": false,
+    "width": 1.85
+  },
+  "riding": {
+    "behaviours": {
+      "AIR": {
+        "key": "cobblemon:air/bird",
+        "stats": {
+          "ACCELERATION": "41-60",
+          "JUMP": "61-80",
+          "SKILL": "41-60",
+          "SPEED": "41-60",
+          "STAMINA": "61-80"
+        }
+      },
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "41-60",
+          "SKILL": "41-60",
+          "SPEED": "21-40",
+          "STAMINA": "41-60"
+        }
+      }
+    }
   },
   "behaviour": {
-    "resting": {
-      "light": "0-4"
-    },
     "moving": {
       "fly": {
         "canFly": true,
         "flySpeedHorizontal": 0.6
       }
+    },
+    "resting": {
+      "light": "0-4"
     }
   },
   "drops": {

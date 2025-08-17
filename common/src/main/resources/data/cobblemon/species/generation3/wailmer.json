@@ -45,28 +45,52 @@
   "baseFriendship": 50,
   "baseScale": 1.8,
   "hitbox": {
-    "width": 1,
     "height": 1,
-    "fixed": false
+    "fixed": false,
+    "width": 1
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      },
+      "LIQUID": {
+        "key": "cobblemon:liquid/boat",
+        "stats": {
+          "ACCELERATION": "41-60",
+          "JUMP": "0-20",
+          "SKILL": "41-60",
+          "SPEED": "21-40",
+          "STAMINA": "41-60"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
       "canLook": false,
-      "walk": {
-        "walkSpeed": 0.14,
-        "avoidsLand": true
-      },
       "swim": {
         "canBreatheUnderwater": true,
-        "canSwimInWater": true,
         "canSwimInLava": false,
+        "canSwimInWater": true,
         "swimSpeed": "0.2"
+      },
+      "walk": {
+        "avoidsLand": true,
+        "walkSpeed": 0.14
       }
     },
     "resting": {
       "canSleep": true,
-      "willSleepOnBed": false,
-      "light": "0-4"
+      "light": "0-4",
+      "willSleepOnBed": false
     }
   },
   "drops": {
@@ -184,17 +208,17 @@
   ],
   "evolutions": [
     {
-      "id": "wailmer_wailord",
-      "variant": "level_up",
-      "result": "wailord",
       "consumeHeldItem": false,
+      "id": "wailmer_wailord",
       "learnableMoves": [],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 40
+          "minLevel": 40,
+          "variant": "level"
         }
-      ]
+      ],
+      "result": "wailord",
+      "variant": "level_up"
     }
   ]
 }

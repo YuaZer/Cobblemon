@@ -46,16 +46,40 @@
   "baseFriendship": 50,
   "baseScale": 1.35,
   "hitbox": {
-    "width": 1.1,
     "height": 1.1,
-    "fixed": false
+    "fixed": false,
+    "width": 1.1
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      },
+      "LIQUID": {
+        "key": "cobblemon:liquid/dolphin",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
       "swim": {
         "canBreatheUnderwater": true,
-        "canSwimInWater": true,
         "canSwimInLava": false,
+        "canSwimInWater": true,
         "swimSpeed": "0.2"
       }
     }
@@ -180,19 +204,19 @@
   "preEvolution": "spheal",
   "evolutions": [
     {
-      "id": "sealeo_walrein",
-      "variant": "level_up",
-      "result": "walrein",
       "consumeHeldItem": false,
+      "id": "sealeo_walrein",
       "learnableMoves": [
         "icefang"
       ],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 44
+          "minLevel": 44,
+          "variant": "level"
         }
-      ]
+      ],
+      "result": "walrein",
+      "variant": "level_up"
     }
   ]
 }

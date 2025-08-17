@@ -44,19 +44,33 @@
   "baseFriendship": 50,
   "baseScale": 1,
   "hitbox": {
-    "width": 1.4,
     "height": 1.1,
-    "fixed": false
+    "fixed": false,
+    "width": 1.4
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
-    "resting": {
-      "canSleep": true,
-      "light": "0-4"
-    },
     "moving": {
       "walk": {
         "walkSpeed": 0.2
       }
+    },
+    "resting": {
+      "canSleep": true,
+      "light": "0-4"
     }
   },
   "drops": {
@@ -182,223 +196,223 @@
   "preEvolution": "turtwig",
   "evolutions": [
     {
-      "id": "grotle_torterra",
-      "variant": "level_up",
-      "result": "torterra",
       "consumeHeldItem": false,
+      "id": "grotle_torterra",
       "learnableMoves": [
         "earthquake"
       ],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 32
+          "minLevel": 32,
+          "variant": "level"
         }
-      ]
+      ],
+      "result": "torterra",
+      "variant": "level_up"
     },
     {
+      "consumeHeldItem": true,
       "id": "grotle_torterraoak",
-      "variant": "level_up",
+      "learnableMoves": [
+        "earthquake"
+      ],
+      "permanent": true,
+      "requirements": [
+        {
+          "minLevel": 32,
+          "variant": "level"
+        },
+        {
+          "itemCondition": "minecraft:oak_sapling",
+          "variant": "held_item"
+        }
+      ],
       "result": "torterra tree=oak",
-      "consumeHeldItem": true,
-      "permanent": true,
-      "learnableMoves": [
-        "earthquake"
-      ],
-      "requirements": [
-        {
-          "variant": "level",
-          "minLevel": 32
-        },
-        {
-          "variant": "held_item",
-          "itemCondition": "minecraft:oak_sapling"
-        }
-      ]
+      "variant": "level_up"
     },
     {
+      "consumeHeldItem": true,
       "id": "grotle_torterraswamp",
-      "variant": "level_up",
+      "learnableMoves": [
+        "earthquake"
+      ],
+      "permanent": true,
+      "requirements": [
+        {
+          "minLevel": 32,
+          "variant": "level"
+        },
+        {
+          "biomeConditions": "#cobblemon:is_swamp",
+          "variant": "biome"
+        },
+        {
+          "itemCondition": "minecraft:oak_sapling",
+          "variant": "held_item"
+        }
+      ],
       "result": "torterra tree=swamp",
-      "consumeHeldItem": true,
-      "permanent": true,
-      "learnableMoves": [
-        "earthquake"
-      ],
-      "requirements": [
-        {
-          "variant": "level",
-          "minLevel": 32
-        },
-        {
-          "variant": "biome",
-          "biomeConditions": "#cobblemon:is_swamp"
-        },
-        {
-          "variant": "held_item",
-          "itemCondition": "minecraft:oak_sapling"
-        }
-      ]
+      "variant": "level_up"
     },
     {
+      "consumeHeldItem": true,
       "id": "grotle_torterrabirch",
-      "variant": "level_up",
+      "learnableMoves": [
+        "earthquake"
+      ],
+      "permanent": true,
+      "requirements": [
+        {
+          "minLevel": 32,
+          "variant": "level"
+        },
+        {
+          "itemCondition": "minecraft:birch_sapling",
+          "variant": "held_item"
+        }
+      ],
       "result": "torterra tree=birch",
-      "consumeHeldItem": true,
-      "permanent": true,
-      "learnableMoves": [
-        "earthquake"
-      ],
-      "requirements": [
-        {
-          "variant": "level",
-          "minLevel": 32
-        },
-        {
-          "variant": "held_item",
-          "itemCondition": "minecraft:birch_sapling"
-        }
-      ]
+      "variant": "level_up"
     },
     {
+      "consumeHeldItem": true,
       "id": "grotle_torterradarkoak",
-      "variant": "level_up",
+      "learnableMoves": [
+        "earthquake"
+      ],
+      "permanent": true,
+      "requirements": [
+        {
+          "minLevel": 32,
+          "variant": "level"
+        },
+        {
+          "itemCondition": "minecraft:dark_oak_sapling",
+          "variant": "held_item"
+        }
+      ],
       "result": "torterra tree=darkoak",
-      "consumeHeldItem": true,
-      "permanent": true,
-      "learnableMoves": [
-        "earthquake"
-      ],
-      "requirements": [
-        {
-          "variant": "level",
-          "minLevel": 32
-        },
-        {
-          "variant": "held_item",
-          "itemCondition": "minecraft:dark_oak_sapling"
-        }
-      ]
+      "variant": "level_up"
     },
     {
+      "consumeHeldItem": true,
       "id": "grotle_torterraacacia",
-      "variant": "level_up",
+      "learnableMoves": [
+        "earthquake"
+      ],
+      "permanent": true,
+      "requirements": [
+        {
+          "minLevel": 32,
+          "variant": "level"
+        },
+        {
+          "itemCondition": "minecraft:acacia_sapling",
+          "variant": "held_item"
+        }
+      ],
       "result": "torterra tree=acacia",
-      "consumeHeldItem": true,
-      "permanent": true,
-      "learnableMoves": [
-        "earthquake"
-      ],
-      "requirements": [
-        {
-          "variant": "level",
-          "minLevel": 32
-        },
-        {
-          "variant": "held_item",
-          "itemCondition": "minecraft:acacia_sapling"
-        }
-      ]
+      "variant": "level_up"
     },
     {
+      "consumeHeldItem": true,
       "id": "grotle_torterraazalea",
-      "variant": "level_up",
+      "learnableMoves": [
+        "earthquake"
+      ],
+      "permanent": true,
+      "requirements": [
+        {
+          "minLevel": 32,
+          "variant": "level"
+        },
+        {
+          "itemCondition": "#cobblemon:azalea_tree",
+          "variant": "held_item"
+        }
+      ],
       "result": "torterra tree=azalea",
-      "consumeHeldItem": true,
-      "permanent": true,
-      "learnableMoves": [
-        "earthquake"
-      ],
-      "requirements": [
-        {
-          "variant": "level",
-          "minLevel": 32
-        },
-        {
-          "variant": "held_item",
-          "itemCondition": "#cobblemon:azalea_tree"
-        }
-      ]
+      "variant": "level_up"
     },
     {
+      "consumeHeldItem": true,
       "id": "grotle_torterrajungle",
-      "variant": "level_up",
+      "learnableMoves": [
+        "earthquake"
+      ],
+      "permanent": true,
+      "requirements": [
+        {
+          "minLevel": 32,
+          "variant": "level"
+        },
+        {
+          "itemCondition": "minecraft:jungle_sapling",
+          "variant": "held_item"
+        }
+      ],
       "result": "torterra tree=jungle",
-      "consumeHeldItem": true,
-      "permanent": true,
-      "learnableMoves": [
-        "earthquake"
-      ],
-      "requirements": [
-        {
-          "variant": "level",
-          "minLevel": 32
-        },
-        {
-          "variant": "held_item",
-          "itemCondition": "minecraft:jungle_sapling"
-        }
-      ]
+      "variant": "level_up"
     },
     {
+      "consumeHeldItem": true,
       "id": "grotle_torterraspruce",
-      "variant": "level_up",
+      "learnableMoves": [
+        "earthquake"
+      ],
+      "permanent": true,
+      "requirements": [
+        {
+          "minLevel": 32,
+          "variant": "level"
+        },
+        {
+          "itemCondition": "minecraft:spruce_sapling",
+          "variant": "held_item"
+        }
+      ],
       "result": "torterra tree=spruce",
-      "consumeHeldItem": true,
-      "permanent": true,
-      "learnableMoves": [
-        "earthquake"
-      ],
-      "requirements": [
-        {
-          "variant": "level",
-          "minLevel": 32
-        },
-        {
-          "variant": "held_item",
-          "itemCondition": "minecraft:spruce_sapling"
-        }
-      ]
+      "variant": "level_up"
     },
     {
+      "consumeHeldItem": true,
       "id": "grotle_torterramangrove",
-      "variant": "level_up",
-      "result": "torterra tree=mangrove",
-      "consumeHeldItem": true,
-      "permanent": true,
       "learnableMoves": [
         "earthquake"
       ],
+      "permanent": true,
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 32
+          "minLevel": 32,
+          "variant": "level"
         },
         {
-          "variant": "held_item",
-          "itemCondition": "minecraft:mangrove_propagule"
+          "itemCondition": "minecraft:mangrove_propagule",
+          "variant": "held_item"
         }
-      ]
+      ],
+      "result": "torterra tree=mangrove",
+      "variant": "level_up"
     },
     {
-      "id": "grotle_torterracherry",
-      "variant": "level_up",
-      "result": "torterra tree=cherry",
       "consumeHeldItem": true,
-      "permanent": true,
+      "id": "grotle_torterracherry",
       "learnableMoves": [
         "earthquake"
       ],
+      "permanent": true,
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 32
+          "minLevel": 32,
+          "variant": "level"
         },
         {
-          "variant": "held_item",
-          "itemCondition": "minecraft:cherry_sapling"
+          "itemCondition": "minecraft:cherry_sapling",
+          "variant": "held_item"
         }
-      ]
+      ],
+      "result": "torterra tree=cherry",
+      "variant": "level_up"
     }
   ]
 }

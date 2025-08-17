@@ -42,14 +42,25 @@
   "catchRate": 127,
   "eggCycles": 15,
   "baseFriendship": 50,
-  "features": [
-    "sheared"
-  ],
   "baseScale": 1.1,
   "hitbox": {
-    "width": 1,
     "height": 1.3,
-    "fixed": false
+    "fixed": false,
+    "width": 1
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "41-60",
+          "SKILL": "41-60",
+          "SPEED": "21-40",
+          "STAMINA": "61-80"
+        }
+      }
+    }
   },
   "behaviour": {
     "resting": {
@@ -57,12 +68,6 @@
       "light": "0-4"
     }
   },
-  "ai": [
-    {
-      "type": "apply_behaviours",
-      "presets": ["cobblemon:eats_grass"]
-    }
-  ],
   "drops": {
     "amount": 5,
     "entries": [
@@ -137,5 +142,16 @@
     "legacy:snore"
   ],
   "preEvolution": "wooloo",
-  "evolutions": []
+  "evolutions": [],
+  "ai": [
+    {
+      "presets": [
+        "cobblemon:eats_grass"
+      ],
+      "type": "apply_behaviours"
+    }
+  ],
+  "features": [
+    "sheared"
+  ]
 }

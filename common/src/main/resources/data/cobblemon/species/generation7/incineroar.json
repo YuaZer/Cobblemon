@@ -44,12 +44,29 @@
   "baseFriendship": 50,
   "baseScale": 0.85,
   "hitbox": {
-    "width": 1,
     "height": 2.9,
-    "fixed": false
+    "fixed": false,
+    "width": 1
   },
-  "standingEyeHeight": 0.94,
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "41-60",
+          "JUMP": "41-60",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "41-60"
+        }
+      }
+    }
+  },
   "behaviour": {
+    "entityInteract": {
+      "avoidedByCreeper": true,
+      "avoidedByPhantom": true
+    },
     "moving": {
       "walk": {
         "walkSpeed": 0.28
@@ -58,10 +75,6 @@
     "resting": {
       "canSleep": true,
       "willSleepOnBed": true
-    },
-    "entityInteract": {
-      "avoidedByCreeper": true,
-      "avoidedByPhantom": true
     }
   },
   "drops": {
@@ -232,5 +245,6 @@
     "legacy:toxic"
   ],
   "preEvolution": "torracat",
-  "evolutions": []
+  "evolutions": [],
+  "standingEyeHeight": 0.94
 }

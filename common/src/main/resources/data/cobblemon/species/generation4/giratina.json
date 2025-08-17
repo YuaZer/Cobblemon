@@ -222,6 +222,39 @@
         "special_defence": 100,
         "speed": 90
       },
+      "riding": {
+        "behaviours": {
+          "AIR": {
+            "key": "cobblemon:air/hover",
+            "stats": {
+              "ACCELERATION": "21-40",
+              "JUMP": "21-40",
+              "SKILL": "21-40",
+              "SPEED": "21-40",
+              "STAMINA": "21-40"
+            }
+          },
+          "LAND": {
+            "key": "cobblemon:land/horse",
+            "stats": {
+              "ACCELERATION": "21-40",
+              "JUMP": "21-40",
+              "SKILL": "21-40",
+              "SPEED": "21-40",
+              "STAMINA": "21-40"
+            }
+          }
+        }
+      },
+      "drops": {
+        "amount": 5,
+        "entries": [
+          {
+            "item": "minecraft:phantom_membrane",
+            "quantityRange": "3-5"
+          }
+        ]
+      },
       "moves": [
         "1:shadowsneak",
         "1:defog",
@@ -351,16 +384,7 @@
         "tutor:twister"
       ],
       "evolutions": [],
-      "battleOnly": false,
-      "drops": {
-        "amount": 5,
-        "entries": [
-          {
-            "item": "minecraft:phantom_membrane",
-            "quantityRange": "3-5"
-          }
-        ]
-      }
+      "battleOnly": false
     }
   ]
 }

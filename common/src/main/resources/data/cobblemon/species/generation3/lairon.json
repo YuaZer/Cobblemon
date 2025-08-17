@@ -45,9 +45,23 @@
   "baseFriendship": 35,
   "baseScale": 1,
   "hitbox": {
-    "width": 1.1,
     "height": 0.7,
-    "fixed": false
+    "fixed": false,
+    "width": 1.1
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "0-20",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "41-60"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
@@ -200,17 +214,17 @@
   "preEvolution": "aron",
   "evolutions": [
     {
-      "id": "lairon_aggron",
-      "variant": "level_up",
-      "result": "aggron",
       "consumeHeldItem": false,
+      "id": "lairon_aggron",
       "learnableMoves": [],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 42
+          "minLevel": 42,
+          "variant": "level"
         }
-      ]
+      ],
+      "result": "aggron",
+      "variant": "level_up"
     }
   ]
 }

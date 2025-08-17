@@ -44,19 +44,33 @@
   "baseFriendship": 50,
   "baseScale": 1,
   "hitbox": {
-    "width": 1.15,
     "height": 1.4,
-    "fixed": false
+    "fixed": false,
+    "width": 1.15
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "0-20",
+          "JUMP": "0-20",
+          "SKILL": "41-60",
+          "SPEED": "0-20",
+          "STAMINA": "41-60"
+        }
+      }
+    }
   },
   "behaviour": {
-    "resting": {
-      "canSleep": true,
-      "light": "0-4"
-    },
     "moving": {
       "walk": {
         "walkSpeed": 0.12
       }
+    },
+    "resting": {
+      "canSleep": true,
+      "light": "0-4"
     }
   },
   "drops": {
@@ -166,19 +180,19 @@
   ],
   "evolutions": [
     {
-      "id": "cufant_copperajah",
-      "variant": "level_up",
-      "result": "copperajah",
       "consumeHeldItem": false,
+      "id": "cufant_copperajah",
       "learnableMoves": [
         "heavyslam"
       ],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 34
+          "minLevel": 34,
+          "variant": "level"
         }
-      ]
+      ],
+      "result": "copperajah",
+      "variant": "level_up"
     }
   ]
 }

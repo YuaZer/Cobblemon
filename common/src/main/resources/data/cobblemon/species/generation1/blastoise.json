@@ -44,25 +44,60 @@
   "baseFriendship": 50,
   "baseScale": 0.9,
   "hitbox": {
-    "width": 1.8,
     "height": 3,
-    "fixed": false
+    "fixed": false,
+    "width": 1.8
+  },
+  "riding": {
+    "behaviours": {
+      "AIR": {
+        "key": "cobblemon:air/rocket",
+        "stats": {
+          "ACCELERATION": "41-60",
+          "JUMP": "21-40",
+          "SKILL": "0-20",
+          "SPEED": "21-40",
+          "STAMINA": "41-60"
+        }
+      },
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "41-60",
+          "JUMP": "0-20",
+          "SKILL": "21-40",
+          "SPEED": "0-20",
+          "STAMINA": "61-80"
+        }
+      },
+      "LIQUID": {
+        "key": "cobblemon:liquid/boat",
+        "stats": {
+          "ACCELERATION": "61-80",
+          "JUMP": "0-20",
+          "SKILL": "21-40",
+          "SPEED": "41-60",
+          "STAMINA": "61-80"
+        }
+      }
+    },
+    "seats": []
   },
   "behaviour": {
+    "moving": {
+      "swim": {
+        "canBreatheUnderwater": true,
+        "canSwimInLava": false,
+        "canSwimInWater": true,
+        "swimSpeed": "0.2"
+      },
+      "walk": {
+        "walkSpeed": 0.17
+      }
+    },
     "resting": {
       "canSleep": true,
       "light": "0-4"
-    },
-    "moving": {
-      "walk": {
-        "walkSpeed": 0.17
-      },
-      "swim": {
-        "canBreatheUnderwater": true,
-        "canSwimInWater": true,
-        "canSwimInLava": false,
-        "swimSpeed": "0.2"
-      }
     }
   },
   "drops": {
@@ -274,47 +309,44 @@
         "speed": 78
       },
       "baseExperienceYield": 315,
-      "dynamaxBlocked": true,
-      "evolutions": [],
-      "battleOnly": true,
       "riding": {
-        "stats": {
-          "SPEED": {
-            "ranges": {
-              "LAND": "10-20",
-              "LIQUID": "35-70"
+        "behaviours": {
+          "AIR": {
+            "key": "cobblemon:air/rocket",
+            "stats": {
+              "ACCELERATION": "21-40",
+              "JUMP": "21-40",
+              "SKILL": "21-40",
+              "SPEED": "21-40",
+              "STAMINA": "21-40"
             }
           },
-          "ACCELERATION": {
-            "ranges": {
-              "LAND": "5-100",
-              "LIQUID": "15-35"
+          "LAND": {
+            "key": "cobblemon:land/horse",
+            "stats": {
+              "ACCELERATION": "21-40",
+              "JUMP": "21-40",
+              "SKILL": "21-40",
+              "SPEED": "21-40",
+              "STAMINA": "21-40"
             }
           },
-          "SKILL": {
-            "ranges": {
-              "LAND": "15-40",
-              "LIQUID": "30-65"
-            }
-          },
-          "JUMP": {
-            "ranges": {
-              "LAND": "5-10",
-              "LIQUID": "10-20"
-            }
-          },
-          "STAMINA": {
-            "ranges": {
-              "LAND": "20-50",
-              "LIQUID": "45-95"
+          "LIQUID": {
+            "key": "cobblemon:liquid/boat",
+            "stats": {
+              "ACCELERATION": "21-40",
+              "JUMP": "21-40",
+              "SKILL": "21-40",
+              "SPEED": "21-40",
+              "STAMINA": "21-40"
             }
           }
         },
-        "seats": [],
-        "behaviour": {
-          "key": "cobblemon:land/horse"
-        }
-      }
+        "seats": []
+      },
+      "evolutions": [],
+      "battleOnly": true,
+      "dynamaxBlocked": true
     },
     {
       "name": "Gmax",
@@ -332,47 +364,9 @@
       "aspects": [
         "gmax"
       ],
-      "dynamaxBlocked": true,
       "evolutions": [],
-      "battleOnly": true
+      "battleOnly": true,
+      "dynamaxBlocked": true
     }
-  ],
-  "riding": {
-    "stats": {
-      "SPEED": {
-        "ranges": {
-          "LAND": "10-20",
-          "LIQUID": "35-70"
-        }
-      },
-      "ACCELERATION": {
-        "ranges": {
-          "LAND": "5-100",
-          "LIQUID": "15-30"
-        }
-      },
-      "SKILL": {
-        "ranges": {
-          "LAND": "15-30",
-          "LIQUID": "30-60"
-        }
-      },
-      "JUMP": {
-        "ranges": {
-          "LAND": "5-10",
-          "LIQUID": "10-20"
-        }
-      },
-      "STAMINA": {
-        "ranges": {
-          "LAND": "20-40",
-          "LIQUID": "45-90"
-        }
-      }
-    },
-    "seats": [],
-    "behaviour": {
-      "key": "cobblemon:land/horse"
-    }
-  }
+  ]
 }

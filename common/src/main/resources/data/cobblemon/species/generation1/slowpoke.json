@@ -45,22 +45,33 @@
   "catchRate": 190,
   "eggCycles": 20,
   "baseFriendship": 50,
-  "features": [
-    "galarian"
-  ],
   "baseScale": 1,
   "hitbox": {
-    "width": 1.2,
     "height": 0.7,
-    "fixed": false
+    "fixed": false,
+    "width": 1.2
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
       "swim": {
-        "swimSpeed": 0.08,
         "canBreatheUnderwater": true,
+        "canSwimInLava": false,
         "canSwimInWater": true,
-        "canSwimInLava": false
+        "swimSpeed": 0.08
       },
       "walk": {
         "walkSpeed": 0.125
@@ -68,8 +79,8 @@
     },
     "resting": {
       "canSleep": true,
-      "willSleepOnBed": true,
-      "light": "0-16"
+      "light": "0-16",
+      "willSleepOnBed": true
     }
   },
   "drops": {
@@ -243,32 +254,32 @@
   ],
   "evolutions": [
     {
-      "id": "slowpoke_slowbro",
-      "variant": "level_up",
-      "result": "slowbro",
       "consumeHeldItem": false,
+      "id": "slowpoke_slowbro",
       "learnableMoves": [
         "withdraw"
       ],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 37
+          "minLevel": 37,
+          "variant": "level"
         }
-      ]
+      ],
+      "result": "slowbro",
+      "variant": "level_up"
     },
     {
-      "id": "slowpoke_slowking",
-      "variant": "trade",
-      "result": "slowking",
       "consumeHeldItem": true,
+      "id": "slowpoke_slowking",
       "learnableMoves": [],
       "requirements": [
         {
-          "variant": "held_item",
-          "itemCondition": "cobblemon:kings_rock"
+          "itemCondition": "cobblemon:kings_rock",
+          "variant": "held_item"
         }
-      ]
+      ],
+      "result": "slowking",
+      "variant": "trade"
     }
   ],
   "forms": [
@@ -295,20 +306,20 @@
       ],
       "behaviour": {
         "moving": {
+          "swim": {
+            "canBreatheUnderwater": true,
+            "canSwimInLava": false,
+            "canSwimInWater": true,
+            "swimSpeed": "0.2"
+          },
           "walk": {
             "walkSpeed": 0.125
-          },
-          "swim": {
-            "swimSpeed": "0.2",
-            "canBreatheUnderwater": true,
-            "canSwimInWater": true,
-            "canSwimInLava": false
           }
         },
         "resting": {
           "canSleep": true,
-          "willSleepOnBed": true,
-          "light": "0-16"
+          "light": "0-16",
+          "willSleepOnBed": true
         }
       },
       "drops": {
@@ -438,29 +449,32 @@
       ],
       "evolutions": [
         {
-          "id": "slowpoke_slowbrogalar",
-          "variant": "item_interact",
-          "result": "slowbro galarian",
           "consumeHeldItem": false,
+          "id": "slowpoke_slowbrogalar",
           "learnableMoves": [
             "shellsidearm"
           ],
+          "requiredContext": "cobblemon:galarica_cuff",
           "requirements": [],
-          "requiredContext": "cobblemon:galarica_cuff"
+          "result": "slowbro galarian",
+          "variant": "item_interact"
         },
         {
-          "id": "slowpoke_slowkinggalar",
-          "variant": "item_interact",
-          "result": "slowking galarian",
           "consumeHeldItem": false,
+          "id": "slowpoke_slowkinggalar",
           "learnableMoves": [
             "eeriespell"
           ],
+          "requiredContext": "cobblemon:galarica_wreath",
           "requirements": [],
-          "requiredContext": "cobblemon:galarica_wreath"
+          "result": "slowking galarian",
+          "variant": "item_interact"
         }
       ],
       "battleOnly": false
     }
+  ],
+  "features": [
+    "galarian"
   ]
 }

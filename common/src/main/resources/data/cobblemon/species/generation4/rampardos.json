@@ -44,22 +44,36 @@
   "baseFriendship": 50,
   "baseScale": 0.9,
   "hitbox": {
-    "width": 1.6,
     "height": 2.5,
-    "fixed": false
+    "fixed": false,
+    "width": 1.6
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "41-60",
+          "SKILL": "21-40",
+          "SPEED": "41-60",
+          "STAMINA": "61-80"
+        }
+      }
+    }
   },
   "behaviour": {
+    "moving": {
+      "swim": {
+        "canSwimInLava": true
+      },
+      "walk": {
+        "walkSpeed": 0.19
+      }
+    },
     "resting": {
       "canSleep": true,
       "light": "0-4"
-    },
-    "moving": {
-      "walk": {
-        "walkSpeed": 0.19
-      },
-      "swim": {
-        "canSwimInLava": true
-      }
     }
   },
   "drops": {

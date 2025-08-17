@@ -44,21 +44,35 @@
   "baseFriendship": 50,
   "baseScale": 0.85,
   "hitbox": {
-    "width": 1.25,
     "height": 1,
-    "fixed": false
+    "fixed": false,
+    "width": 1.25
+  },
+  "riding": {
+    "behaviours": {
+      "LIQUID": {
+        "key": "cobblemon:liquid/dolphin",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
       "canLook": false,
+      "swim": {
+        "canBreatheUnderwater": true,
+        "canSwimInLava": false,
+        "canSwimInWater": true,
+        "swimSpeed": 0.1
+      },
       "walk": {
         "avoidsLand": true
-      },
-      "swim": {
-        "swimSpeed": 0.1,
-        "canBreatheUnderwater": true,
-        "canSwimInWater": true,
-        "canSwimInLava": false
       }
     }
   },
@@ -141,19 +155,19 @@
   ],
   "evolutions": [
     {
-      "id": "finizen_palafin",
-      "variant": "level_up",
-      "result": "palafin dolphin_form=zero",
       "consumeHeldItem": false,
+      "id": "finizen_palafin",
       "learnableMoves": [
         "flipturn"
       ],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 38
+          "minLevel": 38,
+          "variant": "level"
         }
-      ]
+      ],
+      "result": "palafin dolphin_form=zero",
+      "variant": "level_up"
     }
   ]
 }

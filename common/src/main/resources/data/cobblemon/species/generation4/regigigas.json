@@ -44,9 +44,23 @@
   "baseFriendship": 0,
   "baseScale": 1,
   "hitbox": {
-    "width": 4,
     "height": 6.5,
-    "fixed": false
+    "fixed": false,
+    "width": 4
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "moves": [
     "1:dizzypunch",

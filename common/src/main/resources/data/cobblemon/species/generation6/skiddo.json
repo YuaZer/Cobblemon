@@ -42,9 +42,23 @@
   "baseFriendship": 50,
   "baseScale": 1,
   "hitbox": {
-    "width": 1,
     "height": 1,
-    "fixed": false
+    "fixed": false,
+    "width": 1
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "41-60",
+          "SKILL": "21-40",
+          "SPEED": "0-20",
+          "STAMINA": "41-60"
+        }
+      }
+    }
   },
   "drops": {
     "amount": 3,
@@ -164,19 +178,19 @@
   ],
   "evolutions": [
     {
-      "id": "skiddo_gogoat",
-      "variant": "level_up",
-      "result": "gogoat",
       "consumeHeldItem": false,
+      "id": "skiddo_gogoat",
       "learnableMoves": [
         "aerialace"
       ],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 32
+          "minLevel": 32,
+          "variant": "level"
         }
-      ]
+      ],
+      "result": "gogoat",
+      "variant": "level_up"
     }
   ]
 }

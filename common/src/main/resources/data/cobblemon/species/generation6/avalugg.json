@@ -44,24 +44,45 @@
   "catchRate": 55,
   "eggCycles": 20,
   "baseFriendship": 50,
-  "features": [
-    "hisuian"
-  ],
   "baseScale": 0.9,
   "hitbox": {
-    "width": 4,
     "height": 3,
-    "fixed": false
+    "fixed": false,
+    "width": 4
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "41-60",
+          "JUMP": "0-20",
+          "SKILL": "21-40",
+          "SPEED": "0-20",
+          "STAMINA": "41-60"
+        }
+      },
+      "LIQUID": {
+        "key": "cobblemon:liquid/boat",
+        "stats": {
+          "ACCELERATION": "41-60",
+          "JUMP": "0-20",
+          "SKILL": "41-60",
+          "SPEED": "41-60",
+          "STAMINA": "81-100"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
+      "swim": {
+        "canBreatheUnderwater": true,
+        "canWalkOnWater": true,
+        "swimSpeed": 0.1
+      },
       "walk": {
         "walkSpeed": 0.2
-      },
-      "swim": {
-        "swimSpeed": 0.1,
-        "canBreatheUnderwater": true,
-        "canWalkOnWater": true
       }
     },
     "resting": {
@@ -351,5 +372,8 @@
       "evolutions": [],
       "battleOnly": false
     }
+  ],
+  "features": [
+    "hisuian"
   ]
 }

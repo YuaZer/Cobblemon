@@ -45,20 +45,35 @@
   "baseFriendship": 50,
   "baseScale": 0.9,
   "hitbox": {
-    "width": 1.2,
     "height": 2.45,
-    "fixed": false
+    "fixed": false,
+    "width": 1.2
+  },
+  "riding": {
+    "behaviours": {
+      "LIQUID": {
+        "key": "cobblemon:liquid/submarine",
+        "stats": {
+          "ACCELERATION": "41-60",
+          "JUMP": "21-40",
+          "SKILL": "41-60",
+          "SPEED": "0-20",
+          "STAMINA": "61-80"
+        }
+      }
+    },
+    "seats": []
   },
   "behaviour": {
     "moving": {
+      "swim": {
+        "canBreatheUnderwater": true,
+        "canSwimInLava": false,
+        "canSwimInWater": true,
+        "swimSpeed": 0.2
+      },
       "walk": {
         "avoidsLand": true
-      },
-      "swim": {
-        "swimSpeed": 0.2,
-        "canBreatheUnderwater": true,
-        "canSwimInWater": true,
-        "canSwimInLava": false
       }
     },
     "resting": {
@@ -75,8 +90,8 @@
       },
       {
         "item": "minecraft:glow_ink_sac",
-        "quantityRange": "2-4",
-        "percentage": 10.0
+        "percentage": 10.0,
+        "quantityRange": "2-4"
       },
       {
         "item": "cobblemon:poison_barb",
@@ -221,26 +236,5 @@
     "legacy:waterfall"
   ],
   "preEvolution": "tentacool",
-  "evolutions": [],
-  "riding": {
-    "stats": {
-      "SPEED": {
-        "ranges": "35-70"
-      },
-      "ACCELERATION": {
-        "ranges": "20-40"
-      },
-      "SKILL": {
-        "ranges": "25-50"
-      },
-      "JUMP": {
-        "ranges": "25-50"
-      },
-      "STAMINA": {
-        "ranges": "35-75"
-      }
-    },
-    "seats": [],
-    "behaviour": null
-  }
+  "evolutions": []
 }

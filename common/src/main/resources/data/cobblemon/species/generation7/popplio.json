@@ -43,29 +43,42 @@
   "catchRate": 45,
   "eggCycles": 15,
   "baseFriendship": 50,
-  "shoulderMountable": true,
   "baseScale": 0.75,
   "hitbox": {
-    "width": 0.9,
     "height": 0.75,
-    "fixed": false
+    "fixed": false,
+    "width": 0.9
+  },
+  "riding": {
+    "behaviours": {
+      "LIQUID": {
+        "key": "cobblemon:liquid/burst",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
-      "walk": {
-        "walkSpeed": 0.15
-      },
       "swim": {
         "canBreatheUnderwater": true,
-        "canSwimInWater": true,
         "canSwimInLava": false,
+        "canSwimInWater": true,
         "swimSpeed": "0.2"
+      },
+      "walk": {
+        "walkSpeed": 0.15
       }
     },
     "resting": {
       "canSleep": true,
-      "willSleepOnBed": true,
-      "light": "0-4"
+      "light": "0-4",
+      "willSleepOnBed": true
     }
   },
   "drops": {
@@ -175,17 +188,18 @@
   ],
   "evolutions": [
     {
-      "id": "popplio_brionne",
-      "variant": "level_up",
-      "result": "brionne",
       "consumeHeldItem": false,
+      "id": "popplio_brionne",
       "learnableMoves": [],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 17
+          "minLevel": 17,
+          "variant": "level"
         }
-      ]
+      ],
+      "result": "brionne",
+      "variant": "level_up"
     }
-  ]
+  ],
+  "shoulderMountable": true
 }

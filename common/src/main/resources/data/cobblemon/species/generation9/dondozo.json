@@ -44,21 +44,35 @@
   "baseFriendship": 50,
   "baseScale": 1,
   "hitbox": {
-    "width": 3.5,
     "height": 2,
-    "fixed": false
+    "fixed": false,
+    "width": 3.5
+  },
+  "riding": {
+    "behaviours": {
+      "LIQUID": {
+        "key": "cobblemon:liquid/submarine",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
-      "walk": {
-        "walkSpeed": 0.172,
-        "avoidsLand": true
-      },
       "swim": {
-        "swimSpeed": 0.2,
         "canBreatheUnderwater": true,
+        "canSwimInLava": false,
         "canSwimInWater": true,
-        "canSwimInLava": false
+        "swimSpeed": 0.2
+      },
+      "walk": {
+        "avoidsLand": true,
+        "walkSpeed": 0.172
       }
     }
   },

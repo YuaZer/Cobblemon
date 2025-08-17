@@ -46,22 +46,36 @@
   "baseFriendship": 50,
   "baseScale": 1,
   "hitbox": {
-    "width": 1.1,
     "height": 1.45,
-    "fixed": false
+    "fixed": false,
+    "width": 1.1
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/horse",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
+    "moving": {
+      "swim": {
+        "canSwimInLava": true
+      },
+      "walk": {
+        "walkSpeed": 0.19
+      }
+    },
     "resting": {
       "canSleep": true,
       "light": "0-4"
-    },
-    "moving": {
-      "walk": {
-        "walkSpeed": 0.19
-      },
-      "swim": {
-        "canSwimInLava": true
-      }
     }
   },
   "drops": {
@@ -192,23 +206,23 @@
   ],
   "evolutions": [
     {
-      "id": "tyrunt_tyrantrum",
-      "variant": "level_up",
-      "result": "tyrantrum",
       "consumeHeldItem": false,
+      "id": "tyrunt_tyrantrum",
       "learnableMoves": [
         "rockslide"
       ],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 39
+          "minLevel": 39,
+          "variant": "level"
         },
         {
-          "variant": "time_range",
-          "range": "day"
+          "range": "day",
+          "variant": "time_range"
         }
-      ]
+      ],
+      "result": "tyrantrum",
+      "variant": "level_up"
     }
   ]
 }

@@ -44,9 +44,23 @@
   "baseFriendship": 50,
   "baseScale": 1,
   "hitbox": {
-    "width": 1,
     "height": 1,
-    "fixed": false
+    "fixed": false,
+    "width": 1
+  },
+  "riding": {
+    "behaviours": {
+      "LAND": {
+        "key": "cobblemon:land/minekart",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
     "moving": {
@@ -163,19 +177,19 @@
   "preEvolution": "rolycoly",
   "evolutions": [
     {
-      "id": "carkol_coalossal",
-      "variant": "level_up",
-      "result": "coalossal",
       "consumeHeldItem": false,
+      "id": "carkol_coalossal",
       "learnableMoves": [
         "tarshot"
       ],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 34
+          "minLevel": 34,
+          "variant": "level"
         }
-      ]
+      ],
+      "result": "coalossal",
+      "variant": "level_up"
     }
   ]
 }

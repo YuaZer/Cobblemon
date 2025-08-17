@@ -44,27 +44,41 @@
   "baseFriendship": 50,
   "baseScale": 0.7,
   "hitbox": {
-    "width": 0.7,
     "height": 1.4,
-    "fixed": false
+    "fixed": false,
+    "width": 0.7
+  },
+  "riding": {
+    "behaviours": {
+      "LIQUID": {
+        "key": "cobblemon:liquid/burst",
+        "stats": {
+          "ACCELERATION": "21-40",
+          "JUMP": "21-40",
+          "SKILL": "21-40",
+          "SPEED": "21-40",
+          "STAMINA": "21-40"
+        }
+      }
+    }
   },
   "behaviour": {
-    "resting": {
-      "canSleep": true,
-      "willSleepOnBed": true,
-      "light": "0-4"
-    },
     "moving": {
       "swim": {
-        "canWalkOnWater": true,
-        "swimSpeed": 0.35,
         "canBreatheUnderwater": true,
+        "canSwimInLava": false,
         "canSwimInWater": true,
-        "canSwimInLava": false
+        "canWalkOnWater": true,
+        "swimSpeed": 0.35
       },
       "walk": {
         "walkSpeed": 0.18
       }
+    },
+    "resting": {
+      "canSleep": true,
+      "light": "0-4",
+      "willSleepOnBed": true
     }
   },
   "drops": {
@@ -201,17 +215,17 @@
   ],
   "evolutions": [
     {
-      "id": "buizel_floatzel",
-      "variant": "level_up",
-      "result": "floatzel",
       "consumeHeldItem": false,
+      "id": "buizel_floatzel",
       "learnableMoves": [],
       "requirements": [
         {
-          "variant": "level",
-          "minLevel": 26
+          "minLevel": 26,
+          "variant": "level"
         }
-      ]
+      ],
+      "result": "floatzel",
+      "variant": "level_up"
     }
   ]
 }
