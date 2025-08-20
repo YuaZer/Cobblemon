@@ -62,6 +62,8 @@
         }
       },
       "LAND": {
+        "canJump": false,
+        "canSprint": false,
         "key": "cobblemon:land/horse",
         "stats": {
           "ACCELERATION": "21-40",
