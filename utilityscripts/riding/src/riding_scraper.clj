@@ -409,10 +409,29 @@
    Returns the sanitized JSON map."
   [json-data]
   (-> json-data
-      (dissoc-in [:riding :behaviours])
       (dissoc-in [:riding :behaviour])
       (dissoc-in [:riding :stats])
       (dissoc-in [:riding :seats])))
+
+(defn reconcile-riding-sounds [a b]
+  (update b :behaviours
+          (fn [b-behaviours]
+            (reduce-kv
+              (fn [acc k b-entry]
+                (let [a-sounds (get-in a [:behaviours k :ridingSounds])
+                      b-sounds (:ridingSounds b-entry)]
+                  (if (seq b-sounds)
+                    (let [a-by-loc (into {} (map (juxt :soundLocation identity) a-sounds))
+                          b-by-loc (into {} (map (juxt :soundLocation identity) b-sounds))
+                          ;; keep sounds that exist in both (from A) + sounds only in B
+                          merged   (concat
+                                     (vals (select-keys a-by-loc (keys b-by-loc))) ; from A
+                                     (vals (apply dissoc b-by-loc (keys a-by-loc))))] ; only B
+                      (assoc-in acc [k :ridingSounds] (vec merged)))
+                    ;; if B has no sounds, just skip
+                    (assoc acc k b-entry))))
+              {}
+              b-behaviours))))
 
 (defn apply-riding-data
   "Apply computed `riding-data` to an existing species JSON structure.
@@ -425,14 +444,14 @@
     (if form
       (assoc sanitized-json-data :forms (map #(if (= (:name %) form) (apply-riding-data % riding-data nil) %) (:forms sanitized-json-data)))
       (let [old-riding-json-data (:riding sanitized-json-data)
-            new-riding-json-data (get-in riding-data [:riding])]
-        (assoc sanitized-json-data :riding (merge old-riding-json-data new-riding-json-data))))))
+            new-riding-json-data (reconcile-riding-sounds old-riding-json-data (get-in riding-data [:riding]))]
+        (assoc sanitized-json-data :riding (deep-merge old-riding-json-data new-riding-json-data))))))
 
 (def sort-order
   [:implemented :nationalPokedexNumber :name :primaryType :secondaryType :maleRatio :height :weight
    :pokedex :labels :aspects :abilities :eggGroups :baseStats :evYield :baseExperienceYield :experienceGroup :catchRate
    :eggCycles :baseFriendship :baseScale :hitbox :riding :behaviour :drops :moves :preEvolution :evolutions
-   :forms :hp :attack :defence :special_attack :special_defence :speed])
+   :forms :hp :attack :defence :special_attack :special_defence :speed :key :ridingSounds])
 
 (defn key-comparator
   "Create a comparator for map keys using a preferred order.
@@ -549,5 +568,3 @@
                     (.setRunnable PokemonRenderer/Companion nil)))))
 
 (-main)
-
-(.setRunnable PokemonRenderer/Companion nil)

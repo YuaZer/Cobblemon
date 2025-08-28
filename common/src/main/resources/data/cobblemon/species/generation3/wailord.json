@@ -52,7 +52,7 @@
   "riding": {
     "behaviours": {
       "LIQUID": {
-        "key": "cobblemon:liquid/submarine",
+        "key": "cobblemon:liquid/boat",
         "ridingSounds": [],
         "stats": {
           "ACCELERATION": "21-40",

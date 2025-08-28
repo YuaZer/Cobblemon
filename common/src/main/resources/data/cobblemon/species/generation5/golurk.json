@@ -53,22 +53,35 @@
     "behaviours": {
       "AIR": {
         "key": "cobblemon:air/rocket",
+        "ridingSounds": [
+          {
+            "muffleEnabled": true,
+            "pitchExpr": "math.max(1.0 ,0.2 + math.pow(math.min(q.driver_input() / 1.5, 1.0),2))",
+            "playForNonPassengers": true,
+            "soundLocation": "cobblemon:ride.loop.rocket",
+            "volumeExpr": "math.pow(math.min((q.driver_input() / 1.5) + (q.ride_velocity() / 1.5), 1.0),2)"
+          },
+          {
+            "soundLocation": "cobblemon:ride.loop.wind"
+          }
+        ],
         "stats": {
-          "ACCELERATION": "0-20",
-          "JUMP": "61-80",
-          "SKILL": "41-60",
+          "ACCELERATION": "21-40",
+          "JUMP": "41-60",
+          "SKILL": "0-20",
           "SPEED": "21-40",
-          "STAMINA": "41-60"
+          "STAMINA": "61-80"
         }
       },
       "LAND": {
         "key": "cobblemon:land/horse",
+        "ridingSounds": [],
         "stats": {
-          "ACCELERATION": "0-20",
+          "ACCELERATION": "21-40",
           "JUMP": "41-60",
-          "SKILL": "41-60",
+          "SKILL": "0-20",
           "SPEED": "21-40",
-          "STAMINA": "61-80"
+          "STAMINA": "41-60"
         }
       }
     },
