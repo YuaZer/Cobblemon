@@ -32,6 +32,7 @@
 ### Molang & Datapacks
 - Ride sounds can now be set as exclusive to passengers
 - Ride sounds no longer play when submerged unless specified with a new setting
+- Dialogue options will now render a scrollbar if there are too many options to fit on screen
 
 ### Particles
 
