@@ -16,6 +16,10 @@
   - Milk - Effect Cleanse
   - Moomoo Milk - Effect Cleanse
 - Added `label` as an alternate key to the `tag` property.
+- Added mood particles! Pokémon now visually react to certain actions:
+    - Angry particles when attacking a mob.
+    - Annoyed particles when a player tries to feed them while they’re already full.
+    - Sweat droplets when they run out of stamina while being ridden.
 
 ### Changes
 - Ride sounds have been separated into stereo for passengers and mono for other players. Riding will now sound more spacious.
