@@ -184,14 +184,16 @@ class SwitchInstruction(val instructionSet: InstructionSet, val battleActor: Bat
                         else  activePokemon.position?.second) ?: entity.position()
                     // Send out at previous Pokémon's location if it is known, otherwise actor location
                     val world = entity.level() as ServerLevel
-                    newPokemon.effectedPokemon.sendOutWithAnimation(
-                        source = entity,
-                        battleId = battle.battleId,
-                        level = world,
-                        position = pos,
-                        doCry = !imposter,
-                        illusion = illusion?.let { IllusionEffect(it.effectedPokemon) }
-                    ).thenAccept { sendOutFuture.complete(Unit) }
+                    if (!battle.ended) {
+                        newPokemon.effectedPokemon.sendOutWithAnimation(
+                            source = entity,
+                            battleId = battle.battleId,
+                            level = world,
+                            position = pos,
+                            doCry = !imposter,
+                            illusion = illusion?.let { IllusionEffect(it.effectedPokemon) }
+                        ).thenAccept { sendOutFuture.complete(Unit) }
+                    } else sendOutFuture.complete(Unit)
                 }
 
                 broadcastSwitch(battle, actor, newPokemon, illusion)
