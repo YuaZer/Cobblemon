@@ -26,7 +26,9 @@ class BaitEffectsComponent(
     val effects: List<ResourceLocation>
 ) {
     companion object {
+        @JvmField
         val CODEC: Codec<BaitEffectsComponent> = ResourceLocation.CODEC.listOf().xmap(::BaitEffectsComponent, BaitEffectsComponent::effects)
+        @JvmField
         val PACKET_CODEC: StreamCodec<ByteBuf, BaitEffectsComponent> = ByteBufCodecs.fromCodec(CODEC)
     }
 

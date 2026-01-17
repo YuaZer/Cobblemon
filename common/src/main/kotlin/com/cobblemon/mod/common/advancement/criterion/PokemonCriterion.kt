@@ -24,6 +24,7 @@ class PokemonCriterion(
 ): SimpleCriterionCondition<Pokemon>(playerCtx) {
 
     companion object {
+        @JvmField
         val CODEC: Codec<PokemonCriterion> = RecordCodecBuilder.create { it.group(
             EntityPredicate.ADVANCEMENT_CODEC.optionalFieldOf("player").forGetter(PokemonCriterion::playerCtx),
             Codec.STRING.optionalFieldOf("species", "any").forGetter(PokemonCriterion::species),

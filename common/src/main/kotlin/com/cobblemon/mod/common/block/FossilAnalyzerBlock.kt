@@ -73,8 +73,10 @@ class FossilAnalyzerBlock(settings: Properties) : MultiblockBlock(settings), Wor
     }
 
     companion object {
+        @JvmField
         val ON = BooleanProperty.create("on")
 
+        @JvmField
         val CODEC = simpleCodec(::FossilAnalyzerBlock)
     }
 }

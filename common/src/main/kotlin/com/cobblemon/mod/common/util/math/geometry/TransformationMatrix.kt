@@ -55,6 +55,7 @@ data class TransformationMatrix internal constructor(val values: ImmutableArray<
             arrayOf(0f, 0f, 0f, 1f)
         )
 
+        @JvmStatic
         fun of(translation: GeometricPoint, rotation: Vector3f): TransformationMatrix {
             return translate(translation) * rotate(rotation)
         }
@@ -68,6 +69,8 @@ data class TransformationMatrix internal constructor(val values: ImmutableArray<
          *
          * @return a new transformation matrix for a given translation
          */
+        @JvmOverloads
+        @JvmStatic
         fun translate(point: GeometricPoint, matrix: TransformationMatrix? = null): TransformationMatrix {
             val values = identityArray()
             values[0][3] = point.x
@@ -91,6 +94,8 @@ data class TransformationMatrix internal constructor(val values: ImmutableArray<
          *
          * @return a new transformation matrix for a given rotation
          */
+        @JvmOverloads
+        @JvmStatic
         fun rotate(angle: Float, axis: Axis, matrix: TransformationMatrix? = null): TransformationMatrix {
             val transformation = axis.getRotationMatrix(angle)
             return if (matrix == null) transformation else matrix * transformation
@@ -107,6 +112,8 @@ data class TransformationMatrix internal constructor(val values: ImmutableArray<
          *
          * @return a new transformation matrix for the given rotations
          */
+        @JvmOverloads
+        @JvmStatic
         fun rotate(angles: Vector3f, matrix: TransformationMatrix? = null): TransformationMatrix {
             val rotationX = Axis.X_AXIS.getRotationMatrix(angles.x)
             val rotationY = Axis.Y_AXIS.getRotationMatrix(angles.y)
@@ -124,6 +131,8 @@ data class TransformationMatrix internal constructor(val values: ImmutableArray<
          *
          * @return a new transformation matrix for a given scalar
          */
+        @JvmOverloads
+        @JvmStatic
         fun scale(scalar: Float, matrix: TransformationMatrix? = null): TransformationMatrix =
             scale(scalar, scalar, scalar, matrix)
 
@@ -139,6 +148,8 @@ data class TransformationMatrix internal constructor(val values: ImmutableArray<
          *
          * @return a new transformation matrix for a given scalars
          */
+        @JvmOverloads
+        @JvmStatic
         fun scale(
             scalarX: Float,
             scalarY: Float,
@@ -162,6 +173,7 @@ data class TransformationMatrix internal constructor(val values: ImmutableArray<
          *
          * @return a new three dimensional point that has been transformed by the given matrix
          */
+        @JvmStatic
         fun transform(matrix: TransformationMatrix, point: GeometricPoint): GeometricPoint {
             val x = matrix[0][0] * point.x + matrix[0][1] * point.y + matrix[0][2] * point.z + matrix[0][3]
             val y = matrix[1][0] * point.x + matrix[1][1] * point.y + matrix[1][2] * point.z + matrix[1][3]
@@ -177,6 +189,7 @@ data class TransformationMatrix internal constructor(val values: ImmutableArray<
          *
          * @return a new normal that has been transformed by the given matrix
          */
+        @JvmStatic
         fun transform(matrix: TransformationMatrix, point: GeometricNormal): GeometricNormal {
             val x = matrix[0][0] * point.x + matrix[0][1] * point.y + matrix[0][2] * point.z
             val y = matrix[1][0] * point.x + matrix[1][1] * point.y + matrix[1][2] * point.z
@@ -190,6 +203,7 @@ data class TransformationMatrix internal constructor(val values: ImmutableArray<
          * @param matrix the transformation matrix to invert
          * @return a new transformation matrix if successfully inverted, or null if inversion was not possible
          */
+        @JvmStatic
         fun invert(matrix: TransformationMatrix): TransformationMatrix? {
             val determinant = determinant(matrix)
             if (determinant == 0f) return null
@@ -336,6 +350,7 @@ data class TransformationMatrix internal constructor(val values: ImmutableArray<
          * @param matrix the transformation matrix to get determinant for
          * @return the determinant of the matrix
          */
+        @JvmStatic
         fun determinant(matrix: TransformationMatrix): Float {
             var determinant: Float = (matrix[0][0]
                     * (matrix[1][1] * matrix[2][2] * matrix[3][3] + matrix[2][1] * matrix[3][2] * matrix[1][3] + matrix[3][1] * matrix[1][2] * matrix[2][3]
@@ -372,6 +387,7 @@ data class TransformationMatrix internal constructor(val values: ImmutableArray<
          *
          * @return a new transformation matrix representing the combination of the original matrices
          */
+        @JvmStatic
         fun combine(left: TransformationMatrix, right: TransformationMatrix): TransformationMatrix {
             val values = Array(4) {
                 Array(4) { 0f }

@@ -37,6 +37,7 @@ class TumblestoneBlock(
 
     // TODO(Deltric): Look into Block.CODEC for being optional more
     companion object {
+        @JvmField
         val CODEC: MapCodec<TumblestoneBlock> = RecordCodecBuilder.mapCodec { it.group(
             propertiesCodec(),
             PrimitiveCodec.INT.fieldOf("stage").forGetter { it.stage },

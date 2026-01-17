@@ -24,6 +24,7 @@ class AllBiomeCondition(val minGroveSize: Int, val maxGroveSize: Int) : BerrySpa
     }
 
     companion object {
+        @JvmField
         val ID = cobblemonResource("all_biome")
     }
 }

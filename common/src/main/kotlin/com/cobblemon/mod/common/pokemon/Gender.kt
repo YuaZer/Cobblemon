@@ -20,7 +20,7 @@ enum class Gender(val showdownName: String) : StringRepresentable {
 
     companion object {
 
-        @JvmStatic
+        @JvmField
         val CODEC: Codec<Gender> = StringRepresentable.fromEnum(Gender::values)
 
     }

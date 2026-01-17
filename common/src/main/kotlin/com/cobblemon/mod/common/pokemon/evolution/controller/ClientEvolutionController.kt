@@ -92,7 +92,7 @@ class ClientEvolutionController(
     }
 
     companion object {
-        @JvmStatic
+        @JvmField
         val CODEC: Codec<Intermediate> = EvolutionDisplay.CODEC.listOf()
             .xmap(
                 { displays -> Intermediate(displays.toSet()) },

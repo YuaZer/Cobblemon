@@ -33,6 +33,7 @@ class BigRootBlock(settings: Properties) : RootBlock(settings) {
     }
 
     companion object {
+        @JvmField
         val CODEC = simpleCodec(::BigRootBlock)
 
         private val AABB = Shapes.box(0.2, 0.3, 0.2, 0.8, 1.0, 0.8)

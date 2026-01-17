@@ -97,7 +97,7 @@ class EVs : PokemonStats() {
         @JvmStatic
         fun createEmpty(): EVs = Cobblemon.statProvider.createEmptyEVs()
 
-        @JvmStatic
+        @JvmField
         val CODEC: Codec<EVs> = Codec.unboundedMap(Stat.PERMANENT_ONLY_CODEC, Codec.intRange(0, MAX_STAT_VALUE))
             .comapFlatMap(
                 { map ->
@@ -115,7 +115,7 @@ class EVs : PokemonStats() {
                 }
             )
 
-        @JvmStatic
+        @JvmField
         val STREAM_CODEC: StreamCodec<ByteBuf, EVs> = ByteBufCodecs.fromCodec(CODEC)
     }
 }

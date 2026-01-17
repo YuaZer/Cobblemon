@@ -26,6 +26,7 @@ class PreferredBiomeCondition(val minGroveSize: Int, val maxGroveSize: Int) : Be
     }
 
     companion object {
+        @JvmField
         val ID = cobblemonResource("preferred_biome")
     }
 }

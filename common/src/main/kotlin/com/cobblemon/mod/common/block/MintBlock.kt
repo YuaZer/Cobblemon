@@ -130,13 +130,16 @@ class MintBlock(private val mintType: MintType, settings: Properties) : CropBloc
     }
 
     companion object {
+        @JvmField
         val CODEC: MapCodec<MintBlock> = RecordCodecBuilder.mapCodec { it.group(
             MintType.CODEC.fieldOf("mintType").forGetter(MintBlock::mintType),
             propertiesCodec()
         ).apply(it, ::MintBlock) }
 
+        @JvmField
         val AGE: IntegerProperty = CropBlock.AGE
         const val MATURE_AGE = MAX_AGE
+        @JvmField
         val IS_WILD: BooleanProperty = BooleanProperty.create("is_wild")
 
         private val AGE_0_SHAPE = Shapes.box(0.0, -0.9, 0.0, 1.0, 0.1, 1.0)

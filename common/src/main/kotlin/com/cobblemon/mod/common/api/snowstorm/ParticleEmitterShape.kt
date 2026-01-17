@@ -86,6 +86,7 @@ class SphereParticleEmitterShape(
     val pAttachmentOptions: Map<AttachedType, Boolean>? = null
 ) : ParticleEmitterShape {
     companion object {
+        @JvmField
         val CODEC: Codec<SphereParticleEmitterShape> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },
@@ -153,6 +154,7 @@ class PointParticleEmitterShape(
     val pAttachmentOptions: Map<AttachedType, Boolean>? = null
 ): ParticleEmitterShape {
     companion object {
+        @JvmField
         val CODEC: Codec<PointParticleEmitterShape> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },
@@ -210,6 +212,7 @@ class BoxParticleEmitterShape(
     val pAttachmentOptions: Map<AttachedType, Boolean>? = null
 ) : ParticleEmitterShape {
     companion object {
+        @JvmField
         val CODEC: Codec<BoxParticleEmitterShape> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },
@@ -332,6 +335,7 @@ class DiscParticleEmitterShape(
     val pAttachmentOptions: Map<AttachedType, Boolean>? = null
 ): ParticleEmitterShape {
     companion object {
+        @JvmField
         val CODEC: Codec<DiscParticleEmitterShape> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },
@@ -418,6 +422,7 @@ class EntityBoundingBoxParticleEmitterShape(
     var surfaceOnly: Boolean = true
 ): ParticleEmitterShape {
     companion object {
+        @JvmField
         val CODEC: Codec<EntityBoundingBoxParticleEmitterShape> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },

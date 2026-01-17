@@ -23,6 +23,8 @@ data class CaptureContext(
          * @param critical If the capture is a critical capture, defaults to false.
          * @return The generated [CaptureContext].
          */
+        @JvmOverloads
+        @JvmStatic
         fun successful(critical: Boolean = false): CaptureContext {
             if (critical) {
                 return CaptureContext(numberOfShakes = 1, isSuccessfulCapture = true, isCriticalCapture = true)

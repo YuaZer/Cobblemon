@@ -19,6 +19,7 @@ data class FoodComponent(
         val saturation: Float
 ) {
     companion object {
+        @JvmField
         val CODEC: Codec<FoodComponent> = RecordCodecBuilder.create { builder ->
             builder.group(
                     Codec.INT.fieldOf("hunger").forGetter { it.hunger },
@@ -26,6 +27,7 @@ data class FoodComponent(
             ).apply(builder, ::FoodComponent)
         }
 
+        @JvmField
         val PACKET_CODEC: StreamCodec<ByteBuf, FoodComponent> = ByteBufCodecs.fromCodec(CODEC)
     }
 

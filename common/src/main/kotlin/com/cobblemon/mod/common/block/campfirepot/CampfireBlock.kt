@@ -57,15 +57,20 @@ import net.minecraft.world.level.block.CampfireBlock as MCCampfireBlock
 @Suppress("OVERRIDE_DEPRECATION")
 class CampfireBlock(settings: Properties, val isSoul: Boolean) : BaseEntityBlock(settings), SimpleWaterloggedBlock {
     companion object {
+        @JvmField
         val CODEC: MapCodec<CampfireBlock> = RecordCodecBuilder.mapCodec {
             it.group(
                 propertiesCodec(),
                 Codec.BOOL.fieldOf("isSoul").forGetter(CampfireBlock::isSoul)
             ).apply(it, ::CampfireBlock)
         }
+        @JvmField
         val ITEM_DIRECTION = DirectionProperty.create("item_facing")
+        @JvmField
         val POWERED = BlockStateProperties.POWERED
+        @JvmField
         val COOKING = BooleanProperty.create("cooking")
+        @JvmField
         val LID = BooleanProperty.create("lid")
 
         private val campfireAABB = Shapes.box(0.0, 0.0, 0.0, 1.0, 0.4375, 1.0)

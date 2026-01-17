@@ -36,9 +36,13 @@ import net.minecraft.world.entity.Entity
  */
 class EntityCallbacks(val entity: Entity) : HashMap<ResourceLocation, MutableList<ResourceLocation>>() {
     companion object {
+        @JvmField
         val HIT_BY_POKEBALL = cobblemonResource("hit_by_pokeball")
+        @JvmField
         val SAW_ENTITY = cobblemonResource("saw_entity")
+        @JvmField
         val HURT = cobblemonResource("hurt")
+        @JvmField
         val DIED = cobblemonResource("died")
     }
 

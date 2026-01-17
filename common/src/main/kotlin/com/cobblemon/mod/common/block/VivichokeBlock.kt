@@ -40,6 +40,7 @@ class VivichokeBlock(settings: Properties) : CropBlock(settings) {
     }
 
     companion object {
+        @JvmField
         val CODEC = simpleCodec(::VivichokeBlock)
 
         private val STAGE_0_SHAPE = box(6.0, -1.0, 6.0, 10.0, 2.0, 10.0)
@@ -57,6 +58,7 @@ class VivichokeBlock(settings: Properties) : CropBlock(settings) {
         /**
          * An array with the equivalent [VoxelShape] of a growth stage as the index.
          */
+        @JvmField
         val AGE_TO_SHAPE = arrayOf(
             STAGE_0_SHAPE,
             STAGE_1_SHAPE,

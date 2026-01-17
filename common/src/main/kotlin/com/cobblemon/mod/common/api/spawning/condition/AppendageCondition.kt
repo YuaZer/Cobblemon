@@ -44,14 +44,18 @@ interface AppendageCondition {
 
     companion object {
         private val appendages = mutableListOf<RegisteredAppendageCondition>()
+
+        @JvmStatic
         fun registerAppendage(conditionClass: Class<out SpawningCondition<*>>, appendageClass: Class<out AppendageCondition>) {
             registerAppendage(appendageClass, conditionClass::isInstance)
         }
 
+        @JvmStatic
         fun registerAppendage(appendageClass: Class<out AppendageCondition>, spawningConditionFits: (SpawningCondition<*>) -> Boolean) {
             appendages.add(RegisteredAppendageCondition(appendageClass, spawningConditionFits))
         }
 
+        @JvmStatic
         fun getAppendages(spawningCondition: SpawningCondition<*>) = appendages.filter { it.spawningConditionFits(spawningCondition) }.map { it.clazz }
     }
     fun fits(spawnablePosition: SpawnablePosition): Boolean

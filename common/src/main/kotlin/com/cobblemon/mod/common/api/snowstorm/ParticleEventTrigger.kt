@@ -31,6 +31,7 @@ import net.minecraft.network.RegistryFriendlyByteBuf
  */
 class SimpleEventTrigger(var event: String): Encodable, Decodable {
     companion object {
+        @JvmField
         val CODEC = RecordCodecBuilder.create<SimpleEventTrigger> { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("event").forGetter { it.event }
@@ -61,6 +62,7 @@ class SimpleEventTrigger(var event: String): Encodable, Decodable {
  */
 class EventTriggerTimeline(var map: MutableMap<Double, MutableList<String>>): Encodable, Decodable {
     companion object {
+        @JvmField
         val CODEC = RecordCodecBuilder.create<EventTriggerTimeline> { instance ->
             instance.group(
                 UnboundedMapCodec(PrimitiveCodec.DOUBLE, PrimitiveCodec.STRING.listOf()).fieldOf("map").forGetter { it.map }
@@ -94,6 +96,7 @@ class EventTriggerTimeline(var map: MutableMap<Double, MutableList<String>>): En
  */
 class LoopingTravelDistanceEventTrigger(var distance: Double, var events: MutableList<String>): Encodable, Decodable {
     companion object {
+        @JvmField
         val CODEC = RecordCodecBuilder.create<LoopingTravelDistanceEventTrigger> { instance ->
             instance.group(
                 PrimitiveCodec.DOUBLE.fieldOf("distance").forGetter { it.distance },

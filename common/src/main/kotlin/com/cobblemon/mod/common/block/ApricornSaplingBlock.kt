@@ -21,6 +21,7 @@ class ApricornSaplingBlock(properties : Properties, val apricorn: Apricorn) : Sa
     }
 
     companion object {
+        @JvmField
         val CODEC: MapCodec<ApricornSaplingBlock> = RecordCodecBuilder.mapCodec { it.group(
             propertiesCodec(),
             Apricorn.CODEC.fieldOf("apricorn").forGetter(ApricornSaplingBlock::apricorn)

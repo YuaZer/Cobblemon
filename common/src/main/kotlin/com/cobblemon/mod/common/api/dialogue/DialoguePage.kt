@@ -38,6 +38,7 @@ class DialoguePage(
 ) {
     companion object {
         @JvmOverloads
+        @JvmStatic
         fun of(
             /** The ID is optional, but if you want to be able to jump to this page from other pages then you probably want to set this. */
             id: String = "",

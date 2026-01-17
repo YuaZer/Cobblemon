@@ -67,6 +67,7 @@ interface ParticleCameraMode : CodecMapped {
 
 class RotateXYZCameraMode : ParticleCameraMode {
     companion object {
+        @JvmField
         val CODEC: Codec<RotateXYZCameraMode> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name }
@@ -101,6 +102,7 @@ class RotateXYZCameraMode : ParticleCameraMode {
 
 class RotateYCameraMode : ParticleCameraMode {
     companion object {
+        @JvmField
         val CODEC: Codec<RotateYCameraMode> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name }
@@ -136,6 +138,7 @@ class RotateYCameraMode : ParticleCameraMode {
 
 class LookAtXYZ : ParticleCameraMode {
     companion object {
+        @JvmField
         val CODEC: Codec<LookAtXYZ> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name }
@@ -172,6 +175,7 @@ class LookAtXYZ : ParticleCameraMode {
 class LookAtY : ParticleCameraMode {
     override val type: ParticleCameraModeType = ParticleCameraModeType.LOOK_AT_Y
     companion object {
+        @JvmField
         val CODEC: Codec<LookAtY> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name }
@@ -203,6 +207,7 @@ class LookAtY : ParticleCameraMode {
 class DirectionZ : ParticleCameraMode {
     override val type: ParticleCameraModeType = ParticleCameraModeType.DIRECTION_Z
     companion object {
+        @JvmField
         val CODEC: Codec<DirectionZ> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name }
@@ -238,6 +243,7 @@ class DirectionZ : ParticleCameraMode {
 class EmitterYZPlane : ParticleCameraMode {
     override val type: ParticleCameraModeType = ParticleCameraModeType.EMITTER_YZ_PLANE
     companion object {
+        @JvmField
         val CODEC: Codec<EmitterYZPlane> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name }
@@ -277,6 +283,7 @@ class EmitterYZPlane : ParticleCameraMode {
 class EmitterXZPlane : ParticleCameraMode {
     override val type: ParticleCameraModeType = ParticleCameraModeType.EMITTER_XZ_PLANE
     companion object {
+        @JvmField
         val CODEC: Codec<EmitterXZPlane> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name }
@@ -315,6 +322,7 @@ class EmitterXZPlane : ParticleCameraMode {
 class EmitterXYPlane : ParticleCameraMode {
     override val type: ParticleCameraModeType = ParticleCameraModeType.EMITTER_XY_PLANE
     companion object {
+        @JvmField
         val CODEC: Codec<EmitterXYPlane> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name }
@@ -353,6 +361,7 @@ class EmitterXYPlane : ParticleCameraMode {
 class DirectionY : ParticleCameraMode {
     override val type: ParticleCameraModeType = ParticleCameraModeType.DIRECTION_Y
     companion object {
+        @JvmField
         val CODEC: Codec<DirectionY> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name }
@@ -388,6 +397,7 @@ class DirectionY : ParticleCameraMode {
 class DirectionX : ParticleCameraMode {
     override val type: ParticleCameraModeType = ParticleCameraModeType.DIRECTION_X
     companion object {
+        @JvmField
         val CODEC: Codec<DirectionX> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name }
@@ -446,6 +456,7 @@ class DirectionX : ParticleCameraMode {
 class LookAtDirection : ParticleCameraMode {
     override val type: ParticleCameraModeType = ParticleCameraModeType.LOOK_AT_DIRECTION
     companion object {
+        @JvmField
         val CODEC: Codec<LookAtDirection> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name }

@@ -41,6 +41,7 @@ class BiomePredicate(
     override fun type() = CobblemonBlockPredicates.BIOME
 
     companion object {
+        @JvmField
         val CODEC : MapCodec<BiomePredicate> = RecordCodecBuilder.mapCodec { instance ->
             instance.group(
                 TagKey.hashedCodec(Registries.BIOME).listOf().optionalFieldOf("includedBiomes").forGetter { it.includedBiomes },

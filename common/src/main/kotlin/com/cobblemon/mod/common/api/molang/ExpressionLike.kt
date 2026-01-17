@@ -35,6 +35,7 @@ interface ExpressionLike {
     fun resolveObject(runtime: MoLangRuntime) = resolve(runtime) as ObjectValue<*>
 
     companion object {
+        @JvmField
         val CODEC: Codec<ExpressionLike> = Codec.STRING.xmap({
             it.asExpressionLike()
         }) {

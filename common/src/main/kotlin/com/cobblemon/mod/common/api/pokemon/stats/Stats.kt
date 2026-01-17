@@ -35,21 +35,25 @@ enum class Stats(override val identifier: ResourceLocation, override val display
          * All the stats, an alternative to [values].
          * Using [StatProvider.all] is recommended instead for maximum addon compatibility.
          */
+        @JvmField
         val ALL: Set<Stat> = EnumSet.allOf(Stats::class.java)
 
         /**
          * All the stats with type of [Stat.Type.PERMANENT].
          * Using [StatProvider.ofType] with type [Stat.Type.PERMANENT] is recommended instead for maximum addon compatibility.
          */
+        @JvmField
         val PERMANENT: Set<Stat> = EnumSet.of(HP, ATTACK, DEFENCE, SPECIAL_ATTACK, SPECIAL_DEFENCE, SPEED)
 
         /**
          * All the stats with type of [Stat.Type.BATTLE_ONLY].
          * Using [StatProvider.ofType] with type [Stat.Type.BATTLE_ONLY] is recommended instead for maximum addon compatibility.
          */
+        @JvmField
         val BATTLE_ONLY: Set<Stat> = EnumSet.of(EVASION, ACCURACY)
 
         /** Gets the [Stat] from the respective Showdown id. */
+        @JvmStatic
         fun getStat(statKey: String) = when(statKey.lowercase()) {
             "hp" -> HP
             "atk", "attack" -> ATTACK // Hyper Cutter states the full stat name "Attack"
@@ -62,6 +66,7 @@ enum class Stats(override val identifier: ResourceLocation, override val display
         }
 
         /** Gets the severity lang key from the respective boost/unboost stage. */
+        @JvmStatic
         fun getSeverity(stages: Int) = when(stages) {
             0 -> "cap.single"
             1 -> "slight"

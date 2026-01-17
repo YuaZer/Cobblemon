@@ -63,13 +63,16 @@ interface EntityEffect {
             register(TransformEffect.ID, TransformEffect::class, ::TransformEffect)
         }
 
+        @JvmStatic
         fun <T : EntityEffect> register(id: String, type: KClass<T>, default: () -> T) {
             effects[id] = type
             defaults[id] = default
         }
 
+        @JvmStatic
         fun createDefault(id: String): EntityEffect? = defaults[id]?.invoke()
 
+        @JvmStatic
         fun loadFromNbt(nbt: CompoundTag, registryLookup: HolderLookup.Provider): EntityEffect? {
             if (nbt.contains(DataKeys.ENTITY_EFFECT_ID)) {
                 val id = nbt.getString(DataKeys.ENTITY_EFFECT_ID)

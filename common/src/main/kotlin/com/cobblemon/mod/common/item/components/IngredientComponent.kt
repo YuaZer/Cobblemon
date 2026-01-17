@@ -21,9 +21,11 @@ class IngredientComponent(
     val ingredientIds: List<ResourceLocation>
 ) {
     companion object {
+        @JvmField
         val CODEC: Codec<IngredientComponent> = ResourceLocation.CODEC.listOf()
             .xmap(::IngredientComponent, IngredientComponent::ingredientIds)
 
+        @JvmField
         val PACKET_CODEC: StreamCodec<ByteBuf, IngredientComponent> =
             ByteBufCodecs.fromCodec(CODEC)
     }

@@ -40,11 +40,15 @@ import net.minecraft.world.phys.shapes.VoxelShape
 @Suppress("OVERRIDE_DEPRECATION")
 class HeartyGrainsBlock(settings: Properties) : CropBlock(settings), SimpleWaterloggedBlock {
     companion object {
+        @JvmField
         val CODEC = simpleCodec(::HeartyGrainsBlock)
         const val MATURE_AGE = 6
         const val AGE_AFTER_HARVEST = 3 // Last single block stage
+        @JvmField
         val WATERLOGGED = BlockStateProperties.WATERLOGGED
+        @JvmField
         val AGE: IntegerProperty = IntegerProperty.create("age", 0, MATURE_AGE)
+        @JvmField
         val HALF: EnumProperty<DoubleBlockHalf> = BlockStateProperties.DOUBLE_BLOCK_HALF
 
         val AGE_TO_SHAPE = arrayOf(

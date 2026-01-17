@@ -17,6 +17,7 @@ data class Food(
         val saturation: Float = 0f,
 ) {
     companion object {
+        @JvmField
         val CODEC: Codec<Food> = RecordCodecBuilder.create { builder ->
             builder.group(
                     Codec.INT.optionalFieldOf("hunger", 0).forGetter { it.hunger },

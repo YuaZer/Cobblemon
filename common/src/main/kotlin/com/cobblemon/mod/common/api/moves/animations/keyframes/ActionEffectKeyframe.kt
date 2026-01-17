@@ -21,8 +21,10 @@ import java.util.concurrent.CompletableFuture
  */
 interface ActionEffectKeyframe {
     companion object {
+        @JvmField
         val types = mutableMapOf<String, Class<out ActionEffectKeyframe>>()
 
+        @JvmStatic
         inline fun <reified T : ActionEffectKeyframe> register(type: String) {
             types[type] = T::class.java
         }

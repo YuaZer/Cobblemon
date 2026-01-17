@@ -22,61 +22,61 @@ import net.minecraft.resources.ResourceLocation
 object TeraTypes : Iterable<TeraType> {
     private val types = hashMapOf<ResourceLocation, TeraType>()
 
-    @JvmStatic
+    @JvmField
     val NORMAL = this.create(cobblemonResource("normal"), ElementalTypeTeraType(ElementalTypes.NORMAL))
 
-    @JvmStatic
+    @JvmField
     val FIRE = this.create(cobblemonResource("fire"), ElementalTypeTeraType(ElementalTypes.FIRE))
 
-    @JvmStatic
+    @JvmField
     val WATER = this.create(cobblemonResource("water"), ElementalTypeTeraType(ElementalTypes.WATER))
 
-    @JvmStatic
+    @JvmField
     val GRASS = this.create(cobblemonResource("grass"), ElementalTypeTeraType(ElementalTypes.GRASS))
 
-    @JvmStatic
+    @JvmField
     val ELECTRIC = this.create(cobblemonResource("electric"), ElementalTypeTeraType(ElementalTypes.ELECTRIC))
 
-    @JvmStatic
+    @JvmField
     val ICE = this.create(cobblemonResource("ice"), ElementalTypeTeraType(ElementalTypes.ICE))
 
-    @JvmStatic
+    @JvmField
     val FIGHTING = this.create(cobblemonResource("fighting"), ElementalTypeTeraType(ElementalTypes.FIGHTING))
 
-    @JvmStatic
+    @JvmField
     val POISON = this.create(cobblemonResource("poison"), ElementalTypeTeraType(ElementalTypes.POISON))
 
-    @JvmStatic
+    @JvmField
     val GROUND = this.create(cobblemonResource("ground"), ElementalTypeTeraType(ElementalTypes.GROUND))
 
-    @JvmStatic
+    @JvmField
     val FLYING = this.create(cobblemonResource("flying"), ElementalTypeTeraType(ElementalTypes.FLYING))
 
-    @JvmStatic
+    @JvmField
     val PSYCHIC = this.create(cobblemonResource("psychic"), ElementalTypeTeraType(ElementalTypes.PSYCHIC))
 
-    @JvmStatic
+    @JvmField
     val BUG = this.create(cobblemonResource("bug"), ElementalTypeTeraType(ElementalTypes.BUG))
 
-    @JvmStatic
+    @JvmField
     val ROCK = this.create(cobblemonResource("rock"), ElementalTypeTeraType(ElementalTypes.ROCK))
 
-    @JvmStatic
+    @JvmField
     val GHOST = this.create(cobblemonResource("ghost"), ElementalTypeTeraType(ElementalTypes.GHOST))
 
-    @JvmStatic
+    @JvmField
     val DRAGON = this.create(cobblemonResource("dragon"), ElementalTypeTeraType(ElementalTypes.DRAGON))
 
-    @JvmStatic
+    @JvmField
     val DARK = this.create(cobblemonResource("dark"), ElementalTypeTeraType(ElementalTypes.DARK))
 
-    @JvmStatic
+    @JvmField
     val STEEL = this.create(cobblemonResource("steel"), ElementalTypeTeraType(ElementalTypes.STEEL))
 
-    @JvmStatic
+    @JvmField
     val FAIRY = this.create(cobblemonResource("fairy"), ElementalTypeTeraType(ElementalTypes.FAIRY))
 
-    @JvmStatic
+    @JvmField
     val STELLAR = this.create(StellarTeraType.ID, StellarTeraType())
 
     /**

@@ -249,6 +249,7 @@ class BerryBlock(private val berryIdentifier: ResourceLocation, settings: Proper
     override fun getRenderShape(blockState: BlockState) = RenderShape.MODEL
 
     companion object {
+        @JvmField
         val CODEC: MapCodec<BerryBlock> = RecordCodecBuilder.mapCodec { it.group(
             ResourceLocation.CODEC.fieldOf("berry").forGetter(BerryBlock::berryIdentifier),
             propertiesCodec()
@@ -258,9 +259,13 @@ class BerryBlock(private val berryIdentifier: ResourceLocation, settings: Proper
         const val FLOWER_AGE = 4
         const val FRUIT_AGE = 5
 
+        @JvmField
         val AGE: IntegerProperty = IntegerProperty.create("age", 0, FRUIT_AGE)
+        @JvmField
         val MULCH: EnumProperty<MulchVariant> = EnumProperty.create("mulch", MulchVariant::class.java)
+        @JvmField
         val WAS_GENERATED: BooleanProperty = BooleanProperty.create("generated")
+        @JvmField
         val IS_ROOTED: BooleanProperty = BooleanProperty.create("rooted")
 //        val PLANTED_SHAPE = VoxelShapes.union(
 //            VoxelShapes.cuboid(0.3125, -0.0625, 0.3125, 0.6875, 0.0, 0.6875),
@@ -324,8 +329,10 @@ class BerryBlock(private val berryIdentifier: ResourceLocation, settings: Proper
         val TALL_MATURE = listOf(AABB(0.0, -1.0, 0.0, 16.0, 24.0, 16.0))
 
 
+        @JvmStatic
         fun getMulch(entity: BerryBlockEntity) = entity.mulchVariant
 
+        @JvmStatic
         fun convertMulchToEntity(world: ServerLevel, state: BlockState, pos: BlockPos) {
             val entity = world.getBlockEntity(pos) as? BerryBlockEntity ?: return
             if (state.getValue(MULCH) != MulchVariant.NONE && state.getValue(MULCH) != entity.mulchVariant) {

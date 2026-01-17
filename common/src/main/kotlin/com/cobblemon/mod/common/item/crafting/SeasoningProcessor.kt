@@ -20,6 +20,7 @@ import net.minecraft.world.item.ItemStack
  */
 interface SeasoningProcessor {
     companion object {
+        @JvmField
         val processors = mutableMapOf<String, SeasoningProcessor>(
             IngredientSeasoningProcessor.type to IngredientSeasoningProcessor,
             BaitSeasoningProcessor.type to BaitSeasoningProcessor,

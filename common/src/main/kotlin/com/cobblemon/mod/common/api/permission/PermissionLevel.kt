@@ -25,6 +25,7 @@ enum class PermissionLevel(val numericalValue: Int) {
     ALL_COMMANDS(4);
 
     companion object {
+        @JvmStatic
         fun byNumericValue(value: Int): PermissionLevel {
             return entries.first { it.numericalValue == value }
         }

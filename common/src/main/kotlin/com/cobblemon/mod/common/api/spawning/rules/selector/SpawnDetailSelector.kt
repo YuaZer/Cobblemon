@@ -14,6 +14,7 @@ interface SpawnDetailSelector {
     companion object {
         val types = mutableMapOf<String, Class<out SpawnDetailSelector>>()
 
+        @JvmStatic
         inline fun <reified T : SpawnDetailSelector> register(type: String) {
             types[type] = T::class.java
         }

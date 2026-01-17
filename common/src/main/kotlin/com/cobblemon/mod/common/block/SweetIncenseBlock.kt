@@ -44,8 +44,22 @@ import net.minecraft.world.phys.shapes.VoxelShape
 class SweetIncenseBlock(properties: Properties) : BaseEntityBlock(properties), SimpleWaterloggedBlock {
 
     companion object {
+        @JvmField
         val LIT: BooleanProperty = BlockStateProperties.LIT
+        @JvmField
         val WATERLOGGED: BooleanProperty = BlockStateProperties.WATERLOGGED
+
+        @JvmField
+        val CODEC: MapCodec<SweetIncenseBlock> = RecordCodecBuilder.mapCodec { instance ->
+            instance.group(
+                Codec.BOOL.fieldOf("lit").forGetter { it.defaultBlockState().getValue(LIT) },
+                propertiesCodec()
+            ).apply(instance) { lit, properties ->
+                SweetIncenseBlock(properties).apply {
+                    registerDefaultState(this.defaultBlockState().setValue(LIT, lit))
+                }
+            }
+        }
     }
 
     init {
@@ -71,17 +85,6 @@ class SweetIncenseBlock(properties: Properties) : BaseEntityBlock(properties), S
 
     override fun newBlockEntity(pos: BlockPos, state: BlockState): BlockEntity {
         return SweetIncenseBlockEntity(pos, state)
-    }
-
-    val CODEC: MapCodec<SweetIncenseBlock> = RecordCodecBuilder.mapCodec { instance ->
-        instance.group(
-                Codec.BOOL.fieldOf("lit").forGetter { it.defaultBlockState().getValue(LIT) },
-                propertiesCodec()
-        ).apply(instance) { lit, properties ->
-            SweetIncenseBlock(properties).apply {
-                registerDefaultState(this.defaultBlockState().setValue(LIT, lit))
-            }
-        }
     }
 
     override fun codec(): MapCodec<out SweetIncenseBlock> {

@@ -48,13 +48,14 @@ class LastBattleCriticalHitsEvolutionProgress : EvolutionProgress<LastBattleCrit
         val ID = cobblemonResource(BattleCriticalHitsRequirement.ADAPTER_VARIANT)
         private const val AMOUNT = "amount"
 
-        @JvmStatic
+        @JvmField
         val CODEC: MapCodec<LastBattleCriticalHitsEvolutionProgress> = RecordCodecBuilder.mapCodec { instance ->
             instance.group(
                 Codec.intRange(0, Int.MAX_VALUE).fieldOf(AMOUNT).forGetter { it.progress.amount }
             ).apply(instance) { amount -> LastBattleCriticalHitsEvolutionProgress().apply { updateProgress(Progress(amount)) } }
         }
 
+        @JvmStatic
         fun supports(pokemon: Pokemon): Boolean {
             return pokemon.form.evolutions.any { evolution ->
                 evolution.requirements.any { requirement ->

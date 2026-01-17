@@ -39,6 +39,7 @@ enum class MoonPhase {
          *
          * @throws IndexOutOfBoundsException if the moon phase cannot be resolved, this should never happen.
          */
+        @JvmStatic
         fun ofWorld(world: Level): MoonPhase = VALUES[world.moonPhase]
     }
 

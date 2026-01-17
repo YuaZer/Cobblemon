@@ -25,6 +25,7 @@ class ParticleSpace(
     var localVelocity: Boolean = false
 ) {
     companion object {
+        @JvmField
         val CODEC: Codec<ParticleSpace> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.BOOL.fieldOf("localPosition").forGetter { it.localPosition },

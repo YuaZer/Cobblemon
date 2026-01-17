@@ -90,9 +90,10 @@ open class MoveTemplate(
     )
 
     companion object {
+        @JvmStatic
         fun dummy(name: String) = Dummy(name)
 
-        @JvmStatic
+        @JvmField
         val BY_STRING_CODEC: Codec<MoveTemplate> = CodecUtils.createByStringCodec(
             Moves::getByNameOrDummy,
             MoveTemplate::name

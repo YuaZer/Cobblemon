@@ -20,6 +20,7 @@ class EmitterSpace(
     var scaling: ScalingMode = ScalingMode.WORLD
 ) {
     companion object {
+        @JvmField
         val CODEC: Codec<EmitterSpace> = RecordCodecBuilder.create { instance ->
             instance.group(
                 Codec.STRING.optionalFieldOfWithDefault("scaling", "world").forGetter { it.scaling.toString() }

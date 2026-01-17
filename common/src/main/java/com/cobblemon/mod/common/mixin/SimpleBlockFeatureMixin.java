@@ -33,7 +33,7 @@ public class SimpleBlockFeatureMixin {
         if (!(blockState.getBlock() instanceof HeartyGrainsBlock)) {
             return;
         }
-        if (blockState.getValue(HeartyGrainsBlock.Companion.getAGE()) <= HeartyGrainsBlock.AGE_AFTER_HARVEST) {
+        if (blockState.getValue(HeartyGrainsBlock.AGE) <= HeartyGrainsBlock.AGE_AFTER_HARVEST) {
             return; //block is too young to be double
         }
         if (!worldGenLevel.isEmptyBlock(blockPos.above())) {

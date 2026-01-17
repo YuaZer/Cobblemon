@@ -362,7 +362,7 @@ class Species : ClientDataSynchronizer<Species>, ShowdownIdentifiable {
          * A [Codec] that maps to/from an [ResourceLocation] associated as [Species.resourceIdentifier].
          * Uses [PokemonSpecies.getByIdentifier] to query.
          */
-        @JvmStatic
+        @JvmField
         val BY_IDENTIFIER_CODEC: Codec<Species> = ResourceLocation.CODEC.comapFlatMap(
             { identifier -> DataResult.success(PokemonSpecies.getByIdentifier(identifier) ?: throw InvalidSpeciesException(identifier))  },
             Species::resourceIdentifier

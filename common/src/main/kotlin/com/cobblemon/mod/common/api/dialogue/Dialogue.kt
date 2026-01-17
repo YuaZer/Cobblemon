@@ -26,9 +26,11 @@ class Dialogue(
     val initializationAction: DialogueAction = FunctionDialogueAction { _, _ -> }
 ) {
     companion object {
+        @JvmField
         val DEFAULT_BACKGROUND = cobblemonResource("textures/gui/dialogue/dialogue_box.png")
 
         @JvmOverloads
+        @JvmStatic
         fun of(
             pages: Iterable<DialoguePage>,
             background: ResourceLocation = DEFAULT_BACKGROUND,
@@ -44,6 +46,7 @@ class Dialogue(
         }
 
         @JvmOverloads
+        @JvmStatic
         fun of(
             pages: Iterable<DialoguePage>,
             background: ResourceLocation = DEFAULT_BACKGROUND,

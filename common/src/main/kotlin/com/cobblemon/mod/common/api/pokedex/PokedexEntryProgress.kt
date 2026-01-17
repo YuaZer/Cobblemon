@@ -26,6 +26,7 @@ enum class PokedexEntryProgress : StringRepresentable, Comparable<PokedexEntryPr
 
     override fun getSerializedName() = this.name
     companion object {
+        @JvmField
         val CODEC: Codec<PokedexEntryProgress> = RecordCodecBuilder.create { instance ->
             instance.map ({
                 PokedexEntryProgress.valueOf(it)

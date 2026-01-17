@@ -223,6 +223,7 @@ abstract class RequestManager<T : ServerPlayerActionRequest> {
     companion object {
         private val managers = mutableListOf<RequestManager<*>>()
 
+        @JvmStatic
         fun register(manager: RequestManager<*>) = managers.add(manager)
 
         fun onLogoff(player: ServerPlayer) = managers.forEach { it.onLogoff(player) }

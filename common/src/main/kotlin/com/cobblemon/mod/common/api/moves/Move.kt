@@ -149,12 +149,14 @@ open class Move(
     }
 
     companion object {
+        @JvmStatic
         fun loadFromNBT(nbt: CompoundTag): Move {
             val moveName = nbt.getString(DataKeys.POKEMON_MOVESET_MOVENAME)
             val template = Moves.getByNameOrDummy(moveName)
             return template.create(nbt.getInt(DataKeys.POKEMON_MOVESET_MOVEPP), nbt.getInt(DataKeys.POKEMON_MOVESET_RAISED_PP_STAGES))
         }
 
+        @JvmStatic
         fun loadFromJSON(json: JsonObject): Move {
             val moveName = json.get(DataKeys.POKEMON_MOVESET_MOVENAME).asString
             val template = Moves.getByNameOrDummy(moveName)
@@ -163,6 +165,7 @@ open class Move(
             return Move(template, currentPp, raisedPpStages)
         }
 
+        @JvmStatic
         fun loadFromBuffer(buffer: RegistryFriendlyByteBuf): Move {
             val moveName = buffer.readString()
             val currentPp = buffer.readSizedInt(IntSize.U_BYTE)
@@ -171,7 +174,7 @@ open class Move(
             return template.create(currentPp, raisedPpStages)
         }
 
-        @JvmStatic
+        @JvmField
         val CODEC: Codec<Move> = RecordCodecBuilder.create { it.group(
             MoveTemplate.BY_STRING_CODEC.fieldOf(DataKeys.POKEMON_MOVESET_MOVENAME).forGetter(Move::template),
             Codec.intRange(0, Int.MAX_VALUE).fieldOf(DataKeys.POKEMON_MOVESET_MOVEPP).forGetter(Move::currentPp),

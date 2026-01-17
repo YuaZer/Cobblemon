@@ -26,7 +26,10 @@ interface DropEntry {
     companion object {
         val entryTypes = mutableMapOf<String, Class<out DropEntry>>()
         var defaultType: Class<out DropEntry>? = null
+        @JvmStatic
         fun getByName(name: String) = entryTypes[name]
+        @JvmOverloads
+        @JvmStatic
         fun <T : DropEntry> register(name: String, clazz: Class<T>, isDefault: Boolean = false) {
             entryTypes[name] = clazz
             if (isDefault) {

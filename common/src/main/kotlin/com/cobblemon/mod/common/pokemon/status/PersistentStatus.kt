@@ -65,7 +65,7 @@ open class PersistentStatus(
         /**
          * A [Codec] for [PersistentStatus].
          */
-        @JvmStatic
+        @JvmField
         val CODEC: Codec<PersistentStatus> = Status.CODEC.comapFlatMap(
             { status -> if (status is PersistentStatus) DataResult.success(status) else DataResult.error { "${status.name} is not a ${PersistentStatus::class.simpleName}" } },
             { status -> status }

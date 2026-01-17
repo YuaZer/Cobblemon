@@ -79,9 +79,11 @@ class MedicinalLeekBlock(settings: Properties) : CropBlock(settings) {
     }
 
     companion object {
+        @JvmField
         val CODEC = simpleCodec(::MedicinalLeekBlock)
 
         const val MATURE_AGE = 3
+        @JvmField
         val AGE: IntegerProperty= BlockStateProperties.AGE_3
         val AGE_TO_SHAPE = arrayOf(
                 box(0.0, 0.0, 0.0, 16.0, 2.0, 16.0),

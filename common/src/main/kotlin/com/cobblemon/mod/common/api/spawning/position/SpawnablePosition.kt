@@ -45,8 +45,11 @@ import net.minecraft.world.level.material.Fluid
 abstract class SpawnablePosition {
     companion object {
         val spawnablePositionTypes = mutableListOf<SpawnablePositionType<*>>()
+        @JvmStatic
         fun getByName(name: String) = spawnablePositionTypes.find { it.name == name }
+        @JvmStatic
         fun getByClass(spawnablePosition: SpawnablePosition) = spawnablePositionTypes.find { it.clazz == spawnablePosition::class.java }
+        @JvmStatic
         fun <T : SpawnablePosition> register(name: String, clazz: Class<T>, defaultCondition: String = BasicSpawningCondition.NAME) {
             spawnablePositionTypes.add(
                 SpawnablePositionType(

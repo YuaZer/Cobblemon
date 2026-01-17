@@ -269,10 +269,14 @@ class RestorationTankBlock(settings: Properties) : MultiblockBlock(settings), Wo
     }
 
     companion object {
+        @JvmField
         val CODEC = simpleCodec(::RestorationTankBlock)
 
+        @JvmField
         val PART = EnumProperty.create("part", TankPart::class.java)
+        @JvmField
         val TRIGGERED = BlockStateProperties.TRIGGERED
+        @JvmField
         val ON = BooleanProperty.create("on")
 
         class DummyInventory : SimpleContainer(0), WorldlyContainer {

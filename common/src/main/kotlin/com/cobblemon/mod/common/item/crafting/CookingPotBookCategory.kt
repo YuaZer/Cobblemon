@@ -30,6 +30,7 @@ enum class CookingPotBookCategory(
     private fun getCategoryId() = categoryId
 
     companion object {
+        @JvmField
         val CODEC: Codec<CookingPotBookCategory> = Codec.STRING.flatXmap(
             { name ->
                 val category = CookingPotBookCategory.entries.firstOrNull { it.categoryName.equals(name, ignoreCase = true) }
@@ -42,11 +43,13 @@ enum class CookingPotBookCategory(
                 DataResult.success(category.categoryName)
             }
         )
+        @JvmField
         val BY_ID: IntFunction<CookingPotBookCategory> = ByIdMap.continuous(
             CookingPotBookCategory::getCategoryId,
             CookingPotBookCategory.entries.toTypedArray(),
             ByIdMap.OutOfBoundsStrategy.ZERO
         )
+        @JvmField
         val STREAM_CODEC: StreamCodec<ByteBuf, CookingPotBookCategory> = ByteBufCodecs.idMapper(BY_ID, CookingPotBookCategory::getCategoryId)
     }
 }

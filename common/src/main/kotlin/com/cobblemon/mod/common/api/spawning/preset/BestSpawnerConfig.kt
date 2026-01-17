@@ -47,6 +47,7 @@ class BestSpawnerConfig {
     )
 
     companion object {
+        @JvmField
         val GSON = GsonBuilder()
             .setPrettyPrinting()
             .registerTypeAdapter(SpawnablePositionType::class.java, RegisteredSpawnablePositionAdapter)

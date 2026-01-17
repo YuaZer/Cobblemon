@@ -30,7 +30,7 @@ open class Status(
         /**
          * A [Codec] for [Status].
          */
-        @JvmStatic
+        @JvmField
         val CODEC: Codec<Status> = CodecUtils.createByIdentifierCodec(
             Statuses::getStatus,
             Status::name

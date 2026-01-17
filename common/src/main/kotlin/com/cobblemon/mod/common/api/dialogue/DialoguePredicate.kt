@@ -20,6 +20,7 @@ import com.cobblemon.mod.common.util.resolveBoolean
  */
 interface DialoguePredicate {
     companion object {
+        @JvmField
         val types = mutableMapOf<String, Class<out DialoguePredicate>>()
     }
 

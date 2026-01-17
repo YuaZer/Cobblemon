@@ -52,7 +52,7 @@ class PersistentStatusContainer(
         /**
          * A [Codec] for [PersistentStatusContainer].
          */
-        @JvmStatic
+        @JvmField
         val CODEC: Codec<PersistentStatusContainer> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PersistentStatus.CODEC.fieldOf(DataKeys.POKEMON_STATUS_NAME).forGetter(PersistentStatusContainer::status),

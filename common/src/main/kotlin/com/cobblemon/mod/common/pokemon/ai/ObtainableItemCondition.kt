@@ -36,6 +36,7 @@ import net.minecraft.world.item.ItemStack
  */
 interface ObtainableItemCondition {
     companion object {
+        @JvmStatic
         fun parseFromString(str: String): ObtainableItemCondition {
             if (str.isBlank()) {
                 return ExpressionObtainableItemCondition("true".asExpressionLike())

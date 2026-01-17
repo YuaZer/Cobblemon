@@ -57,6 +57,7 @@ class ExpressionParticleTinting(
     var alpha: Expression = NumberExpression(1.0)
 ) : ParticleTinting {
     companion object {
+        @JvmField
         val CODEC: Codec<ExpressionParticleTinting> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },
@@ -98,6 +99,7 @@ class GradientParticleTinting(
 ) : ParticleTinting {
     class GradientEntry(val key: Double, val colour: Vector4f) {
         companion object {
+            @JvmField
             val CODEC: Codec<GradientEntry> = RecordCodecBuilder.create { instance ->
                 instance.group(
                     PrimitiveCodec.DOUBLE.fieldOf("key").forGetter { it.key },
@@ -113,6 +115,7 @@ class GradientParticleTinting(
     }
 
     companion object {
+        @JvmField
         val CODEC: Codec<GradientParticleTinting> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },

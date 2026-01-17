@@ -61,6 +61,7 @@ class RecoilEvolutionProgress : EvolutionProgress<RecoilEvolutionProgress.Progre
             ).apply(instance) { amount -> RecoilEvolutionProgress().apply { updateProgress(Progress(amount)) } }
         }
 
+        @JvmStatic
         fun supports(pokemon: Pokemon): Boolean {
             return pokemon.form.evolutions.any { evolution ->
                 evolution.requirements.any { requirement ->

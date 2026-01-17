@@ -29,6 +29,7 @@ import com.cobblemon.mod.common.api.spawning.condition.SpawningCondition
  */
 class TimeRange : IntRanges {
     companion object {
+        @JvmField
         val timeRanges = mutableMapOf(
             "any" to TimeRange(0..23999),
             "day" to TimeRange(23460..23999, 0..12541),

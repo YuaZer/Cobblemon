@@ -68,6 +68,7 @@ class AnimatedParticleUVMode(
     override val type = ParticleUVModeType.ANIMATED
 
     companion object {
+        @JvmField
         val CODEC: Codec<AnimatedParticleUVMode> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },
@@ -174,6 +175,7 @@ class StaticParticleUVMode(
     override val type = ParticleUVModeType.STATIC
 
     companion object {
+        @JvmField
         val CODEC: Codec<StaticParticleUVMode> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },

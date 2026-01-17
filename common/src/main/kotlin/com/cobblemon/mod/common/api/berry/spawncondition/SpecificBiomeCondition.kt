@@ -24,6 +24,7 @@ class SpecificBiomeCondition : BerrySpawnCondition {
     override fun getGroveSize(random: RandomSource) = random.nextIntBetweenInclusive(minGroveSize, maxGroveSize)
 
     companion object {
+        @JvmField
         val ID = cobblemonResource("specific_biome")
     }
 }

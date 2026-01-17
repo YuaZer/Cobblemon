@@ -66,6 +66,7 @@ class LinearMoLangCurve(
     var nodes: List<Double> = emptyList()
 ) : MoLangCurve {
     companion object {
+        @JvmField
         val CODEC: Codec<LinearMoLangCurve> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },
@@ -127,6 +128,7 @@ class CatmullRomMoLangCurve(
     }
 
     companion object {
+        @JvmField
         val CODEC: Codec<CatmullRomMoLangCurve> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },
@@ -202,6 +204,7 @@ class BezierChainMoLangCurve(
         }
 
         companion object {
+            @JvmField
             val CODEC = RecordCodecBuilder.create<BezierChainNode> { instance ->
                 instance.group(
                     PrimitiveCodec.DOUBLE.fieldOf("value").forGetter { it.value },
@@ -230,6 +233,7 @@ class BezierChainMoLangCurve(
     class BezierChainPointData(val time: Double, val value: Double, val slope: Double)
 
     companion object {
+        @JvmField
         val CODEC: Codec<BezierChainMoLangCurve> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },
@@ -280,6 +284,7 @@ class BezierMoLangCurve(
     }
 
     companion object {
+        @JvmField
         val CODEC: Codec<BezierMoLangCurve> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },

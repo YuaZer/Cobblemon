@@ -19,7 +19,7 @@ enum class PokemonGUIAnimationStyle : StringRepresentable {
 
     override fun getSerializedName() = this.name
     companion object {
-        @JvmStatic
+        @JvmField
         val CODEC: Codec<PokemonGUIAnimationStyle> = StringRepresentable.fromEnum(PokemonGUIAnimationStyle::values)
     }
 }

@@ -21,6 +21,7 @@ import com.cobblemon.mod.common.pokemon.Pokemon
  */
 interface SingleConditionalAspectProvider : AspectProvider {
     companion object {
+        @JvmStatic
         fun getForFeature(name: String): SingleConditionalAspectProvider {
             return object : SingleConditionalAspectProvider {
                 override val aspect: String = name

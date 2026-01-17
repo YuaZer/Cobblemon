@@ -17,6 +17,7 @@ import net.minecraft.resources.ResourceLocation
 
 data class HeldItemEffectComponent(val showdownId: String, val consumed: Boolean = false) {
     companion object {
+        @JvmField
         val CODEC: Codec<HeldItemEffectComponent> = RecordCodecBuilder.create { builder ->
             builder.group(
                 Codec.STRING.fieldOf("showdownId").forGetter { it.showdownId },
@@ -24,6 +25,7 @@ data class HeldItemEffectComponent(val showdownId: String, val consumed: Boolean
             ).apply(builder, ::HeldItemEffectComponent)
         }
 
+        @JvmField
         val PACKET_CODEC: StreamCodec<ByteBuf, HeldItemEffectComponent> = ByteBufCodecs.fromCodec(CODEC)
     }
 

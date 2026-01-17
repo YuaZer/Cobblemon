@@ -48,6 +48,7 @@ class BrewingStandRecipe(
     }
 
     companion object {
+        @JvmStatic
         fun isBottle(itemStack: ItemStack, recipeManager: RecipeManager): Boolean {
             val recipes = recipeManager.getAllRecipesFor(CobblemonRecipeTypes.BREWING_STAND)
             return recipes.any { recipe ->
@@ -55,6 +56,7 @@ class BrewingStandRecipe(
             }
         }
 
+        @JvmStatic
         fun isInput(itemStack: ItemStack, recipeManager: RecipeManager): Boolean {
             val recipes = recipeManager.getAllRecipesFor(CobblemonRecipeTypes.BREWING_STAND)
             return recipes.any { recipe ->
@@ -65,6 +67,7 @@ class BrewingStandRecipe(
 
     class Serializer : RecipeSerializer<BrewingStandRecipe> {
         companion object {
+            @JvmField
             val CODEC: MapCodec<BrewingStandRecipe> = RecordCodecBuilder.mapCodec { instance ->
                 instance.group(
                     Codec.STRING.optionalFieldOf("group", "").forGetter { recipe -> recipe.groupName },
@@ -74,6 +77,7 @@ class BrewingStandRecipe(
                 ).apply(instance, ::BrewingStandRecipe)
             }
 
+            @JvmField
             val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, BrewingStandRecipe> =
                 StreamCodec.of(::toNetwork, ::fromNetwork)
 

@@ -38,6 +38,7 @@ enum class EggGroup(val showdownID: String) {
             it.showdownID.lowercase().replace(" ", "_").replace("-", "_")
         }
 
+        @JvmStatic
         fun fromIdentifier(identifier: String): EggGroup? {
             val key = identifier.lowercase().replace(" ", "_").replace("-", "_")
             return identifierMap[key]

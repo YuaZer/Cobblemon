@@ -19,12 +19,15 @@ class PotComponent(val potItem: ItemStack) { // No nullable ItemStack
 
     companion object {
         // Codec for saving/loading
+        @JvmField
         val CODEC: Codec<PotComponent> = ItemStack.CODEC.xmap(::PotComponent, PotComponent::potItem)
 
         // StreamCodec for network synchronization
+        @JvmField
         val PACKET_CODEC: StreamCodec<ByteBuf, PotComponent> = ByteBufCodecs.fromCodec(CODEC)
 
         // Fetch component from stack
+        @JvmStatic
         fun getFrom(stack: ItemStack): PotComponent? {
             return stack.components.get(CobblemonItemComponents.POT_DATA)
         }

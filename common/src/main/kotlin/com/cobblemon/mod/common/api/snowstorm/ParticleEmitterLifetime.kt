@@ -41,6 +41,7 @@ interface ParticleEmitterLifetime : CodecMapped {
 
 class OnceEmitterLifetime(var activeTime: Expression = 1.0.asExpression()) : ParticleEmitterLifetime {
     companion object {
+        @JvmField
         val CODEC: Codec<OnceEmitterLifetime> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },
@@ -73,6 +74,7 @@ class OnceEmitterLifetime(var activeTime: Expression = 1.0.asExpression()) : Par
 
 class ExpressionEmitterLifetime(var activation: Expression = NumberExpression(0.0), var expiration: Expression = NumberExpression(0.0)) : ParticleEmitterLifetime {
     companion object {
+        @JvmField
         val CODEC: Codec<ExpressionEmitterLifetime> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },
@@ -114,6 +116,7 @@ class ExpressionEmitterLifetime(var activation: Expression = NumberExpression(0.
 
 class LoopingEmitterLifetime(var activeTime: Expression = 1.0.asExpression(), var sleepTime: Expression = 1.0.asExpression()) : ParticleEmitterLifetime {
     companion object {
+        @JvmField
         val CODEC: Codec<LoopingEmitterLifetime> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },

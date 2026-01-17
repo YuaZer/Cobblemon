@@ -41,6 +41,7 @@ open class BattlePokemon(
     lateinit var actor: BattleActor
 
     companion object {
+        @JvmStatic
         fun safeCopyOf(pokemon: Pokemon): BattlePokemon {
             //TOOD figure out a closer registry access (might have to break some method signatures for this (1.7?)
             val effectedPokemon = pokemon.clone(registryAccess = server()?.registryAccess() ?: throw IllegalStateException("No registry access available"))
@@ -53,6 +54,7 @@ open class BattlePokemon(
             )
         }
 
+        @JvmStatic
         fun playerOwned(pokemon: Pokemon): BattlePokemon = BattlePokemon(
             originalPokemon = pokemon,
             effectedPokemon = pokemon,

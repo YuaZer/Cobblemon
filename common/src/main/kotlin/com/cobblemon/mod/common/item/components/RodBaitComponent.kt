@@ -23,10 +23,12 @@ import net.minecraft.world.item.ItemStack
  */
 class RodBaitComponent(val stack: ItemStack = ItemStack.EMPTY) {
     companion object {
+        @JvmField
         val CODEC: Codec<RodBaitComponent> = RecordCodecBuilder.create { builder -> builder.group(
             ItemStack.CODEC.optionalFieldOf("stack", ItemStack.EMPTY).forGetter { it.stack }
         ).apply(builder) { stack -> RodBaitComponent(stack) } }
 
+        @JvmField
         val PACKET_CODEC: StreamCodec<ByteBuf, RodBaitComponent> = ByteBufCodecs.fromCodec(CODEC)
     }
 

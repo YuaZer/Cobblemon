@@ -31,6 +31,7 @@ data class SerializableMobEffectInstance(
     }
 
     companion object {
+        @JvmField
         val CODEC: Codec<SerializableMobEffectInstance> = RecordCodecBuilder.create { builder ->
             builder.group(
                     ResourceLocation.CODEC.fieldOf("effect").forGetter { it.effect },

@@ -104,7 +104,7 @@ open class Ability internal constructor(var template: AbilityTemplate, forced: B
 
     companion object {
 
-        @JvmStatic
+        @JvmField
         val CODEC: Codec<Ability> = RecordCodecBuilder.create {
             it.group(
                 AbilityTemplate.CODEC.fieldOf(DataKeys.POKEMON_ABILITY_NAME).forGetter(Ability::template),

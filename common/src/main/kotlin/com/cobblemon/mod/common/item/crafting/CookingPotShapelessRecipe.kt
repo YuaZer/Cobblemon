@@ -84,6 +84,7 @@ class CookingPotShapelessRecipe(
                 ).apply(instance, ::CookingPotShapelessRecipe)
             }
 
+            @JvmField
             val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, CookingPotShapelessRecipe> =
                 StreamCodec.of(::toNetwork, ::fromNetwork)
 

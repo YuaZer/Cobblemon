@@ -33,6 +33,7 @@ import net.minecraft.resources.ResourceLocation
  */
 class SpeciesDexRecord {
     companion object {
+        @JvmField
         val CODEC: Codec<SpeciesDexRecord> = RecordCodecBuilder.create { instance ->
             instance.group(
                 ListCodec(PrimitiveCodec.STRING, 0, 512).fieldOf("aspects").forGetter { it.aspects.toList() },

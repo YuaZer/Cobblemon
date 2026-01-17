@@ -62,7 +62,7 @@ open class PokeBall(
 
     companion object {
 
-        @JvmStatic
+        @JvmField
         val BY_IDENTIFIER_CODEC: Codec<PokeBall> = CodecUtils.createByIdentifierCodec(
             PokeBalls::getPokeBall,
             PokeBall::name

@@ -38,6 +38,7 @@ data class Seasoning(
     val mobEffects: List<SerializableMobEffectInstance>? = null
 ) {
     companion object {
+        @JvmField
         val CODEC: Codec<Seasoning> = RecordCodecBuilder.create { builder ->
             builder.group(
                 ITEM_REGISTRY_LIKE_CODEC.fieldOf("ingredient").forGetter { it.ingredient },
@@ -58,6 +59,7 @@ data class Seasoning(
             }
         }
 
+        @JvmField
         val STREAM_CODEC: StreamCodec<ByteBuf, Seasoning> = ByteBufCodecs.fromCodec(CODEC)
     }
 }

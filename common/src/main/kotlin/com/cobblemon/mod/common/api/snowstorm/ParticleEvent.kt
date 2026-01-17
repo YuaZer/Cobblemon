@@ -41,6 +41,7 @@ class ParticleEvent(
     var expression: ExpressionLike? = null
 ): Encodable, Decodable {
     companion object {
+        @JvmField
         val CODEC: Codec<ParticleEvent> = RecordCodecBuilder.create { instance ->
             instance.group(
                 EventParticleOptions.CODEC.optionalFieldOf("particle_effect", null).forGetter { it.particleEffect },
@@ -171,6 +172,7 @@ class EventParticleOptions(
     val expression: ExpressionLike? = null
 ) {
     companion object {
+        @JvmField
         val CODEC = RecordCodecBuilder.create<EventParticleOptions> { instance ->
             instance.group(
                 ResourceLocation.CODEC.fieldOf("effect").forGetter { it.effect },
@@ -205,6 +207,7 @@ class EventSoundEffect(
     val sound: ResourceLocation,
 ) {
     companion object {
+        @JvmField
         val CODEC = RecordCodecBuilder.create<EventSoundEffect> { instance ->
             instance.group(
                 ResourceLocation.CODEC.fieldOf("sound").forGetter { it.sound }

@@ -26,6 +26,7 @@ import com.cobblemon.mod.common.api.spawning.condition.SpawningCondition
  */
 class MoonPhaseRange : IntRanges {
     companion object {
+        @JvmField
         val moonPhaseRanges = mutableMapOf(
             "crescent" to MoonPhaseRange(3..3, 5..5),
             "gibbous" to MoonPhaseRange(1..1, 7..7),

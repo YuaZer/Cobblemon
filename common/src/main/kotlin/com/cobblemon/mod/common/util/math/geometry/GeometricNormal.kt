@@ -35,6 +35,7 @@ data class GeometricNormal(val x: Float, val y: Float, val z: Float) {
          * @param right the normal to add
          * @return point representing sum of two other points
          */
+        @JvmStatic
         fun add(left: GeometricNormal, right: GeometricNormal): GeometricNormal {
             return GeometricNormal(left.x + right.x, left.y + right.y, left.z + right.z)
         }
@@ -45,6 +46,7 @@ data class GeometricNormal(val x: Float, val y: Float, val z: Float) {
          * @param normal the normal to multiply
          * @return normal representing product of a normal and scalar
          */
+        @JvmStatic
         fun multiply(normal: GeometricNormal, scalar: Float): GeometricNormal {
             return GeometricNormal(normal.x * scalar, normal.y * scalar, normal.z * scalar)
         }

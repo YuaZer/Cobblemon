@@ -72,6 +72,7 @@ class RandomizedStructureMappedBlockStatePairProcessor(
     override fun getType() = CobblemonProcessorTypes.RANDOM_POOLED_STATES
 
     companion object {
+        @JvmField
         val CODEC: MapCodec<RandomizedStructureMappedBlockStatePairProcessor> = RecordCodecBuilder.mapCodec { instance ->
             instance
                 .group(

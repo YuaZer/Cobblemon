@@ -36,6 +36,7 @@ interface ShowdownService {
     fun indicateSpeciesInitialized() {}
 
     companion object {
+        @JvmStatic
         val service: ShowdownService by lazy { GraalShowdownService() }
     }
 }

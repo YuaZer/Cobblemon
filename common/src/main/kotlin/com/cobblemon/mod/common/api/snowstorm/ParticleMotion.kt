@@ -64,6 +64,7 @@ class ParametricParticleMotion(
     )
 ) : ParticleMotion {
     companion object {
+        @JvmField
         val CODEC: Codec<ParametricParticleMotion> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },
@@ -127,6 +128,7 @@ class DynamicParticleMotion(
     override val type = ParticleMotionType.DYNAMIC
 
     companion object {
+        @JvmField
         val CODEC: Codec<DynamicParticleMotion> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },
@@ -203,6 +205,7 @@ interface ParticleMotionDirection : CodecMapped {
 
 class InwardsMotionDirection : ParticleMotionDirection {
     companion object {
+        @JvmField
         val CODEC: Codec<InwardsMotionDirection> = RecordCodecBuilder.create { instance ->
             instance.group(PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name })
                 .apply(instance) { InwardsMotionDirection() }
@@ -228,6 +231,7 @@ class InwardsMotionDirection : ParticleMotionDirection {
 
 class OutwardsMotionDirection : ParticleMotionDirection {
     companion object {
+        @JvmField
         val CODEC: Codec<OutwardsMotionDirection> = RecordCodecBuilder.create { instance ->
             instance.group(PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name })
                 .apply(instance) { OutwardsMotionDirection() }
@@ -260,6 +264,7 @@ class CustomMotionDirection(
     )
 ) : ParticleMotionDirection {
     companion object {
+        @JvmField
         val CODEC: Codec<CustomMotionDirection> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },
@@ -305,6 +310,7 @@ enum class ParticleMotionDirectionType {
 
 class StaticParticleMotion : ParticleMotion {
     companion object {
+        @JvmField
         val CODEC: Codec<StaticParticleMotion> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name }

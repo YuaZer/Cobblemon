@@ -25,6 +25,8 @@ class Search(
 ) {
     companion object {
         val DEFAULT = Search(setOf())
+
+        @JvmStatic
         fun of(search: String): Search {
             if (search.isBlank()) return DEFAULT
 

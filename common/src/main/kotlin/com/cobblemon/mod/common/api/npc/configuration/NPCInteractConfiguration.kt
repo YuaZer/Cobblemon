@@ -34,6 +34,7 @@ interface NPCInteractConfiguration {
     companion object {
         val types = mutableMapOf<String, NPCInteractConfigurationType<out NPCInteractConfiguration>>()
 
+        @JvmStatic
         fun register(type: String, displayName: MutableComponent, clazz: Class<out NPCInteractConfiguration>) {
             types[type] = NPCInteractConfigurationType(displayName, clazz)
         }

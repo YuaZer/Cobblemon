@@ -109,6 +109,7 @@ object NPCClasses : JsonDataRegistry<NPCClass> {
      * @param name The path of the NPC class asset.
      * @return The [NPCClass] if existing.
      */
+    @JvmStatic
     fun getByName(name: String) = this.getByIdentifier(cobblemonResource(name))
 
     /**

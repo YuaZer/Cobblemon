@@ -41,16 +41,26 @@ enum class PoseType {
     NONE;
 
     companion object {
+        @JvmField
         val ALL_POSES = EnumSet.allOf(PoseType::class.java)
+        @JvmField
         val FLYING_POSES = EnumSet.of(FLY, HOVER)
+        @JvmField
         val SWIMMING_POSES = EnumSet.of(SWIM, FLOAT)
+        @JvmField
         val STANDING_POSES = EnumSet.of(STAND, WALK)
+        @JvmField
         val SHOULDER_POSES = EnumSet.of(SHOULDER_LEFT, SHOULDER_RIGHT)
+        @JvmField
         val UI_POSES = EnumSet.of(PROFILE, PORTRAIT)
+        @JvmField
         val MOVING_POSES = EnumSet.of(WALK, SWIM, FLY)
+        @JvmField
         val STATIONARY_POSES = EnumSet.of(STAND, FLOAT, HOVER)
+        @JvmField
         val NO_GRAV_POSES = EnumSet.of(FLY, HOVER, SWIM)
 
+        @JvmStatic
         fun identified() : List<ResourceLocation> {
             return ALL_POSES.stream()
                 .map { cobblemonResource(it.name.lowercase(Locale.getDefault())) }

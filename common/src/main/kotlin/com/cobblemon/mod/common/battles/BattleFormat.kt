@@ -30,6 +30,7 @@ data class BattleFormat(
     var adjustLevel: Int = -1, // Stop gap rule before a more general system for rules enforced by Cobblemon is implemented.
 ) {
     companion object {
+        @JvmStatic
         fun setBattleRules(
             battleFormat: BattleFormat,
             rules: Set<String>? = null
@@ -48,6 +49,7 @@ data class BattleFormat(
             )
         }
 
+        @JvmStatic
         fun fromFormatIdentifier(id: String): BattleFormat = when (id) {
             "single_battle", "single", "singles" -> BattleFormat.GEN_9_SINGLES
             "double_battle", "double", "doubles" -> BattleFormat.GEN_9_DOUBLES
@@ -55,26 +57,31 @@ data class BattleFormat(
             else ->  BattleFormat.GEN_9_SINGLES
         }
 
+        @JvmField
         val GEN_9_SINGLES = BattleFormat(
             battleType = BattleTypes.SINGLES,
             ruleSet = mutableSetOf(BattleRules.OBTAINABLE, BattleRules.PAST, BattleRules.UNOBTAINABLE)
         )
 
+        @JvmField
         val GEN_9_DOUBLES = BattleFormat(
             battleType = BattleTypes.DOUBLES,
             ruleSet = mutableSetOf(BattleRules.OBTAINABLE, BattleRules.PAST, BattleRules.UNOBTAINABLE)
         )
 
+        @JvmField
         val GEN_9_TRIPLES = BattleFormat(
                 battleType = BattleTypes.TRIPLES,
                 ruleSet = mutableSetOf(BattleRules.OBTAINABLE, BattleRules.PAST, BattleRules.UNOBTAINABLE)
         )
 
+        @JvmField
         val GEN_9_MULTI = BattleFormat(
             battleType = BattleTypes.MULTI,
             ruleSet = mutableSetOf(BattleRules.OBTAINABLE, BattleRules.PAST, BattleRules.UNOBTAINABLE)
         )
 
+        @JvmField
         val GEN_9_ROYAL = BattleFormat(
             battleType = BattleTypes.ROYAL,
             ruleSet = mutableSetOf(BattleRules.OBTAINABLE, BattleRules.PAST, BattleRules.UNOBTAINABLE)

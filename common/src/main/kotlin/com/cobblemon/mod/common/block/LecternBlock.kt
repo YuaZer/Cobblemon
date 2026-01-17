@@ -46,7 +46,9 @@ import net.minecraft.world.level.block.LecternBlock as MinecraftLecternBlock
 
 class LecternBlock(properties: Properties): BaseEntityBlock(properties) {
     companion object {
+        @JvmField
         val CODEC: MapCodec<LecternBlock> = simpleCodec(::LecternBlock)
+        @JvmField
         val EMIT_LIGHT: BooleanProperty = BooleanProperty.create("emit_light")
     }
 

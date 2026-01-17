@@ -32,6 +32,7 @@ class ActionEffectTimeline(
     val condition: ExpressionLike = "true".asExpressionLike()
 ) {
     companion object {
+        @JvmField
         val NONE = ActionEffectTimeline()
     }
 

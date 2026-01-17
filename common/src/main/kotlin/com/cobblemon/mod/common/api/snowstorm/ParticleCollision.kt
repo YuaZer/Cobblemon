@@ -28,6 +28,7 @@ class ParticleCollision(
     var expiresOnContact: Boolean = false
 ) {
     companion object {
+        @JvmField
         val CODEC: Codec<ParticleCollision> = RecordCodecBuilder.create { instance ->
             instance.group(
                 EXPRESSION_CODEC.fieldOf("enabled").forGetter { it.enabled },

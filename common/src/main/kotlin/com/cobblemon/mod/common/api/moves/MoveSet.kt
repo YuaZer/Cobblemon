@@ -208,7 +208,7 @@ class MoveSet : Iterable<Move> {
 
     companion object {
         const val MOVE_COUNT = 4
-        @JvmStatic
+        @JvmField
         val CODEC: Codec<MoveSet> = Codec.list(Move.CODEC, 0, MOVE_COUNT)
             .xmap(
                 { moveList ->

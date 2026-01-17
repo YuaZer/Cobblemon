@@ -23,6 +23,7 @@ open class Learnset : ClientDataSynchronizer<Learnset> {
         val loadMove: (JsonElement, Learnset) -> Boolean
     ) {
         companion object {
+            @JvmStatic
             fun parseFromPrefixIntoList(prefix: String, list: (Learnset) -> MutableList<MoveTemplate>): Interpreter {
                 return Interpreter { element, learnset ->
                     val str = element.takeIf { it.isJsonPrimitive }?.asString ?: return@Interpreter false
@@ -40,12 +41,19 @@ open class Learnset : ClientDataSynchronizer<Learnset> {
     }
 
     companion object {
+        @JvmField
         val tmInterpreter = Interpreter.parseFromPrefixIntoList("tm") { it.tmMoves }
+        @JvmField
         val eggInterpreter = Interpreter.parseFromPrefixIntoList("egg") { it.eggMoves }
+        @JvmField
         val tutorInterpreter = Interpreter.parseFromPrefixIntoList("tutor") { it.tutorMoves }
+        @JvmField
         val legacyInterpreter = Interpreter.parseFromPrefixIntoList("legacy") { it.legacyMoves }
+        @JvmField
         val specialInterpreter = Interpreter.parseFromPrefixIntoList("special") { it.specialMoves }
+        @JvmField
         val formChangeInterpreter = Interpreter.parseFromPrefixIntoList("form_change") { it.formChangeMoves }
+        @JvmField
         val levelUpInterpreter = Interpreter { element, learnset ->
             val str = element.takeIf { it.isJsonPrimitive }?.asString ?: return@Interpreter false
             val splits = str.split(":")
@@ -68,6 +76,7 @@ open class Learnset : ClientDataSynchronizer<Learnset> {
 
         }
 
+        @JvmField
         val interpreters = mutableListOf(
             tmInterpreter,
             eggInterpreter,

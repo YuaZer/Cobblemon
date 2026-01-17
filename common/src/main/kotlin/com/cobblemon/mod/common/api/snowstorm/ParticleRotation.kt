@@ -47,6 +47,7 @@ interface ParticleRotation : CodecMapped {
 
 class ParametricParticleRotation(var expression: Expression = NumberExpression(0.0)): ParticleRotation {
     companion object {
+        @JvmField
         val CODEC: Codec<ParametricParticleRotation> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },
@@ -79,6 +80,7 @@ class DynamicParticleRotation(
     var drag: Expression = NumberExpression(0.0)
 ): ParticleRotation {
     companion object {
+        @JvmField
         val CODEC: Codec<DynamicParticleRotation> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },

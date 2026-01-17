@@ -36,6 +36,7 @@ class BedrockParticleOptions(
     var events: MutableMap<String, ParticleEvent> = mutableMapOf()
 ) {
     companion object {
+        @JvmField
         val CODEC: Codec<BedrockParticleOptions> = RecordCodecBuilder.create { instance ->
             instance.group(
                 ResourceLocation.CODEC.fieldOf("id").forGetter { it.id },

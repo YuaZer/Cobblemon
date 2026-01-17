@@ -22,7 +22,7 @@ enum class Priority : StringRepresentable {
 
     companion object {
 
-        @JvmStatic
+        @JvmField
         val CODEC: Codec<Priority> = StringRepresentable.fromEnum(Priority::values)
 
     }

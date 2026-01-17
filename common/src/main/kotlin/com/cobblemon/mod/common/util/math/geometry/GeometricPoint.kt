@@ -39,6 +39,7 @@ data class GeometricPoint(val x: Float, val y: Float, val z: Float) {
          * @param right the point to add
          * @return point representing sum of two other points
          */
+        @JvmStatic
         fun add(left: GeometricPoint, right: GeometricPoint): GeometricPoint {
             return GeometricPoint(left.x + right.x, left.y + right.y, left.z + right.z)
         }
@@ -49,6 +50,7 @@ data class GeometricPoint(val x: Float, val y: Float, val z: Float) {
          * @param point the point to multiply
          * @return point representing product of a point and scalar
          */
+        @JvmStatic
         fun multiply(point: GeometricPoint, scalar: Float): GeometricPoint {
             return GeometricPoint(point.x * scalar, point.y * scalar, point.z * scalar)
         }

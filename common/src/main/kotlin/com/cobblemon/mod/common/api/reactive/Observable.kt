@@ -59,10 +59,12 @@ interface Observable<T> {
 
     companion object {
         /** Creates a completed [Observable] with the given values. This [Observable] cannot receive new values. */
+        @JvmStatic
         fun <T> just(vararg values: T): Observable<T> {
             return SingularObservable<T>().also { it.emit(*values) }
         }
 
+        @JvmStatic
         fun <T> of(future: CompletableFuture<T>): Observable<T> {
             val observable = SingularObservable<T>()
             future.thenAccept { observable.emit(it) }
@@ -70,20 +72,28 @@ interface Observable<T> {
         }
 
         /** Gets a [TakeFirstTransform] */
+        @JvmStatic
         fun <T> takeFirst(amount: Int = 1) = TakeFirstTransform<T>(amount)
         /** Gets a [IgnoreFirstTransform] */
+        @JvmStatic
         fun <T> ignoreFirst(amount: Int = 1) = IgnoreFirstTransform<T>(amount)
         /** Gets a [FilterTransform] */
+        @JvmStatic
         fun <T> filter(predicate: (T) -> Boolean) = FilterTransform(predicate)
         /** Gets a [MapTransform] */
+        @JvmStatic
         fun <T, O> map(mapping: (T) -> O) = MapTransform(mapping)
         /** Gets a [EmitWhileTransform] */
+        @JvmStatic
         fun <T> emitWhile(predicate: (T) -> Boolean) = EmitWhileTransform(predicate)
         /** Gets a [StopAfterTransform] */
+        @JvmStatic
         fun <T> stopAfter(predicate: (T) -> Boolean) = StopAfterTransform(predicate)
         /** Gets a transform which will take values until the given predicate is met. */
+        @JvmStatic
         fun <T> emitUntil(predicate: (T) -> Boolean) = EmitWhileTransform<T> { !predicate(it) }
         /** Gets a transform which does not change the value but lets you access the value at this stage of the pipe. */
+        @JvmStatic
         fun <T> tap(handler: (T) -> Unit) = map<T, T> { handler(it); return@map it }
     }
 }

@@ -64,7 +64,9 @@ class SimplePokedexDef(
     }
 
     companion object {
+        @JvmField
         val ID = cobblemonResource("simple_pokedex_def")
+        @JvmField
         val CODEC: MapCodec<SimplePokedexDef> = RecordCodecBuilder.mapCodec { instance ->
             instance.group(
                 ResourceLocation.CODEC.fieldOf("id").forGetter { it.id },
@@ -78,6 +80,7 @@ class SimplePokedexDef(
             }
         }
 
+        @JvmField
         val PACKET_CODEC: StreamCodec<ByteBuf, SimplePokedexDef> = StreamCodec.composite(
             ResourceLocation.STREAM_CODEC, SimplePokedexDef::id,
             ByteBufCodecs.INT, SimplePokedexDef::sortOrder,

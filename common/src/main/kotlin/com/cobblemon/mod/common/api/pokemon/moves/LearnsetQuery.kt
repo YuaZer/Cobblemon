@@ -22,7 +22,7 @@ fun interface LearnsetQuery {
     fun canLearn(move: MoveTemplate, learnset: Learnset): Boolean
 
     companion object {
-
+        @JvmField
         val ANY = LearnsetQuery { move, learnset ->
             learnset.levelUpMoves.values.any { it.contains(move) }
                     || learnset.eggMoves.contains(move)
@@ -34,6 +34,7 @@ fun interface LearnsetQuery {
                     || learnset.specialMoves.contains(move)
         }
 
+        @JvmField
         val LEGAL = LearnsetQuery { move, learnset ->
             learnset.levelUpMoves.values.any { it.contains(move) }
                     || learnset.eggMoves.contains(move)
@@ -43,22 +44,31 @@ fun interface LearnsetQuery {
                     || learnset.evolutionMoves.contains(move)
         }
 
+        @JvmStatic
         fun level(level: Int) = LearnsetQuery { move, learnset -> learnset.getLevelUpMovesUpTo(level).contains(move) }
 
+        @JvmField
         val ANY_LEVEL = LearnsetQuery { move, learnset -> learnset.levelUpMoves.values.any { it.contains(move) } }
 
+        @JvmField
         val EGG_MOVE = LearnsetQuery { move, learnset -> learnset.eggMoves.contains(move) }
 
+        @JvmField
         val TUTOR_MOVES = LearnsetQuery { move, learnset -> learnset.tutorMoves.contains(move) }
 
+        @JvmField
         val TM_MOVE = LearnsetQuery { move, learnset -> learnset.tmMoves.contains(move) }
 
+        @JvmField
         val FORM_CHANGE = LearnsetQuery { move, learnset -> learnset.formChangeMoves.contains(move) }
 
+        @JvmField
         val EVOLUTION = LearnsetQuery { move, learnset -> learnset.evolutionMoves.contains(move) }
 
+        @JvmField
         val LEGACY_MOVES = LearnsetQuery { move, learnset -> learnset.legacyMoves.contains(move) }
 
+        @JvmField
         val SPECIAL_MOVES = LearnsetQuery { move, learnset -> learnset.specialMoves.contains(move) }
     }
 

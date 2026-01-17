@@ -62,7 +62,7 @@ class DefeatEvolutionProgress : EvolutionProgress<DefeatEvolutionProgress.Progre
         val ID = cobblemonResource("defeat")
         private const val TARGET = "target"
         private const val AMOUNT = "amount"
-        @JvmStatic
+        @JvmField
         val CODEC: MapCodec<DefeatEvolutionProgress> = RecordCodecBuilder.mapCodec { instance ->
             instance.group(
                 PokemonProperties.CODEC.fieldOf(TARGET).forGetter { it.progress.target },

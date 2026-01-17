@@ -45,6 +45,7 @@ interface ParticleViewDirection : CodecMapped {
 
 class FromMotionViewDirection(var minSpeed: Double = 0.01) : ParticleViewDirection {
     companion object {
+        @JvmField
         val CODEC: Codec<FromMotionViewDirection> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },
@@ -74,6 +75,7 @@ class FromMotionViewDirection(var minSpeed: Double = 0.01) : ParticleViewDirecti
 
 class CustomViewDirection(var direction: Triple<Expression, Expression, Expression>) : ParticleViewDirection {
     companion object {
+        @JvmField
         val CODEC: Codec<CustomViewDirection> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },

@@ -25,6 +25,7 @@ import net.minecraft.server.level.ServerPlayer
  */
 interface NPCPartyProvider {
     companion object {
+        @JvmField
         val types = mutableMapOf<String, (String) -> NPCPartyProvider>(
             SimplePartyProvider.TYPE to { SimplePartyProvider() },
             PoolPartyProvider.TYPE to { PoolPartyProvider() },

@@ -38,9 +38,12 @@ class SaccharineLogSlatheredBlock(properties: Properties) : HorizontalDirectiona
     companion object {
         const val HONEY_TYPE_MAX = 5
 
+        @JvmField
         val CODEC: MapCodec<SaccharineLogSlatheredBlock> = simpleCodec(::SaccharineLogSlatheredBlock)
+        @JvmField
         val HONEY_TYPE: IntegerProperty = IntegerProperty.create("honey_type", 0, HONEY_TYPE_MAX)
 
+        @JvmStatic
         fun createBehavior(): DispenseItemBehavior {
             return DispenseItemBehavior { source, stack ->
                 val level = source.level

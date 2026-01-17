@@ -27,7 +27,7 @@ import kotlin.math.ceil
  */
 class NPCSpawnDetail : SpawnDetail() {
     companion object {
-        val TYPE = "npc"
+        const val TYPE = "npc"
         val blankClass = NPCClass()
     }
 

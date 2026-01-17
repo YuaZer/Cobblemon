@@ -143,9 +143,11 @@ class NutBushBlock(properties: Properties) : BushBlock(properties), Bonemealable
     }
 
     companion object {
+        @JvmField
         val CODEC: MapCodec<NutBushBlock> = simpleCodec(::NutBushBlock)
 
         const val MAX_AGE: Int = 3
+        @JvmField
         val AGE: IntegerProperty = BlockStateProperties.AGE_3
         private val SAPLING_SHAPE =
             box(3.0, 0.0, 3.0, 13.0, 8.0, 13.0)

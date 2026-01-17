@@ -35,7 +35,7 @@ open class PlayerLevelRangeInfluence(
 ) : SpawningInfluence {
     companion object {
         /** The internally tuned variation for player level range influences */
-        val TYPICAL_VARIATION = 5
+        const val TYPICAL_VARIATION = 5
     }
 
     val uuid = player.uuid

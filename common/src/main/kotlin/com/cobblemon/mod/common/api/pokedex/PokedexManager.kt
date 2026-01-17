@@ -70,6 +70,7 @@ class PokedexManager(
     }
 
     companion object {
+        @JvmField
         val CODEC = RecordCodecBuilder.create<PokedexManager> { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("uuid").forGetter { it.uuid.toString() },

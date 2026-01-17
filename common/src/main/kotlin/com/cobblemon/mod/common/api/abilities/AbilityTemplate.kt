@@ -47,7 +47,7 @@ class AbilityTemplate(
 
     companion object {
 
-        @JvmStatic
+        @JvmField
         val CODEC: Codec<AbilityTemplate> = CodecUtils.createByStringCodec(
             Abilities::getOrDummy,
             AbilityTemplate::name

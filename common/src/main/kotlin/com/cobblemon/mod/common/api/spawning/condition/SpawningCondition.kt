@@ -32,7 +32,9 @@ import net.minecraft.world.level.levelgen.structure.Structure
 abstract class SpawningCondition<T : SpawnablePosition> {
     companion object {
         val conditionTypes = mutableMapOf<String, Class<out SpawningCondition<*>>>()
+        @JvmStatic
         fun getByName(name: String) = conditionTypes[name]
+        @JvmStatic
         fun <T : SpawnablePosition, C : SpawningCondition<T>> register(name: String, clazz: Class<C>) {
             conditionTypes[name] = clazz
         }

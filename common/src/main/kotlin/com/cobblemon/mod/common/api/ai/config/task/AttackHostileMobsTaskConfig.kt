@@ -26,8 +26,9 @@ class AttackHostileMobsTaskConfig : SingleTaskConfig {
     ): BehaviorControl<in LivingEntity>? {
         return AttackHostileMobsTask.create()
     }
-    
+
     companion object {
+        @JvmField
         val CODEC: Codec<AttackHostileMobsTaskConfig> = Codec.unit(AttackHostileMobsTaskConfig())
     }
 }

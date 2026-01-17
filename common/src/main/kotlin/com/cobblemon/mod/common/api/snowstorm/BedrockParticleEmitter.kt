@@ -39,6 +39,7 @@ class BedrockParticleEmitter(
     var loopingTravelDistanceEvents: MutableList<LoopingTravelDistanceEventTrigger> = mutableListOf()
 ) {
     companion object {
+        @JvmField
         val CODEC: Codec<BedrockParticleEmitter> = RecordCodecBuilder.create { instance ->
             instance.group(
                 EXPRESSION_CODEC.listOf().fieldOf("startExpressions").forGetter { it.startExpressions },

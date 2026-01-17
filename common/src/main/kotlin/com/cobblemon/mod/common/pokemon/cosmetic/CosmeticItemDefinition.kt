@@ -33,6 +33,7 @@ class CosmeticItemAssignment(
     lateinit var id: ResourceLocation
 
     companion object {
+        @JvmField
         val CODEC: Codec<CosmeticItemAssignment> = RecordCodecBuilder.create {
             it.group(
                 ResourceLocation.CODEC.fieldOf("id").forGetter { it.id },
@@ -55,6 +56,7 @@ class CosmeticItemDefinition(
     val aspects: List<String> = listOf()
 ) {
     companion object {
+        @JvmField
         val CODEC: Codec<CosmeticItemDefinition> = RecordCodecBuilder.create {
             it.group(
                 ITEM_REGISTRY_LIKE_CODEC.fieldOf("item").forGetter { it.consumedItem },
@@ -62,9 +64,9 @@ class CosmeticItemDefinition(
             ).apply(it, ::CosmeticItemDefinition)
         }
 
+        @JvmField
         val PACKET_CODEC = ByteBufCodecs.fromCodecWithRegistries(CODEC)
     }
 
     fun findMatchingItemStack(player: Player) = player.inventory.usableItems().find { consumedItem.fits(it.item, player.level().itemRegistry) }
 }
-

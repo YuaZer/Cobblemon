@@ -51,6 +51,7 @@ import kotlin.collections.sortedBy
 
 object BattleBuilder {
     @JvmOverloads
+    @JvmStatic
     fun pvp1v1(
         player1: ServerPlayer,
         player2: ServerPlayer,
@@ -125,6 +126,7 @@ object BattleBuilder {
     }
 
     @JvmOverloads
+    @JvmStatic
     fun pvp2v2(
         players: List<ServerPlayer> = emptyList(),
         leadingPokemon: List<UUID> = emptyList(),
@@ -238,6 +240,7 @@ object BattleBuilder {
      * @param party The party of the player to use for the battle. This does not need to be their actual party. Defaults to it though.
      */
     @JvmOverloads
+    @JvmStatic
     fun pve(
         player: ServerPlayer,
         pokemonEntity: PokemonEntity,
@@ -309,6 +312,7 @@ object BattleBuilder {
      * @param party The party of the player to use for the battle. This does not need to be their actual party. Defaults to it though.
      */
     @JvmOverloads
+    @JvmStatic
     fun pvn(
         player: ServerPlayer,
         npcEntity: NPCEntity,

@@ -72,7 +72,7 @@ class InactivePokemonState : PokemonState() {
     override fun equals(other: Any?) = other === this || other is InactivePokemonState
     override fun hashCode() = 0
     companion object {
-        @JvmStatic
+        @JvmField
         val CODEC: Codec<InactivePokemonState> = Codec.unit { InactivePokemonState() }
     }
 }
@@ -229,7 +229,7 @@ class ShoulderedState() : ActivePokemonState() {
 
         internal const val ID = "shouldered"
         // If we ever move to need more NBT/JSON save/load we need a registry Codec.
-        @JvmStatic
+        @JvmField
         val CODEC: Codec<ShoulderedState> = RecordCodecBuilder.create { instance ->
             instance.group(
                 Codec.STRING.fieldOf(DataKeys.POKEMON_STATE_TYPE).forGetter { ID }, // Keep me for the sake of if we ever migrate to a registry.

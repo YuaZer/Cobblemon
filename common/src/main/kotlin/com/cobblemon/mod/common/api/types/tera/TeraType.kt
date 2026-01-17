@@ -43,7 +43,7 @@ interface TeraType : ShowdownIdentifiable {
     val displayName: Component
 
     companion object {
-        @JvmStatic
+        @JvmField
         val BY_IDENTIFIER_CODEC: Codec<TeraType> = CodecUtils.createByIdentifierCodec(
             TeraTypes::get,
             TeraType::id

@@ -35,6 +35,7 @@ class SpawnBait(
         constructor(type: ResourceLocation, subcategory: Optional<ResourceLocation>, chance: Double, value: Double) : this(type, subcategory.orElse(null), chance, value)
 
         companion object {
+            @JvmField
             val CODEC = RecordCodecBuilder.create<Effect> { instance ->
                 instance.group(
                     ResourceLocation.CODEC.fieldOf("type").forGetter { it.type },
@@ -47,6 +48,7 @@ class SpawnBait(
     }
 
     companion object {
+        @JvmField
         val CODEC = RecordCodecBuilder.create<SpawnBait> { instance ->
             instance.group(
                 ITEM_REGISTRY_LIKE_CODEC.fieldOf("item").forGetter { it.item },
@@ -54,6 +56,7 @@ class SpawnBait(
             ).apply(instance, ::SpawnBait)
         }
 
+        @JvmField
         val STREAM_CODEC = ByteBufCodecs.fromCodec(CODEC)
     }
 
@@ -97,5 +100,3 @@ class SpawnBait(
         }
     }
 }
-
-

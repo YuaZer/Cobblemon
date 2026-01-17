@@ -22,10 +22,14 @@ import com.cobblemon.mod.common.pokemon.Pokemon
 interface AspectProvider {
     companion object {
         val providers = mutableListOf<AspectProvider>()
+
+        @JvmStatic
         fun register(provider: AspectProvider): AspectProvider {
             providers.add(provider)
             return provider
         }
+
+        @JvmStatic
         fun unregister(provider: AspectProvider) {
             providers.remove(provider)
         }

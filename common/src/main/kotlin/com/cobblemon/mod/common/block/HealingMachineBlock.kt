@@ -55,6 +55,7 @@ import net.minecraft.world.phys.shapes.VoxelShape
 @Suppress("DEPRECATED", "OVERRIDE_DEPRECATION")
 class HealingMachineBlock(settings: Properties) : BaseEntityBlock(settings) {
     companion object {
+        @JvmField
         val CODEC: MapCodec<HealingMachineBlock> = simpleCodec(::HealingMachineBlock)
 
         private val NORTH_SOUTH_AABB = Shapes.or(

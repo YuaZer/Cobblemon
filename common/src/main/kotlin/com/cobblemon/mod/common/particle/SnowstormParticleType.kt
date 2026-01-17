@@ -27,6 +27,7 @@ import net.minecraft.world.phys.Vec3
 
 class SnowstormParticleType : ParticleType<SnowstormParticleOptions>(true) {
     companion object {
+        @JvmField
         val CODEC: MapCodec<SnowstormParticleOptions> = RecordCodecBuilder.mapCodec { instance ->
             instance.group(
                 BedrockParticleOptions.CODEC.fieldOf("effect").forGetter { it.effect }
@@ -41,6 +42,7 @@ class SnowstormParticleType : ParticleType<SnowstormParticleOptions>(true) {
             SnowstormParticleOptions(BedrockParticleOptions().also { it.readFromBuffer(buf) })
         }
 
+        @JvmField
         val PACKET_CODEC = StreamCodec.ofMember(encoder, decoder)
 
     }

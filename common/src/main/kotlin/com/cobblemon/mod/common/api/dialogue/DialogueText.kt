@@ -24,6 +24,7 @@ import net.minecraft.network.chat.MutableComponent
  */
 interface DialogueText {
     companion object {
+        @JvmField
         val types = mutableMapOf<String, Class<out DialogueText>>(
             "expression" to ExpressionLikeDialogueText::class.java,
         )

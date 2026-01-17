@@ -52,9 +52,13 @@ import net.minecraft.world.phys.shapes.VoxelShape
 
 class PCBlock(properties: Properties): BaseEntityBlock(properties), SimpleWaterloggedBlock {
     companion object {
+        @JvmField
         val CODEC = simpleCodec(::PCBlock)
+        @JvmField
         val PART = EnumProperty.create("part", PCPart::class.java)
+        @JvmField
         val ON = BooleanProperty.create("on")
+        @JvmField
         val NATURAL = BooleanProperty.create("natural")
 
         private val NORTH_AABB_TOP = Shapes.or(

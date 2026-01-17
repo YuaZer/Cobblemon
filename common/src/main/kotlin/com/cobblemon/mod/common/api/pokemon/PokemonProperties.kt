@@ -82,13 +82,13 @@ import kotlin.jvm.optionals.getOrNull
 open class PokemonProperties {
     companion object {
 
-        @JvmStatic
+        @JvmField
         val CODEC: Codec<PokemonProperties> = Codec.STRING.xmap(
             { parse(it) },
             { it.asString() }
         )
 
-        @JvmStatic
+        @JvmField
         val CUSTOM_PROPERTIES_CODEC: Codec<MutableList<CustomPokemonProperty>> = Codec.list(Codec.STRING)
             .xmap(
                 { string -> parse(string.joinToString(" ")).customProperties },
@@ -96,6 +96,7 @@ open class PokemonProperties {
             )
 
         @JvmOverloads
+        @JvmStatic
         fun parse(string: String, delimiter: String = " ", assigner: String = "="): PokemonProperties {
             val props = PokemonProperties()
             props.originalString = string

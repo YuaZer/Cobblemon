@@ -63,7 +63,7 @@ class IVs : PokemonStats() {
         @JvmStatic
         fun createRandomIVs(minPerfectIVs: Int = 0): IVs = Cobblemon.statProvider.createEmptyIVs(minPerfectIVs)
 
-        @JvmStatic
+        @JvmField
         val CODEC: Codec<IVs> = RecordCodecBuilder.create { instance ->
             instance.group(
                 Codec.unboundedMap(Stat.PERMANENT_ONLY_CODEC, Codec.intRange(0, MAX_VALUE)).fieldOf(DataKeys.POKEMON_IVS_BASE).forGetter(IVs::stats),
@@ -80,7 +80,7 @@ class IVs : PokemonStats() {
             }
         }
 
-        @JvmStatic
+        @JvmField
         val STREAM_CODEC: StreamCodec<ByteBuf, IVs> = ByteBufCodecs.fromCodec(CODEC)
     }
 }

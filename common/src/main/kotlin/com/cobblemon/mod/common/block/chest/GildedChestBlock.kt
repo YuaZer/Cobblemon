@@ -63,6 +63,7 @@ class GildedChestBlock(settings: Properties, val type: Type = Type.RED) : BaseEn
     }
 
     companion object {
+        @JvmField
         val CODEC: MapCodec<GildedChestBlock> = RecordCodecBuilder.mapCodec {
             it.group(
                 propertiesCodec(),

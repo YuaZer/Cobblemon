@@ -179,7 +179,7 @@ class ServerEvolutionController(
         private const val PROGRESS = "progress"
         internal const val ID_KEY = "id"
 
-        @JvmStatic
+        @JvmField
         val CODEC: Codec<Intermediate> = RecordCodecBuilder.create { instance ->
             instance.group(
                 Codec.list(Codec.STRING).fieldOf(PENDING).forGetter { controller -> controller.evolutionIds.toMutableList() },

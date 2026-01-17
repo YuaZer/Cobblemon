@@ -29,8 +29,10 @@ enum class PlatformType {
 
 
     companion object {
+        @JvmField
         val WATER = EnumSet.of(WATER_XS, WATER_S, WATER_M, WATER_L, WATER_XL)
 
+        @JvmStatic
         fun getModelWithTexture(type: PlatformType) : Pair<ResourceLocation, ResourceLocation> {
             return when (type) {
                 WATER_XS -> Pair(cobblemonResource("water_platform_xs.geo"), cobblemonResource("textures/platforms/water_platform_xs.png"))
@@ -42,6 +44,7 @@ enum class PlatformType {
             }
         }
 
+        @JvmStatic
         fun getPlatformTypeForPokemon(form: FormData) : PlatformType {
             val width = form.hitbox.width * form.baseScale
 

@@ -70,7 +70,7 @@ interface Stat {
         /**
          * A [Codec] for [Stat] without filtering the [Stat.Type].
          */
-        @JvmStatic
+        @JvmField
         val ALL_CODEC: Codec<Stat> = CodecUtils.createByIdentifierCodec(
             Cobblemon.statProvider::fromIdentifier,
             Stat::identifier
@@ -79,7 +79,7 @@ interface Stat {
         /**
          * A [Codec] for [Stat] with the [Stat.Type.PERMANENT].
          */
-        @JvmStatic
+        @JvmField
         val PERMANENT_ONLY_CODEC: Codec<Stat> = ALL_CODEC.comapFlatMap(
             { stat -> if (stat.type == Type.PERMANENT) DataResult.success(stat) else DataResult.error { "${stat.identifier} is not of type ${Type.PERMANENT}" } },
             { stat -> stat }
@@ -88,7 +88,7 @@ interface Stat {
         /**
          * A [Codec] for [Stat] with the [Stat.Type.BATTLE_ONLY].
          */
-        @JvmStatic
+        @JvmField
         val BATTLE_ONLY_CODEC: Codec<Stat> = ALL_CODEC.comapFlatMap(
             { stat -> if (stat.type == Type.BATTLE_ONLY) DataResult.success(stat) else DataResult.error { "${stat.identifier} is not of type ${Type.BATTLE_ONLY}" } },
             { stat -> stat }

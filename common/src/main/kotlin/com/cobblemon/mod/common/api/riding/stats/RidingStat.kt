@@ -29,7 +29,9 @@ enum class RidingStat(
     JUMP(Flavour.BITTER);
 
     companion object {
+        @JvmStatic
         fun getByName(name: String) = RidingStat.entries.firstOrNull { it.name.equals(name, ignoreCase = true) }
+        @JvmStatic
         fun getByFlavour(flavour: Flavour) = RidingStat.entries.firstOrNull { it.flavour == flavour }
     }
 

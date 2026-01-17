@@ -179,6 +179,7 @@ class RevivalHerbBlock(settings: Properties) : CropBlock(settings), Mulchable {
     }
 
     companion object {
+        @JvmField
         val CODEC = simpleCodec(::RevivalHerbBlock)
 
         const val MIN_AGE = 0
@@ -188,8 +189,11 @@ class RevivalHerbBlock(settings: Properties) : CropBlock(settings), Mulchable {
          * This represents the max age the plant can be at before no longer being able to mutate.
          */
         const val MUTABLE_MAX_AGE = 6
+        @JvmField
         val AGE = IntegerProperty.create("age", MIN_AGE, MAX_AGE)
+        @JvmField
         val IS_WILD = BooleanProperty.create("is_wild")
+        @JvmField
         val MUTATION = EnumProperty.create("mutation", Mutation::class.java)
 //        val MULCH = EnumProperty.of("mulch", MulchVariant::class.java)
 
@@ -197,6 +201,7 @@ class RevivalHerbBlock(settings: Properties) : CropBlock(settings), Mulchable {
          * The [VoxelShape] equivalent to a certain age.
          * Highest index is [MAX_AGE].
          */
+        @JvmField
         val AGE_SHAPES = arrayOf(
             Shapes.box(0.0, -0.9, 0.0, 1.0, 0.1, 1.0),
             Shapes.box(0.0, -0.9, 0.0, 1.0, 0.2, 1.0),

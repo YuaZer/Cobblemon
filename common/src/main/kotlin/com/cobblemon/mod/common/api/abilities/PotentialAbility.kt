@@ -29,6 +29,7 @@ interface PotentialAbility {
     val type: PotentialAbilityType<*>
     fun isSatisfiedBy(aspects: Set<String>): Boolean
     companion object {
+        @JvmField
         val types = mutableListOf<PotentialAbilityType<*>>()
     }
 }
@@ -52,4 +53,3 @@ open class CommonAbility(override val template: AbilityTemplate) : PotentialAbil
     override val type = CommonAbilityType
     override fun isSatisfiedBy(aspects: Set<String>) = true
 }
-

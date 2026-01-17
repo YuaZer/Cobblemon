@@ -26,9 +26,9 @@ interface PreEvolution {
     val form: FormData
 
     companion object {
-
+        @JvmOverloads
+        @JvmStatic
         fun of(species: Species, form: FormData = species.standardForm): PreEvolution = StandardPreEvolution(species, form)
-
     }
 
 }

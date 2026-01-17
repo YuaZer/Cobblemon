@@ -27,6 +27,7 @@ enum class Flavour(val colour: Int): StringRepresentable {
 
     override fun getSerializedName() = name
     companion object {
+        @JvmField
         val CODEC = StringRepresentable.fromEnum<Flavour> { Flavour.entries.toTypedArray() }
     }
 }

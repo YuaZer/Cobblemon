@@ -99,6 +99,7 @@ enum class Apricorn : StringRepresentable {
     override fun getSerializedName() = this.name.lowercase()
 
     companion object {
+        @JvmField
         val CODEC: Codec<Apricorn> = StringRepresentable.fromValues(::values)
     }
 }

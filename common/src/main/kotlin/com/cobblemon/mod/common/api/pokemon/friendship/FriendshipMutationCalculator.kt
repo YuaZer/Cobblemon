@@ -34,6 +34,7 @@ fun interface FriendshipMutationCalculator {
          * For more information see this [Bulbapedia](https://bulbapedia.bulbagarden.net/wiki/Friendship#Generation_VIII) entry.
          * It will yield 3 between 0 and 99 friendship, 2 between 100 and 199 otherwise 0.
          */
+        @JvmField
         val SWORD_AND_SHIELD_LEVEL_UP = FriendshipMutationCalculator { pokemon ->
             when {
                 pokemon.friendship <= 99 -> 3

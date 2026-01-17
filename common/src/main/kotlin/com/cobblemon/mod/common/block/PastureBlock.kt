@@ -62,9 +62,12 @@ import java.util.function.BiConsumer
 @Suppress("OVERRIDE_DEPRECATION", "DEPRECATION")
 class PastureBlock(settings: Properties): BaseEntityBlock(settings), SimpleWaterloggedBlock {
     companion object {
+        @JvmField
         val CODEC = simpleCodec(::PastureBlock)
 
+        @JvmField
         val PART: EnumProperty<PasturePart> = EnumProperty.create("part", PasturePart::class.java)
+        @JvmField
         val ON: BooleanProperty = BooleanProperty.create("on")
 
         private val SOUTH_AABB_TOP = buildCollider(top = true, Direction.NORTH)

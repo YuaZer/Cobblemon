@@ -23,7 +23,7 @@ import com.cobblemon.mod.common.util.resolve
  */
 interface DialogueAction {
     companion object {
-        @JvmStatic
+        @JvmField
         val types = mutableMapOf<String, Class<out DialogueAction>>()
     }
 

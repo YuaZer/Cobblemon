@@ -23,6 +23,7 @@ sealed interface DialogueFaceProvider {
     val isLeftSide: Boolean
 
     companion object {
+        @JvmField
         val types = mutableMapOf(
             "artificial" to ArtificialDialogueFaceProvider::class.java,
             "player" to PlayerDialogueFaceProvider::class.java,

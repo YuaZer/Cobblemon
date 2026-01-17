@@ -166,7 +166,7 @@ enum class OriginalTrainerType : StringRepresentable {
 
     override fun getSerializedName() = this.name
     companion object {
-        @JvmStatic
+        @JvmField
         val CODEC: Codec<OriginalTrainerType> = StringRepresentable.fromEnum(OriginalTrainerType::values)
     }
 }
@@ -2200,6 +2200,7 @@ open class Pokemon : ShowdownIdentifiable {
         /**
          * The [FriendshipMutationCalculator] used when a Pokémon levels up.
          */
+        @JvmField
         var LEVEL_UP_FRIENDSHIP_CALCULATOR = FriendshipMutationCalculator.SWORD_AND_SHIELD_LEVEL_UP
         internal val SHEDINJA = cobblemonResource("shedinja")
 
@@ -2233,13 +2234,13 @@ open class Pokemon : ShowdownIdentifiable {
         /**
          * A [Codec] for [Pokemon] intended for server side use.
          */
-        @JvmStatic
+        @JvmField
         val CODEC: Codec<Pokemon> = CobblemonSchemas.wrapCodec(ROOT_CODEC, CobblemonTypeReferences.POKEMON)
 
         /**
          * A [Codec] for [Pokemon] intended for client use.
          */
-        @JvmStatic
+        @JvmField
         val CLIENT_CODEC: Codec<Pokemon> = RecordCodecBuilder.create { instance ->
             instance.group(
                 ClientPokemonP1.CODEC.forGetter(ClientPokemonP1::from),
@@ -2258,7 +2259,7 @@ open class Pokemon : ShowdownIdentifiable {
         /**
          * A [Codec] for [Pokemon] intended for S2C use.
          */
-        @JvmStatic
+        @JvmField
         val S2C_CODEC: StreamCodec<RegistryFriendlyByteBuf, Pokemon> = ByteBufCodecs.fromCodecWithRegistries(CLIENT_CODEC)
     }
 }

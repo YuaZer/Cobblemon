@@ -20,7 +20,7 @@ import com.google.gson.JsonObject
 interface PlayerDataExtension {
 
     companion object {
-        val NAME_KEY = "name"
+        const val NAME_KEY = "name"
     }
 
     fun name(): String

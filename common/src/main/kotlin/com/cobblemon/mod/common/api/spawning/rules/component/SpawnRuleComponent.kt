@@ -20,6 +20,7 @@ interface SpawnRuleComponent : SpawningInfluence {
     companion object {
         val types = mutableMapOf<String, Class<out SpawnRuleComponent>>()
 
+        @JvmStatic
         inline fun <reified T : SpawnRuleComponent> register(type: String) {
             types[type] = T::class.java
         }

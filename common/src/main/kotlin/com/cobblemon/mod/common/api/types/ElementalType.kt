@@ -38,7 +38,7 @@ class ElementalType(
     }
 
     companion object {
-        @JvmStatic
+        @JvmField
         val BY_STRING_CODEC: Codec<ElementalType> = CodecUtils.createByStringCodec(
             ElementalTypes::get,
             {it.showdownId}

@@ -24,12 +24,14 @@ data class PokemonItemComponent(
     val tint: Vector4f? = null
 ) {
     companion object {
+        @JvmField
         val CODEC: Codec<PokemonItemComponent> = RecordCodecBuilder.create { builder -> builder.group(
             ResourceLocation.CODEC.fieldOf("species").forGetter(PokemonItemComponent::species),
             Codec.STRING.listOf().fieldOf("aspects").forGetter { it.aspects.toList() },
             Codec.FLOAT.listOf().optionalFieldOf("tint").forGetter { Optional.ofNullable(it.tint?.let { listOf(it.x, it.y, it.z, it.w) }) }
         ).apply(builder) { species, aspects, tint -> PokemonItemComponent(species, aspects.toSet(), tint.getOrNull()?.let { Vector4f(it[0], it[1], it[2], it[3]) } ) } }
 
+        @JvmField
         val PACKET_CODEC: StreamCodec<ByteBuf, PokemonItemComponent> = ByteBufCodecs.fromCodec(CODEC)
     }
 }

@@ -33,6 +33,7 @@ enum class StoreType(val storeFetcher: (ServerPlayer) -> Collection<Pokemon>) : 
     override fun getSerializedName(): String = name.lowercase()
 
     companion object {
+        @JvmField
         val CODEC = StringRepresentable.fromEnum(::values)
     }
 

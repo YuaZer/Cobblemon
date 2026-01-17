@@ -14,6 +14,7 @@ interface SpawnablePositionSelector {
     companion object {
         val types = mutableMapOf<String, Class<out SpawnablePositionSelector>>()
 
+        @JvmStatic
         inline fun <reified T : SpawnablePositionSelector> register(type: String) {
             types[type] = T::class.java
         }

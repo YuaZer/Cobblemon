@@ -46,10 +46,12 @@ import net.minecraft.world.phys.Vec3
 class PokerodItem(val pokeRodId: ResourceLocation, settings: Properties) : FishingRodItem(settings) {
 
     companion object {
+        @JvmStatic
         fun getBaitStackOnRod(stack: ItemStack): ItemStack {
             return stack.components.get(CobblemonItemComponents.BAIT)?.stack ?: ItemStack.EMPTY
         }
 
+        @JvmStatic
         fun setBait(stack: ItemStack, bait: ItemStack) {
             CobblemonEvents.BAIT_SET.postThen(BaitSetEvent(stack, bait), { event -> }, {
                 if (bait.isEmpty) {
@@ -62,7 +64,7 @@ class PokerodItem(val pokeRodId: ResourceLocation, settings: Properties) : Fishi
             })
         }
 
-
+        @JvmStatic
         fun consumeBait(stack: ItemStack) {
             CobblemonEvents.BAIT_CONSUMED.postThen(BaitConsumedEvent(stack)) {
                 val baitStack = getBaitStackOnRod(stack)

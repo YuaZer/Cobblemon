@@ -23,8 +23,11 @@ import kotlin.math.sign
 open class OrientationController(val entity: LivingEntity) {
 
     companion object {
+        @JvmField
         val FORWARDS: Vector3f = Vector3f(0.0f, 0.0f, -1.0f)
+        @JvmField
         val UP: Vector3f = Vector3f(0.0f, 1.0f, 0.0f)
+        @JvmField
         val LEFT: Vector3f = Vector3f(-1.0f, 0.0f, 0.0f)
     }
 

@@ -25,7 +25,9 @@ class FoodColourComponent(
     val colours: List<DyeColor>
 ) {
     companion object {
+        @JvmField
         val CODEC: Codec<FoodColourComponent> = DyeColor.CODEC.listOf().xmap(::FoodColourComponent, FoodColourComponent::colours)
+        @JvmField
         val PACKET_CODEC: StreamCodec<ByteBuf, FoodColourComponent> = ByteBufCodecs.fromCodec(CODEC)
 
         private val COLORS = mapOf<DyeColor, Int>(

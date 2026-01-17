@@ -20,12 +20,14 @@ data class MobEffectsComponent(
         val mobEffects: List<MobEffectInstance>
 ) {
     companion object {
+        @JvmField
         val CODEC: Codec<MobEffectsComponent> = RecordCodecBuilder.create { builder ->
             builder.group(
                     MobEffectInstance.CODEC.listOf().fieldOf("mob_effects").forGetter { it.mobEffects }
             ).apply(builder, ::MobEffectsComponent)
         }
 
+        @JvmField
         val PACKET_CODEC: StreamCodec<ByteBuf, MobEffectsComponent> = ByteBufCodecs.fromCodec(CODEC)
     }
 

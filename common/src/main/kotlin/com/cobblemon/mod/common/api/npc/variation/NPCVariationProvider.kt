@@ -34,6 +34,7 @@ interface NPCVariationProvider {
             "random" to RandomNPCVariationProvider::class.java
         )
 
+        @JvmStatic
         fun register(type: String, clazz: Class<out NPCVariationProvider>) {
             types[type] = clazz
         }

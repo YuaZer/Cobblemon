@@ -59,7 +59,7 @@ interface AbilityChanger<T : PotentialAbility> {
          *
          * While this can be used in custom data scenarios this functions most "game-like" if the Pokémon only has 2 common abilities.
          */
-        @JvmStatic
+        @JvmField
         val COMMON_ABILITY: AbilityChanger<CommonAbility> = AbilityTypeChanger(CommonAbilityType) { other -> other == CommonAbilityType }
 
         /**
@@ -67,7 +67,7 @@ interface AbilityChanger<T : PotentialAbility> {
          *
          * While this can be used in custom data scenarios this functions most "game-like" if the Pokémon only has 1 hidden ability.
          */
-        @JvmStatic
+        @JvmField
         val HIDDEN_ABILITY: AbilityChanger<HiddenAbility> = AbilityTypeChanger(HiddenAbilityType) { other -> other == CommonAbilityType || other == HiddenAbilityType }
 
     }

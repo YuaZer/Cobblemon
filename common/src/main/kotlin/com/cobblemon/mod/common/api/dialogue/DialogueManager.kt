@@ -58,4 +58,9 @@ object DialogueManager {
         DialogueClosedPacket(activeDialogue.dialogueId).sendToPlayer(playerEntity)
         activeDialogues.remove(playerEntity.uuid)
     }
+
+    @JvmStatic
+    fun getDialogue(playerEntity: ServerPlayer): ActiveDialogue? {
+        return activeDialogues[playerEntity.uuid]
+    }
 }

@@ -48,6 +48,7 @@ enum class ParticleEmitterRateType {
 
 class InstantParticleEmitterRate(var amount: Expression = "1".asExpression()) : ParticleEmitterRate {
     companion object {
+        @JvmField
         val CODEC: Codec<InstantParticleEmitterRate> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },
@@ -84,6 +85,7 @@ class SteadyParticleEmitterRate(
     var time = System.currentTimeMillis()
 
     companion object {
+        @JvmField
         val CODEC: Codec<SteadyParticleEmitterRate> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },

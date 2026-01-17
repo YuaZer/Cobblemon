@@ -76,7 +76,9 @@ class AggregatePokedexDef(
     }
 
     companion object {
+        @JvmField
         val ID = cobblemonResource("aggregate_pokedex_def")
+        @JvmField
         val CODEC: MapCodec<AggregatePokedexDef> = RecordCodecBuilder.mapCodec { instance ->
             instance.group(
                 ResourceLocation.CODEC.fieldOf("id").forGetter { it.id },

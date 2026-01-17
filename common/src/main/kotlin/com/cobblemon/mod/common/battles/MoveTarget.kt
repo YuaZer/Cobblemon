@@ -142,6 +142,7 @@ enum class MoveTarget(val targetList: (Targetable) -> List<Targetable>? = { null
          *
          * @throws NoSuchElementException if the value cannot be found.
          */
+        @JvmStatic
         fun fromShowdownId(showdownId: String): MoveTarget = VALUES.first { target -> target.name.equals(showdownId, true) }
 
     }

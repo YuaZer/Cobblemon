@@ -33,7 +33,7 @@ class Nature(
     }
 
     companion object {
-        @JvmStatic
+        @JvmField
         val BY_IDENTIFIER_CODEC: Codec<Nature> = CodecUtils.createByIdentifierCodec(
             Natures::getNature,
             Nature::name

@@ -72,6 +72,7 @@ class BedrockParticle(
 
     // kill plane maybe
     companion object {
+        @JvmField
         val EXPRESSION_SET_CODEC = RecordCodecBuilder.create<ExpressionSet> { instance ->
             instance.group(
                 EXPRESSION_CODEC.fieldOf("sizeX").forGetter { it.sizeX },
@@ -83,6 +84,7 @@ class BedrockParticle(
             ).apply(instance, ::ExpressionSet)
         }
 
+        @JvmField
         val EVENT_SET_CODEC = RecordCodecBuilder.create<EventSet> { instance ->
             instance.group(
                 SimpleEventTrigger.CODEC.listOf().fieldOf("creationEvents").forGetter { it.creationEvents },
@@ -91,6 +93,7 @@ class BedrockParticle(
             ).apply(instance, ::EventSet)
         }
 
+        @JvmField
         val CODEC: Codec<BedrockParticle> = RecordCodecBuilder.create { instance ->
             instance.group(
                 ResourceLocation.CODEC.fieldOf("texture").forGetter { it.texture },

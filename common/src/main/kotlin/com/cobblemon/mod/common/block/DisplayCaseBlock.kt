@@ -128,7 +128,9 @@ class DisplayCaseBlock(settings: Properties) : BaseEntityBlock(settings) {
     override fun isPathfindable(state: BlockState, type: PathComputationType): Boolean = false
 
     companion object {
+        @JvmField
         val CODEC = simpleCodec(::DisplayCaseBlock)
+        @JvmField
         val ITEM_DIRECTION = DirectionProperty.create("item_facing")
     }
 

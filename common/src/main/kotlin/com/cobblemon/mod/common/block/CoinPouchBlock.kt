@@ -100,8 +100,10 @@ class CoinPouchBlock(settings: Properties, val small: Boolean) : HorizontalDirec
     }
 
     companion object {
+        @JvmField
         val NATURAL: BooleanProperty = BooleanProperty.create("natural")
 
+        @JvmField
         val CODEC: MapCodec<CoinPouchBlock> = RecordCodecBuilder.mapCodec { it.group(
             propertiesCodec(),
             PrimitiveCodec.BOOL.fieldOf("small").forGetter(CoinPouchBlock::small)

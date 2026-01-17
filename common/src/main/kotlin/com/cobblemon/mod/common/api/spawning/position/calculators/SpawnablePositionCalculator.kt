@@ -40,10 +40,13 @@ interface SpawnablePositionCalculator<I : SpawnablePositionInput, O : SpawnableP
         val prioritizedAreaCalculators: List<AreaSpawnablePositionCalculator<*>>
             get() = calculators.filterIsInstance<AreaSpawnablePositionCalculator<*>>()
 
+        @JvmOverloads
+        @JvmStatic
         fun register(calculator: SpawnablePositionCalculator<*, *>, priority: Priority = Priority.NORMAL) {
             calculators.add(priority, calculator)
         }
 
+        @JvmStatic
         fun unregister(calculator: SpawnablePositionCalculator<*, *>) {
             calculators.remove(calculator)
         }

@@ -60,6 +60,7 @@ class CookingPotRecipe(
 
     class Serializer : RecipeSerializer<CookingPotRecipe> {
         companion object {
+            @JvmField
             val CODEC: MapCodec<CookingPotRecipe> = RecordCodecBuilder.mapCodec { instance ->
                 instance.group(
                     ShapedRecipePattern.MAP_CODEC.forGetter { recipe -> recipe.pattern },
@@ -75,6 +76,7 @@ class CookingPotRecipe(
                 ).apply(instance, ::CookingPotRecipe)
             }
 
+            @JvmField
             val STREAM_CODEC: StreamCodec<RegistryFriendlyByteBuf, CookingPotRecipe> = StreamCodec.of(::toNetwork, ::fromNetwork)
 
             private fun fromNetwork(buffer: RegistryFriendlyByteBuf): CookingPotRecipe {

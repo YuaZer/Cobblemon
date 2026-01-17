@@ -99,9 +99,11 @@ class MonitorBlock(settings: Properties) : MultiblockBlock(settings) {
     }
 
     companion object {
+        @JvmField
         val CODEC = simpleCodec(::MonitorBlock)
 
         //0 is off
+        @JvmField
         val SCREEN = EnumProperty.create("screen", MonitorScreen::class.java)
         val HITBOX_SOUTH = Shapes.or(
             Shapes.box(0.0625, 0.0, 0.0625, 0.9375, 0.375, 0.9375),

@@ -27,12 +27,14 @@ class RideBoostsComponent(
     val boosts: Map<RidingStat, Int>
 ) {
     companion object {
+        @JvmField
         val CODEC: Codec<RideBoostsComponent> = RecordCodecBuilder.create { builder ->
             builder.group(
                 Codec.unboundedMap(Codec.STRING, Codec.INT).fieldOf("boosts").forGetter { it.boosts.mapKeys { it.key.name } }
             ).apply(builder) { map -> RideBoostsComponent(map.mapKeys { RidingStat.valueOf(it.key) }) }
         }
 
+        @JvmField
         val PACKET_CODEC: StreamCodec<ByteBuf, RideBoostsComponent> = ByteBufCodecs.fromCodec(CODEC)
     }
 

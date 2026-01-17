@@ -24,6 +24,7 @@ class AltitudePredicate(val min: Optional<Int>, val max: Optional<Int>) : BlockP
     override fun type() = CobblemonBlockPredicates.ALTITUDE
 
     companion object {
+        @JvmField
         val CODEC : MapCodec<AltitudePredicate> = RecordCodecBuilder.mapCodec {
             it.group(
                 PrimitiveCodec.INT.optionalFieldOf("min").forGetter(AltitudePredicate::min),

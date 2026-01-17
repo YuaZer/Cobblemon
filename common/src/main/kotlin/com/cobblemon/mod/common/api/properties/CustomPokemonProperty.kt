@@ -25,17 +25,23 @@ import com.cobblemon.mod.common.util.server
 interface CustomPokemonProperty {
     companion object {
         /** A list of all the registered [CustomPokemonPropertyType]s. */
+        @JvmField
         val properties = mutableListOf<CustomPokemonPropertyType<*>>()
 
+        @JvmStatic
         fun <T: CustomPokemonProperty> register(propertyType: CustomPokemonPropertyType<T>) {
             properties.add(propertyType)
             this.triggerSyncAttempt()
         }
 
+        @JvmStatic
+        @JvmOverloads
         fun <T : CustomPokemonProperty> register(name: String, needsLabel: Boolean = true, fromString: (String?) -> T?, examples: () -> Collection<String>) {
             register(listOf(name), needsLabel, fromString, examples)
         }
 
+        @JvmStatic
+        @JvmOverloads
         fun <T : CustomPokemonProperty> register(aliases: Iterable<String>, needsLabel: Boolean = true, fromString: (String?) -> T?, examples: () -> Collection<String>) {
             properties.add(
                 object : CustomPokemonPropertyType<T> {
@@ -48,6 +54,7 @@ interface CustomPokemonProperty {
             this.triggerSyncAttempt()
         }
 
+        @JvmStatic
         fun unregister(property: CustomPokemonPropertyType<*>) {
             properties.remove(property)
         }

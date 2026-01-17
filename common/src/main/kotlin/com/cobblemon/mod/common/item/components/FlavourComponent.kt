@@ -20,12 +20,14 @@ data class FlavourComponent(
     val flavours: Map<Flavour, Int>
 ) {
     companion object {
+        @JvmField
         val CODEC: Codec<FlavourComponent> = RecordCodecBuilder.create { builder ->
             builder.group(
                 Codec.unboundedMap(Codec.STRING, Codec.INT).fieldOf("flavours").forGetter { it.flavours.mapKeys { it.key.name } }
             ).apply(builder) { map -> FlavourComponent(map.mapKeys { Flavour.valueOf(it.key) }) }
         }
 
+        @JvmField
         val PACKET_CODEC: StreamCodec<ByteBuf, FlavourComponent> = ByteBufCodecs.fromCodec(CODEC)
     }
 

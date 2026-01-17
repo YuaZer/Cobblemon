@@ -31,7 +31,7 @@ import com.google.gson.annotations.SerializedName
  */
 class PokemonHerdSpawnDetail : SpawnDetail() {
     companion object {
-        val TYPE = "pokemon-herd"
+        const val TYPE = "pokemon-herd"
         const val HERD_LEADER = "leader"
     }
 

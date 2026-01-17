@@ -43,6 +43,7 @@ interface BlockStateTransformer : CodecMapped {
 
 class NoneBlockStateTransformer : BlockStateTransformer {
     companion object {
+        @JvmField
         val CODEC: Codec<NoneBlockStateTransformer> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name }
@@ -61,6 +62,7 @@ class NoneBlockStateTransformer : BlockStateTransformer {
 // We could totally add mulch to this
 class BerryTransformBlockStateTransformer(val minAge: Int, val maxAge: Int, val wild: Boolean) : BlockStateTransformer {
     companion object {
+        @JvmField
         val CODEC: Codec<BerryTransformBlockStateTransformer> = RecordCodecBuilder.create { instance ->
             instance.group(
                 PrimitiveCodec.STRING.fieldOf("type").forGetter { it.type.name },
