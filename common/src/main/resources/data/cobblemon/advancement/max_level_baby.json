@@ -20,7 +20,8 @@
 			"trigger": "cobblemon:level_up",
 			"conditions": {
 				"level": 100,
-				"has_evolved": false
+				"has_evolved": false,
+				"can_evolve": true
 			}
 		}
 	},
