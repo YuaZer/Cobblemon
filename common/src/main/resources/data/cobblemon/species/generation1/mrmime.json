@@ -597,10 +597,17 @@
           "variant": "level_up"
         }
       ],
-      "battleOnly": false
+      "battleOnly": false,
+      "riding": {},
+      "nestTypes": [
+        "icy"
+      ]
     }
   ],
   "features": [
     "galarian"
+  ],
+  "nestTypes": [
+    "grassy"
   ]
 }

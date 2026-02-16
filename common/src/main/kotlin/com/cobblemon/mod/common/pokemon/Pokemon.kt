@@ -161,16 +161,6 @@ import net.minecraft.world.level.block.SweetBerryBushBlock
 import net.minecraft.world.level.block.WitherRoseBlock
 import net.minecraft.world.phys.Vec3
 
-enum class OriginalTrainerType : StringRepresentable {
-    NONE, PLAYER, NPC;
-
-    override fun getSerializedName() = this.name
-    companion object {
-        @JvmStatic
-        val CODEC: Codec<OriginalTrainerType> = StringRepresentable.fromEnum(OriginalTrainerType::values)
-    }
-}
-
 open class Pokemon : ShowdownIdentifiable {
     var uuid = UUID.randomUUID()
     var species = PokemonSpecies.random()
@@ -662,6 +652,8 @@ open class Pokemon : ShowdownIdentifiable {
      * The [ItemStack] this Pokémon is holding.
      */
     internal var heldItem: ItemStack = ItemStack.EMPTY
+    //Number of ticks before pokemon can breed again
+    var breedingCooldown: Int = 0
 
     /**
      * Whether this Pokémon's held item is visible or not
@@ -1138,6 +1130,14 @@ open class Pokemon : ShowdownIdentifiable {
      * @return If the Pokémon is an ultra beast.
      */
     fun isUltraBeast() = this.hasLabels(CobblemonPokemonLabels.ULTRA_BEAST)
+
+    /**
+     * A utility method that checks if this Pokémon species or form data contains the [CobblemonPokemonLabels.BABY] label.
+     * This is used in Pokémon officially considered babies.
+     *
+     * @return If the Pokémon is a baby.
+     */
+    fun isBaby() = this.hasLabels(CobblemonPokemonLabels.BABY)
 
     /**
      * Checks if a Pokémon has all the given labels.

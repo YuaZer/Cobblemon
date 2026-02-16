@@ -18,6 +18,7 @@ import java.util.function.Function
 import net.minecraft.Util
 import net.minecraft.client.renderer.RenderStateShard
 import net.minecraft.client.renderer.RenderStateShard.*
+import net.minecraft.client.renderer.entity.layers.RenderLayer
 
 object CobblemonRenderLayers {
     val BERRY_LAYER = run {
@@ -85,5 +86,49 @@ object CobblemonRenderLayers {
             multiPhaseParameters
         )
     };
+    val EGG_LAYER = run {
+        val multiPhaseParameters = RenderType.CompositeState.builder()
+        .setLightmapState(LIGHTMAP)
+        .setShaderState(RENDERTYPE_CUTOUT_SHADER)
+        .setTextureState(RenderStateShard.TextureStateShard(
+            cobblemonResource("textures/atlas/egg_patterns.png"),
+            false,
+            true
+        ))
+        .setCullState(RenderStateShard.NO_CULL)
+        .createCompositeState(true)
+
+        RenderType.create(
+            "egg_patterns",
+            DefaultVertexFormat.BLOCK,
+            VertexFormat.Mode.QUADS,
+            512,
+            true,
+            false,
+            multiPhaseParameters
+        )
+    }
+
+    //For overlaying the 2D sprites for eggs in inventory
+    val EGG_SPRITE_LAYER = run {
+        val multiPhaseParameters = RenderType.CompositeState.builder()
+            .setShaderState(POSITION_COLOR_TEX_LIGHTMAP_SHADER)
+            .setTextureState(RenderStateShard.TextureStateShard(
+                cobblemonResource("textures/atlas/egg_pattern_sprites.png"),
+                false,
+                false
+            ))
+            .setCullState(RenderStateShard.NO_CULL)
+            .createCompositeState(true)
+        RenderType.create(
+            "egg_patterns",
+            DefaultVertexFormat.POSITION_TEX_COLOR,
+            VertexFormat.Mode.QUADS,
+            512,
+            true,
+            false,
+            multiPhaseParameters
+        )
+    }
 
 }

@@ -31,7 +31,8 @@ interface SpawningInfluenceDetector {
         @JvmStatic
         val detectors = mutableSetOf<SpawningInfluenceDetector>(
             SaccharineLogSlatheredDetector,
-            IncenseSweetDetector
+            IncenseSweetDetector,
+            GrottoBlockDetector
         )
     }
 

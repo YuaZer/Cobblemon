@@ -474,5 +474,8 @@
     "legacy:uproar"
   ],
   "preEvolution": "zweilous",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "rocky"
+  ]
 }

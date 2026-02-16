@@ -24,6 +24,10 @@ object CobblemonSensors {
     val NPC_BATTLING = register("npc_battling", ::NPCBattlingSensor)
     @JvmField
     val BATTLING_POKEMON = register("battling_pokemon", ::BattlingPokemonSensor)
+    val MATE_SENSOR = register("mate_sensor", ::MateSensor)
+    val NEST_SENSOR = register("nest_sensor", ::NestSensor)
+    val EGG_SENSOR = register("egg_sensor", :: EggSensor)
+    val IDEAL_NEST_LOCATION_SENSOR = register("ideal_nest_location_sensor", ::IdealNestPlacementSensor)
 //    val NPC_BATTLING = register("npc_battling", ::NPCBattlingSensor)
     @JvmField
     val POKEMON_DROWSY = register("pokemon_drowsy", ::DrowsySensor)

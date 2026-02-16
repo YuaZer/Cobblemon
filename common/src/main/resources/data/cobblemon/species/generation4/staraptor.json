@@ -339,5 +339,8 @@
     "legacy:toxic"
   ],
   "preEvolution": "staravia",
-  "evolutions": []
+  "evolutions": [],
+  "nestTypes": [
+    "twiggy"
+  ]
 }

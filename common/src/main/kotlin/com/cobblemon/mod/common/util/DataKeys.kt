@@ -81,6 +81,8 @@ object DataKeys {
     const val POKEMON_RECALCULATE_POSE = "RecalculatePose"
     const val POKEMON_PLATFORM_TYPE = "PlatformType"
 
+    const val POKEMON_BREEDING_COOLDOWN = "BreedingCooldown"
+
     const val POKEMON_ORIGINAL_TRAINER = "PokemonOriginalTrainer"
     const val POKEMON_ORIGINAL_TRAINER_NAME = "PokemonOriginalTrainerName"
     const val POKEMON_ORIGINAL_TRAINER_TYPE = "PokemonOriginalTrainerType"
@@ -223,6 +225,14 @@ object DataKeys {
     const val GENERIC_BEDROCK_COLLIDER_WIDTH = "Width"
     const val GENERIC_BEDROCK_COLLIDER_HEIGHT = "Height"
     const val GENERIC_BEDROCK_SYNC_AGE = "SyncAge"
+
+    //Egg stuff
+    const val HATCHED_POKEMON = "HatchedPokemon"
+    const val EGG_PATTERN = "EggPattern"
+    const val PRIMARY_COLOR = "PrimaryColor"
+    const val SECONDARY_COLOR = "SecondaryColor"
+    const val EGG = "Egg"
+    const val TIME_TO_HATCH = "HatchTime"
 
     // NPCs
     const val NPC_CLASS = "NPCClass"
