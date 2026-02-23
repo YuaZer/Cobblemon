@@ -19,10 +19,12 @@
 - Fix occasional crash on retrieving revived fossils
 - Fixed a compatibility issue with World Game Rules which caused some log spam in specific cases.
 - Fixed improper validation of Pokémon when performing a trade.
+- Fixed kicking players from world when a Pokémon learns multiple moves at once.
 
 ### Developer
 
 ### Molang & Datapacks
+
 
 ### Localization
 - Updated translations for:
