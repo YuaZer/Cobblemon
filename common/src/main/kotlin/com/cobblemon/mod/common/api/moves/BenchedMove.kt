@@ -42,6 +42,10 @@ class BenchedMoves : Iterable<BenchedMove> {
         update()
     }
 
+    fun clone(): BenchedMoves {
+        return BenchedMoves().loadFromNBT(saveToNBT(ListTag()))
+    }
+
     fun doThenEmit(action: () -> Unit) {
         doWithoutEmitting(action)
         update()
