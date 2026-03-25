@@ -63,8 +63,7 @@ class FindHerdLeaderTaskConfig : SingleTaskConfig {
                 val bestMatchingHerdLeader = entity.behaviour.herd.bestMatchLeader(entity, possibleLeader) ?: return@forEach
                 val possibleLeaderIsAlreadyALeader = possibleLeader.brain.hasMemoryValue(CobblemonMemories.HERD_SIZE)
                 val currentLeaderHerdTier = currentLeaderEntity?.getHerdTier() ?: entity.getHerdTier()
-                val alphaTryingToFollowAlpha = entity.pokemon.isAlpha && possibleLeader.pokemon.isAlpha
-                if (!alphaTryingToFollowAlpha && currentLeaderHerdTier >= bestMatchingHerdLeader.tier) {
+                if (currentLeaderHerdTier >= bestMatchingHerdLeader.tier) {
                     return@forEach // This leader is following a leader of a higher tier, we can't replace them
                 }
                 val distance = entity.distanceTo(possibleLeader)

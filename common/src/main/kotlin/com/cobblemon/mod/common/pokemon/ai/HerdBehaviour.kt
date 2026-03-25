@@ -28,10 +28,6 @@ class HerdBehaviour {
     }
 
     fun bestMatchLeader(follower: PokemonEntity, possibleLeader: PokemonEntity): ToleratedHerdLeader? {
-        if (possibleLeader.pokemon.isAlpha) {
-            return ToleratedHerdLeader(PokemonProperties(), 9001, ignoresLevel = true) // WHAT?? OVER 9000???
-        }
-
         var bestTier = 0
         var bestLeader: ToleratedHerdLeader? = null
         for (leader in toleratedLeaders) {
@@ -43,6 +39,9 @@ class HerdBehaviour {
                     bestLeader = leader // Last in list wins
                 }
             }
+        }
+        if (bestLeader != null && possibleLeader.pokemon.isAlpha) {
+            return ToleratedHerdLeader(PokemonProperties(), 9001, ignoresLevel = true) // WHAT?? OVER 9000???
         }
         return bestLeader
     }
