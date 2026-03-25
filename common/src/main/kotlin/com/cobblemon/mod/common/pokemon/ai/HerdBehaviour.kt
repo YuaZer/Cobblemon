@@ -10,6 +10,7 @@ package com.cobblemon.mod.common.pokemon.ai
 
 import com.bedrockk.molang.runtime.value.DoubleValue
 import com.cobblemon.mod.common.api.molang.ObjectValue
+import com.cobblemon.mod.common.api.pokemon.PokemonProperties
 import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 
 class HerdBehaviour {
@@ -27,6 +28,10 @@ class HerdBehaviour {
     }
 
     fun bestMatchLeader(follower: PokemonEntity, possibleLeader: PokemonEntity): ToleratedHerdLeader? {
+        if (possibleLeader.pokemon.isAlpha) {
+            return ToleratedHerdLeader(PokemonProperties(), 9001, ignoresLevel = true) // WHAT?? OVER 9000???
+        }
+
         var bestTier = 0
         var bestLeader: ToleratedHerdLeader? = null
         for (leader in toleratedLeaders) {

@@ -65,9 +65,8 @@ class MaintainHerdLeaderTaskConfig : SingleTaskConfig {
                     }
 
                     val leader = instance.get(herdLeader).let(UUID::fromString).let(world::getEntity) as? PokemonEntity
-                    val currentLeaderDefinition = leader?.let { leader ->
-                        entity.behaviour.herd.toleratedLeaders.find { it.pokemon.matches(leader) }
-                    }
+                    val currentLeaderDefinition = leader?.let {
+                        entity.behaviour.herd.bestMatchLeader(entity, it) }
                     if (leader == null || currentLeaderDefinition == null) {
                         entity.brain.eraseMemory(CobblemonMemories.HERD_LEADER)
                         return@Trigger true // No leader, so we erase the memory

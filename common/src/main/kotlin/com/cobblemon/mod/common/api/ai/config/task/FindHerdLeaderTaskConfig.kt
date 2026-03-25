@@ -46,6 +46,9 @@ class FindHerdLeaderTaskConfig : SingleTaskConfig {
         ): PokemonEntity? {
             var bestLeader: PokemonEntity? = null
             val (currentLeaderEntity, currentLeaderDefinition) = currentLeader ?: Pair(null, null)
+            if (currentLeaderEntity?.pokemon?.isAlpha == true) { // don't swap to a new alpha leader (I worry about mons constantly swapping between alphas if more are close by...)
+                return currentLeaderEntity
+            }
             var bestTier = currentLeaderDefinition?.tier?.let { it + 1 } ?: 0 // Only upgrade to a higher tier leader
             var bestDistance = Float.MAX_VALUE
             nearbyEntities.findAll {
@@ -53,25 +56,35 @@ class FindHerdLeaderTaskConfig : SingleTaskConfig {
                         it != currentLeader &&
                         it.pokemon.storeCoordinates.get()?.store !is PartyStore &&
                         it.getHerdSize() < it.behaviour.herd.maxSize &&
+                        //!it.brain.hasMemoryValue(CobblemonMemories.HERD_LEADER) &&
                         !it.brain.hasMemoryValue(CobblemonMemories.POKEMON_DROWSY)
             }.forEach { possibleLeader ->
                 possibleLeader as PokemonEntity
                 val bestMatchingHerdLeader = entity.behaviour.herd.bestMatchLeader(entity, possibleLeader) ?: return@forEach
                 val possibleLeaderIsAlreadyALeader = possibleLeader.brain.hasMemoryValue(CobblemonMemories.HERD_SIZE)
                 val currentLeaderHerdTier = currentLeaderEntity?.getHerdTier() ?: entity.getHerdTier()
-                if (currentLeaderHerdTier >= bestMatchingHerdLeader.tier) {
+                val alphaTryingToFollowAlpha = entity.pokemon.isAlpha && possibleLeader.pokemon.isAlpha
+                if (!alphaTryingToFollowAlpha && currentLeaderHerdTier >= bestMatchingHerdLeader.tier) {
                     return@forEach // This leader is following a leader of a higher tier, we can't replace them
                 }
                 val distance = entity.distanceTo(possibleLeader)
                 if (bestMatchingHerdLeader.tier < bestTier) {
                     return@forEach // No need to check further if this leader is worse than the best found so far
-                } else if ((distance > bestDistance && !possibleLeaderIsAlreadyALeader) && bestMatchingHerdLeader.tier == bestTier) {
-                    return@forEach // No need to check further if this leader is farther than the best found so far, unless they are already a leader - I'd prefer to join a pack
-                } else {
-                    bestLeader = possibleLeader
-                    bestDistance = distance
-                    bestTier = bestMatchingHerdLeader.tier
+                } else if (bestMatchingHerdLeader.tier == bestTier) {
+                    if (possibleLeader.pokemon.isAlpha && bestLeader?.pokemon?.isAlpha == true) {
+                        if (entity.random.nextBoolean()) { // choose random alpha if multiple are present
+                            bestLeader = possibleLeader
+                            bestDistance = distance
+                        }
+                        return@forEach
+                    }
+                    if (distance > bestDistance && !possibleLeaderIsAlreadyALeader) {
+                        return@forEach // No need to check further if this leader is farther than the best found so far, unless they are already a leader - I'd prefer to join a pack
+                    }
                 }
+                bestLeader = possibleLeader
+                bestDistance = distance
+                bestTier = bestMatchingHerdLeader.tier
             }
             return bestLeader ?: currentLeaderEntity
         }
