@@ -173,6 +173,7 @@
 - Cleaned up seat data. Removed all now unused fields from seats in all species files. Also made locator seat names explicit in the species files (however, this doesn't break the legacy format)
 - Marks can now provide aspects.
 - Added new shiny and Alpha chance configs
+- Trade functionality has been overhauled to allow trading the entire party at once, along with UI enhancements
 
 ### Fixes
 - Fixed Croagunk's walkspeed
@@ -217,6 +218,7 @@
 - Tweaked the spawning selector interface to take a bucket function rather than a bucket directly.
 - Added a new `cobblemon:height_range` processor type to allow developers to restrict structure-spawning ranges.
 - Separated all the functions of MoLangFunctions.kt into their own files.
+- Trade network packets (`TradeUpdatedPacket`, `UpdateTradeOfferPacket`, and `TradeCompletedPacket`) now receive an array of Pokémon instead of a single Pokémon to execute trades
 
 ### Molang & Datapacks
 - Added `moveset_builders` datapack folder for different styles of movesets.
