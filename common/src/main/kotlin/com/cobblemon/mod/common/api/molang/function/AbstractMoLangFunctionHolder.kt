@@ -10,59 +10,55 @@ package com.cobblemon.mod.common.api.molang.function
 
 import com.bedrockk.molang.runtime.MoParams
 import com.cobblemon.mod.common.Cobblemon
-import com.cobblemon.mod.common.util.cobblemonResource
 import net.minecraft.resources.ResourceLocation
 
 typealias MoFn = (MoParams) -> Any
-typealias FunctionProvider<T> = (T) -> Map<String, MoFn>
+typealias FunctionProvider<T> = (T) -> Map<ResourceLocation, MoFn>
 
 /**
  * Abstract MoLang function holder
  * Effectively allows to attach molang functions to almost anything by extending it
- * Handles potential third-party MoLang function collision 
+ * Handles potential third-party MoLang function collision
+ * Functions are identified by a [ResourceLocation] where namespace = source mod, path = function name.
+ * e.g. "cobblemon:some_function"
  *
  * @sample BattleActorMoLangFunctions
  * @author Gito, Amo Aster
  */
 abstract class AbstractMoLangFunctionHolder<T> {
 
-    data class CustomFunctionProvider<T>(
-        val source: ResourceLocation,
-        val provider: FunctionProvider<T>
-    )
+    private val custom: MutableList<FunctionProvider<T>> = mutableListOf()
 
-    private val custom: MutableList<CustomFunctionProvider<T>> = mutableListOf()
-
-    protected abstract fun T.moLangFunctions(): MutableMap<String, MoFn>
-    protected open fun onCollision(name: String, existingSource: ResourceLocation, newSource: ResourceLocation) {}
+    protected abstract fun T.moLangFunctions(): MutableMap<ResourceLocation, MoFn>
+    protected open fun onCollision(id: ResourceLocation, existingNamespace: String, newNamespace: String) {}
 
     fun attach(value: T): Map<String, MoFn> {
         val functions = value.moLangFunctions()
-        val ownerByName = functions.keys.associateWith { cobblemonResource("molang") }.toMutableMap()
+        val ownerByName = functions.keys.associateWith { it.namespace }.toMutableMap()
 
-        custom.forEach { customFunctionProvider ->
-            val incoming = customFunctionProvider.provider(value)
-            for ((name, fn) in incoming) {
-                val existingSource = ownerByName[name]
-                if (existingSource == null) {
-                    functions[name] = fn
-                    ownerByName[name] = customFunctionProvider.source
+        custom.forEach { provider ->
+            val incoming = provider(value)
+            for ((id, fn) in incoming) {
+                val existingNamespace = ownerByName[id]
+                if (existingNamespace == null) {
+                    functions[id] = fn
+                    ownerByName[id] = id.namespace
                     continue
                 }
 
-                onCollision(name, existingSource, customFunctionProvider.source)
-                Cobblemon.LOGGER.error("MoLang function collision: '$name' from '${customFunctionProvider.source}' conflicts with '$existingSource'")
+                onCollision(id, existingNamespace, id.namespace)
+                Cobblemon.LOGGER.error("MoLang function collision: '$id' from '${id.namespace}' conflicts with '$existingNamespace'")
             }
         }
 
-        return functions
+        return functions.mapKeys { it.key.toString() }
     }
 
-    fun add(source: ResourceLocation = cobblemonResource("unknown"), definition: FunctionProvider<T>) {
-        custom += CustomFunctionProvider(source, definition)
+    fun add(provider: FunctionProvider<T>) {
+        custom += provider
     }
 
-    fun add(name: String, source: ResourceLocation = cobblemonResource("unknown"), function: MoFn) {
-        add(source = source) { mapOf(name to function) }
+    fun add(id: ResourceLocation, function: MoFn) {
+        add { mapOf(id to function) }
     }
 }
