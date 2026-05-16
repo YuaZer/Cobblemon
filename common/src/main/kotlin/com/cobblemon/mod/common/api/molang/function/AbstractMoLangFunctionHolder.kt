@@ -9,6 +9,7 @@
 package com.cobblemon.mod.common.api.molang.function
 
 import com.bedrockk.molang.runtime.MoParams
+import com.bedrockk.molang.runtime.struct.QueryStruct
 import com.cobblemon.mod.common.Cobblemon
 import net.minecraft.resources.ResourceLocation
 
@@ -19,8 +20,9 @@ typealias FunctionProvider<T> = (T) -> Map<ResourceLocation, MoFn>
  * Abstract MoLang function holder
  * Effectively allows to attach molang functions to almost anything by extending it
  * Handles potential third-party MoLang function collision
- * Functions are identified by a [ResourceLocation] where namespace = source mod, path = function name.
- * e.g. "cobblemon:some_function"
+ * Functions are identified by a [ResourceLocation] where namespace = source mod, path = function name, and then
+ * flattened into a per-namespace struct.
+ * e.g. "somemod:player_data" flattens to "q.somemod.player_data()"
  *
  * @sample BattleActorMoLangFunctions
  * @author Gito, Amo Aster
@@ -29,19 +31,22 @@ abstract class AbstractMoLangFunctionHolder<T> {
 
     private val custom: MutableList<FunctionProvider<T>> = mutableListOf()
 
-    protected abstract fun T.moLangFunctions(): MutableMap<ResourceLocation, MoFn>
+    protected abstract fun T.moLangFunctions(): MutableMap<String, MoFn>
     protected open fun onCollision(id: ResourceLocation, existingNamespace: String, newNamespace: String) {}
 
     fun attach(value: T): Map<String, MoFn> {
         val functions = value.moLangFunctions()
-        val ownerByName = functions.keys.associateWith { it.namespace }.toMutableMap()
+        val functionsById = functions.entries.associate { (name, fn) ->
+            ResourceLocation.fromNamespaceAndPath(Cobblemon.MODID, name) to fn
+        }.toMutableMap()
+        val ownerByName = functionsById.keys.associateWith { it.namespace }.toMutableMap()
 
         custom.forEach { provider ->
             val incoming = provider(value)
             for ((id, fn) in incoming) {
                 val existingNamespace = ownerByName[id]
                 if (existingNamespace == null) {
-                    functions[id] = fn
+                    functionsById[id] = fn
                     ownerByName[id] = id.namespace
                     continue
                 }
@@ -51,7 +56,38 @@ abstract class AbstractMoLangFunctionHolder<T> {
             }
         }
 
-        return functions.mapKeys { it.key.toString() }
+        val namespacedStructs = mutableMapOf<String, QueryStruct>()
+        val canonicalBySanitized = mutableMapOf<Pair<String, String>, ResourceLocation>()
+
+        for ((id, fn) in functionsById) {
+            val sanitizedName = sanitizeMoLangPath(id.path)
+            val key = id.namespace to sanitizedName
+            val existing = canonicalBySanitized[key]
+
+            if (existing != null && existing != id) {
+                Cobblemon.LOGGER.error("MoLang function collision after sanitization: '$id' and '$existing' both map to '${id.namespace}.$sanitizedName'")
+                continue
+            }
+
+            canonicalBySanitized[key] = id
+            val namespaceStruct = namespacedStructs.getOrPut(id.namespace) { QueryStruct(hashMapOf()) }
+            namespaceStruct.addFunction(sanitizedName, fn)
+        }
+
+        return namespacedStructs.mapValues { (_, struct) -> { struct } }
+    }
+
+    private fun sanitizeMoLangPath(path: String): String {
+        val sanitized = path
+            .lowercase()
+            .replace('-', '_')
+            .replace('/', '_')
+            .replace('.', '_')
+            .replace(Regex("[^a-z0-9_]"), "_")
+
+        val startsWithDigit = sanitized.firstOrNull()?.isDigit() == true
+        val normalized = if (startsWithDigit) "_$sanitized" else sanitized
+        return normalized.ifEmpty { "fn" }
     }
 
     fun add(provider: FunctionProvider<T>) {
