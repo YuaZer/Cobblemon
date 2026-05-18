@@ -227,6 +227,7 @@
 - Separated all the functions of MoLangFunctions.kt into their own files.
 
 ### Molang & Datapacks
+- Added Molang functions for individual Pokedex ids, wherein a subdex is passed in as a string to `dex_caught_count` etc.
 - Added `moveset_builders` datapack folder for different styles of movesets.
 - Added `party_pools` datapack folder for defining groups of Pokémon for complex NPC party definitions.
 - Added `party_compositions` datapack folder for arranging parties on NPCs that rely on party pools.
