@@ -22,8 +22,8 @@ import com.mojang.serialization.Codec
 import com.mojang.serialization.DataResult
 import com.mojang.serialization.Dynamic
 import com.mojang.serialization.DynamicOps
-import net.minecraft.util.datafix.fixes.ItemStackComponentizationFix
 import java.util.concurrent.Executors
+import net.minecraft.util.datafix.fixes.ItemStackComponentizationFix
 
 @Suppress("MemberVisibilityCanBePrivate", "unused")
 object CobblemonSchemas {

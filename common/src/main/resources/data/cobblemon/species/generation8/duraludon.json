@@ -157,14 +157,15 @@
   "evolutions": [
     {
       "id": "duraludon_archaludon",
-      "variant": "item_interact",
       "result": "archaludon",
-      "consumeHeldItem": false,
       "learnableMoves": [
         "electroshot"
       ],
       "requirements": [],
-      "requiredContext": "cobblemon:metal_alloy"
+      "trigger": {
+        "variant": "item_interact",
+        "requiredContext": "cobblemon:metal_alloy"
+      }
     }
   ],
   "forms": [

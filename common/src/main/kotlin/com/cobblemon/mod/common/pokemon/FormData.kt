@@ -23,12 +23,12 @@ import com.cobblemon.mod.common.api.net.Encodable
 import com.cobblemon.mod.common.api.pokemon.PokemonSpecies
 import com.cobblemon.mod.common.api.pokemon.effect.ShoulderEffect
 import com.cobblemon.mod.common.api.pokemon.egg.EggGroup
-import com.cobblemon.mod.common.api.pokemon.evolution.Evolution
-import com.cobblemon.mod.common.api.pokemon.evolution.PreEvolution
 import com.cobblemon.mod.common.api.pokemon.experience.ExperienceGroup
 import com.cobblemon.mod.common.api.pokemon.experience.ExperienceGroups
+import com.cobblemon.mod.common.api.pokemon.feature.SpeciesFeature
 import com.cobblemon.mod.common.api.pokemon.moves.Learnset
 import com.cobblemon.mod.common.api.pokemon.stats.Stat
+import com.cobblemon.mod.common.api.pokemon.transformation.evolution.PreEvolution
 import com.cobblemon.mod.common.api.riding.RidingProperties
 import com.cobblemon.mod.common.api.types.ElementalType
 import com.cobblemon.mod.common.api.types.ElementalTypes
@@ -37,15 +37,35 @@ import com.cobblemon.mod.common.entity.pokemon.PokemonEntity
 import com.cobblemon.mod.common.net.IntSize
 import com.cobblemon.mod.common.pokemon.abilities.HiddenAbility
 import com.cobblemon.mod.common.pokemon.ai.FormPokemonBehaviour
+import com.cobblemon.mod.common.pokemon.aspects.FORM_ASPECTS
 import com.cobblemon.mod.common.pokemon.lighthing.LightingData
-import com.cobblemon.mod.common.util.*
+import com.cobblemon.mod.common.pokemon.transformation.evolution.Evolution
+import com.cobblemon.mod.common.pokemon.transformation.form.PermanentForm
+import com.cobblemon.mod.common.pokemon.transformation.form.StandardForm
+import com.cobblemon.mod.common.pokemon.transformation.form.TemporaryForm
+import com.cobblemon.mod.common.util.readEntityDimensions
+import com.cobblemon.mod.common.util.readEnumConstant
+import com.cobblemon.mod.common.util.readSizedInt
+import com.cobblemon.mod.common.util.readString
+import com.cobblemon.mod.common.util.writeEnumConstant
+import com.cobblemon.mod.common.util.writeSizedInt
+import com.cobblemon.mod.common.util.writeString
 import com.google.gson.annotations.SerializedName
 import net.minecraft.network.RegistryFriendlyByteBuf
-import net.minecraft.world.entity.EntityDimensions
 import net.minecraft.resources.ResourceLocation
+import net.minecraft.world.entity.EntityDimensions
 
-class FormData(
-    name: String = "Normal",
+/**
+ * Represents an alternate form of a [Pokemon].
+ *
+ * These variations include changes to the base [Species]' stats. For strictly visual variations, see [SpeciesFeature].
+ *
+ * @author Hiroku
+ * @since Dec 30th, 2021
+ */
+abstract class FormData(
+    @SerializedName("name")
+    private var _name: String? = null,
     // Internal for the sake of the base stat provider
     @SerializedName("baseStats")
     internal var _baseStats: MutableMap<Stat, Int>? = null,
@@ -75,16 +95,12 @@ class FormData(
     private val _shoulderEffects: MutableList<ShoulderEffect>? = null,
     @SerializedName("moves")
     private var _moves: Learnset? = null,
-    @SerializedName("evolutions")
-    private val _evolutions: MutableSet<Evolution>? = null,
     @SerializedName("abilities")
     private var _abilities: AbilityPool? = null,
     @SerializedName("drops")
     private var _drops: DropTable? = null,
     @SerializedName("pokedex")
     private var _pokedex: MutableList<String>? = null,
-    @SerializedName("preEvolution")
-    private val _preEvolution: PreEvolution? = null,
     private var standingEyeHeight: Float? = null,
     private var swimmingEyeHeight: Float? = null,
     private var flyingEyeHeight: Float? = null,
@@ -108,23 +124,16 @@ class FormData(
     private var _signatureMoves: MutableList<MoveTemplate>? = null,
     @SerializedName("defaultWildMovesetBuilder")
     private val _defaultWildMovesetBuilder: ResourceLocation? = null,
-    val requiredMove: String? = null,
-    val requiredItem: String? = null,
-    /** For forms that can accept different items (e.g. Arceus-Grass: Meadow Plate or Grassium-Z). */
-    val requiredItems: List<String>? = null,
-    /**
-     * The [MoveTemplate] of the signature attack of the G-Max form.
-     * This is always null on any form aside G-Max.
-     */
-    val gigantamaxMove: MoveTemplate? = null,
     @SerializedName("battleTheme")
     private var _battleTheme: ResourceLocation? = null,
     @SerializedName("lightingData")
     private var _lightingData: LightingData? = null
+    // UPDATE THE SPECIES SCHEMA IF YOU MODIFY THIS! THANKS
 ) : Decodable, Encodable, ShowdownIdentifiable {
-    @SerializedName("name")
-    var name: String = name
-        private set
+
+    /** The name of this form. This is unique among forms belonging to the same [parentForm]. */
+    val name: String
+        get() = _name ?: "Standard"
 
     val baseStats: Map<Stat, Int>
         get() = _baseStats ?: species.baseStats
@@ -172,10 +181,8 @@ class FormData(
     val drops: DropTable
         get() = _drops ?: species.drops
 
+    /** The aspects applied by this form. For application, see [FORM_ASPECTS]. */
     var aspects = mutableListOf<String>()
-
-    val preEvolution: PreEvolution?
-        get() = _preEvolution ?: species.preEvolution
 
     val behaviour = FormPokemonBehaviour()
 
@@ -203,12 +210,49 @@ class FormData(
         get() = _labels ?: species.labels
 
     /**
-     * Contains the evolutions of this form.
+     * The evolution preceding this form.
+     *
      * Do not access this property immediately after a species is loaded, it requires all species in the game to be loaded.
      * To be aware of this gamestage subscribe to [PokemonSpecies.observable].
      */
-    val evolutions: MutableSet<Evolution>
-        get() = _evolutions ?: mutableSetOf()
+    abstract val preEvolution: PreEvolution?
+
+    /**
+     * The evolutions of this form.
+     *
+     * Do not access this property immediately after a species is loaded, it requires all species in the game to be loaded.
+     * To be aware of this gamestage subscribe to [PokemonSpecies.observable].
+     */
+    abstract val evolutions: MutableSet<Evolution>
+
+    /** The [TemporaryForm]s that are interchangeable with this form. */
+    abstract val changeableForms: Collection<TemporaryForm>
+
+    /**
+     * The [PermanentForm] that precedes this form. Null if a parent form does not exist.
+     *
+     * For example the parent of Toxtricity's 'Gmax' form can be either its  'Low-Key' or 'Standard' form.
+     * The parent of Toxtricity's 'Low-Key' form is its 'Standard' form.
+     * And the parent of Toxtricity's 'Standard' form is null (does not exist).
+     *
+     * This is initialized during species registration, and is not safe to access until [PokemonSpecies.observable] is emitted.
+     */
+    @delegate:Transient
+    open val parentForm: PermanentForm? by lazy { parentFormInitializer }
+
+    /**
+     * The base [Species] of this form.
+     *
+     * This is initialized during species registration, and is not safe to access until [PokemonSpecies.observable] is emitted.
+     */
+    @delegate:Transient
+    val species: Species by lazy { speciesInitializer }
+
+    @Transient
+    protected open var parentFormInitializer: PermanentForm? = null
+
+    @Transient
+    private lateinit var speciesInitializer: Species
 
     val battleTheme: ResourceLocation
         get() = _battleTheme ?: species.battleTheme
@@ -254,29 +298,16 @@ class FormData(
         else -> this.standingEyeHeight
     }
 
-    @Transient
-    lateinit var species: Species
-
-    fun initialize(species: Species): FormData {
-        this.species = species
+    open fun initialize(species: Species, parent: PermanentForm? = null): FormData {
+        this.speciesInitializer = species
+        this.species
+        this.parentFormInitializer = parent
+        this.parentForm
         this.behaviour.parent = species.behaviour
         Cobblemon.statProvider.provide(this)
-        // These properties are lazy, these need all species to be reloaded but SpeciesAdditions is what will eventually trigger this after all species have been loaded
-        this.preEvolution?.species
-        this.preEvolution?.form
-        this.evolutions.size
         this._lightingData?.let { this._lightingData = it.copy(lightLevel = it.lightLevel.coerceIn(0, 15)) }
         behaviour.herd.initialize()
         return this
-    }
-
-    internal fun resolveEvolutionMoves() {
-        this.evolutions.forEach { evolution ->
-            if (evolution.learnableMoves.isNotEmpty() && evolution.result.species != null) {
-                val pokemon = evolution.result.create()
-                pokemon.form.moves.evolutionMoves += evolution.learnableMoves
-            }
-        }
     }
 
     override fun equals(other: Any?): Boolean = other is FormData && other.showdownId() == this.showdownId()
@@ -321,7 +352,7 @@ class FormData(
     }
 
     override fun decode(buffer: RegistryFriendlyByteBuf) {
-        this.name = buffer.readString()
+        this._name = buffer.readString()
         this.aspects = buffer.readList { buffer.readString() }.toMutableList()
         buffer.readNullable { mapBuffer ->
             this._baseStats = mapBuffer.readMap(
@@ -358,20 +389,52 @@ class FormData(
     }
 
     /**
-     * The literal Showdown ID of this [formOnlyShowdownId] appended to [Species.showdownId].
-     * For example Alolan Vulpix becomes 'vulpixalola'
+     * The literal Showdown ID of this form. This will be a lowercase version of the [name] with all the non-alphanumeric characters removed.
+     * If this is a nested form, this will be prepended by the formOnlyShowdownId of the [parentForm].
+     * For example Toxtricity-Low-Key-Gmax becomes 'lowkeygmax' and Vulpix-Alola becomes 'alola'.
      *
-     * @return The literal Showdown ID of this species and form.
+     * NOTE: this identifier is used for serializing/deserializing the form property of [PokemonProperties],
+     * and should only be used for uniquely identifying forms of the SAME species.
+     *
+     * @return The literal Showdown ID of this form only. If this is the [Species.standardForm], this will be an empty
+     * string.
+     */
+    fun formOnlyShowdownId(): String = this.parentForm?.let { parent -> parent.formOnlyShowdownId() + ShowdownIdentifiable.REGEX.replace(this.name.lowercase(), "") } ?: ""
+
+    // TODO - will including 'standard' cause breakage?
+
+    /**
+     * The complete Showdown ID of this form. This is a concatenation of [Species.showdownId] with [formOnlyShowdownId].
+     * For example Toxtricity-Low-Key-Gmax becomes 'toxtricitylowkeygmax'
+     *
+     * NOTE: this identifier should be used for uniquely identifying forms of DIFFERENT species.
+     *
+     * @return The complete Showdown ID of this species and form.
      */
     override fun showdownId(): String = this.species.showdownId() + this.formOnlyShowdownId()
 
-    /**
-     * The literal Showdown ID of this form [name].
-     * This will be a lowercase version of the [name] with all the non-alphanumeric characters removed.
-     * For example Alolan Vulpix becomes 'alola'
-     *
-     * @return The literal Showdown ID of this form only.
-     */
-    fun formOnlyShowdownId(): String = ShowdownIdentifiable.REGEX.replace(this.name.lowercase(), "")
+    // pokemon.showdownID expects: this.species.showdownID
 
+    /**
+     * The complete Showdown name of this form. This is a concatenation of the  appended to [Species.showdownName].
+     * For example form 'Gmax' of parent form 'Low-Key' of species 'Toxtricity' becomes 'Toxtricity-Low-Key-Gmax'.
+     *
+     * NOTE: [StandardForm]s do not exist in Showdown and will instead default to [Species.showdownName].
+     *
+     * @return The Showdown name of this species and form.
+     */
+    open fun showdownName(): String = this.parentForm?.let { parent -> parent.showdownName() + "-" + this.name } ?: this.species.showdownName()
+
+    // TODO - these only work when retrieved at runtime because setting them on deserializaiton gives defaults... maybe by lazy?
+
+    /**
+     * Checks if two forms are interchangeable with each other.
+     * This covers the following scenarios:
+     * 1. This form is a [PermanentForm] and contains the other as a [TemporaryForm]
+     * 2. Other form is a [PermanentForm] and contains this form as a [TemporaryForm]
+     * 3. Both forms are [TemporaryForm]s and have the same [parentForm]
+     *
+     * @return Whether [other] is interchangeable with this form.
+     */
+    fun isInterchangeableWith(other: FormData) = this.changeableForms.any { it === other } || other.changeableForms.any { it === this }
 }

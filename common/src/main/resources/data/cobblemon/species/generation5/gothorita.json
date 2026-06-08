@@ -199,9 +199,7 @@
   "evolutions": [
     {
       "id": "gothorita_gothitelle",
-      "variant": "level_up",
       "result": "gothitelle",
-      "consumeHeldItem": false,
       "learnableMoves": [],
       "requirements": [
         {

@@ -249,9 +249,7 @@
   "evolutions": [
     {
       "id": "meowth_persian",
-      "variant": "level_up",
       "result": "persian",
-      "consumeHeldItem": false,
       "learnableMoves": [
         "swift",
         "powergem"
@@ -445,9 +443,7 @@
       "evolutions": [
         {
           "id": "meowth_persianalola",
-          "variant": "level_up",
           "result": "persian alolan",
-          "consumeHeldItem": false,
           "learnableMoves": [
             "swift",
             "powergem"
@@ -677,9 +673,7 @@
       "evolutions": [
         {
           "id": "meowth_perrserker",
-          "variant": "level_up",
           "result": "perrserker",
-          "consumeHeldItem": false,
           "learnableMoves": [
             "ironhead"
           ],

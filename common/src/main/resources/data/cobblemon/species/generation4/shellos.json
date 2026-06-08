@@ -192,9 +192,7 @@
   "evolutions": [
     {
       "id": "shellos_gastrodon",
-      "variant": "level_up",
       "result": "gastrodon",
-      "consumeHeldItem": false,
       "learnableMoves": [],
       "requirements": [
         {
@@ -223,9 +221,7 @@
       "evolutions": [
         {
           "id": "shellos_gastrodon",
-          "variant": "level_up",
           "result": "gastrodon",
-          "consumeHeldItem": false,
           "learnableMoves": [],
           "requirements": [
             {
