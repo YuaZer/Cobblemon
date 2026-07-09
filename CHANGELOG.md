@@ -392,6 +392,7 @@
 - Fixed a crash involving berry trees that have been world edited.
 - Fixed visual desync in multiplayer for players mounting Pokémon outside other players' loaded chunks 
 - Fixed Pokémon entities leveled by rare candy not getting stronger as Minecraft entities unless recalled.
+- Fixed Pokédex `cosmetic_item-none` variation never being scannable, causing dex entries to default to the wrong cosmetic thumbnail.
 
 ### Developer
 - Added `PokeSnackSpawnerFactory` which allows influence registration on PokeSnack encounters
@@ -430,6 +431,7 @@
 - Added a q.failed function to move action effects.
 - Herd spawned Pokémon have their levels controlled differently. The `levelRange` property now acts as a clamp instead of a filter, with a new `herdLevelRange` property to do the filter behaviour.
 - `q.sound` now accepts three parameters (sound event, volume and pitch) instead of just the sound event and pitch.
+- Changed pokedex to not merge seen aspects allowing aspects per form rather than per species, this comes with a new `"forms": ['Alola-Bias', 'my form name', etc]` to allow specifying which forms should get this variation, just add it in the variations section just below aspects in your dex entry or addition. 
 
 ### Particles
 
