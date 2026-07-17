@@ -339,6 +339,7 @@
 - Fixed status cure items not returning an empty bottle when used
 - Fixed Panpour consuming its held item when evolving with a Water Stone
 - Fixed Smoked Tail Curry returning a Wooden Bowl when consumed despite it not being included in the recipe
+- Fixed an issue where certain Sinister Tea seasonings were only applying as instant effects and would not apply over time
 
 ### Fixes
 - Fixed Croagunk's walkspeed
