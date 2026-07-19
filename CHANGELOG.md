@@ -430,6 +430,7 @@
 - Added a q.failed function to move action effects.
 - Herd spawned Pokémon have their levels controlled differently. The `levelRange` property now acts as a clamp instead of a filter, with a new `herdLevelRange` property to do the filter behaviour.
 - `q.sound` now accepts three parameters (sound event, volume and pitch) instead of just the sound event and pitch.
+- Dialogue options will now render a scrollbar if there are too many options to fit on screen
 
 ### Particles
 
